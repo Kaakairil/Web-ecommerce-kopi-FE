@@ -297,7 +297,7 @@
 
 /* Gradient text animation */
 .gradient-animated {
-  background: linear-gradient(45deg, #8b4513, #a0522d, #cd853f, #8b4513);
+  background: linear-gradient(45deg, var(--primary), var(--secondary), var(--primary-dark), var(--primary));
   background-size: 300% 300%;
   animation: gradientShift 3s ease infinite;
   -webkit-background-clip: text;
