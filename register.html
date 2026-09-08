@@ -1,319 +1,154 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Register - Kopi Prima" />
-    <title>Register - Kopi Prima</title>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-    <style>
-      .auth-wrapper {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(135deg, #faf8f3 0%, #f5f1e8 100%);
-        padding: 20px;
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Daftar Member - KoMa Specialty Coffee</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "secondary": "#855403",
+        "on-error": "#ffffff",
+        "processing-leaf": "#6F8352",
+        "surface-variant": "#f6ded1",
+        "inverse-primary": "#ffb786",
+        "on-background": "#251911",
+        "inverse-on-surface": "#ffede4",
+        "espresso-mid": "#3D2B1F",
+        "tertiary-fixed-dim": "#b8ce96",
+        "roast-amber": "#B87333",
+        "espresso-dark": "#2B1E16",
+        "surface": "#fff8f5",
+        "primary-container": "#a06235",
+        "on-secondary-container": "#784a00",
+        "on-primary-fixed": "#311300",
+        "surface-container": "#ffeadf",
+        "tertiary-container": "#647747",
+        "on-surface-variant": "#52443b",
+        "on-primary-fixed-variant": "#6d390f",
+        "on-primary-container": "#fff5f0",
+        "surface-container-lowest": "#ffffff",
+        "latte-crema": "#ECE2DA",
+        "secondary-container": "#ffbd6a",
+        "on-secondary-fixed-variant": "#653e00",
+        "primary": "#834a1f",
+        "on-primary": "#ffffff",
+        "primary-fixed-dim": "#ffb786",
+        "roast-caramel": "#A06235",
+        "error-container": "#ffdad6",
+        "surface-bright": "#fff8f5",
+        "tertiary-fixed": "#d4ebb1",
+        "outline-variant": "#d7c2b7",
+        "background": "#fff8f5",
+        "on-tertiary": "#ffffff",
+        "secondary-fixed-dim": "#fcba66",
+        "outline": "#85746a",
+        "error": "#ba1a1a",
+        "primary-fixed": "#ffdcc6",
+        "golden-honey": "#D99B4B",
+        "surface-dim": "#edd5c8",
+        "surface-container-high": "#fce3d6",
+        "on-error-container": "#93000a",
+        "surface-container-highest": "#f6ded1",
+        "tertiary": "#4c5e31",
+        "latte-light": "#F5EFEB",
+        "roast-deep": "#8C4820",
+        "on-tertiary-fixed-variant": "#3a4c21",
+        "on-secondary": "#ffffff",
+        "latte-foam": "#FDFBF7",
+        "on-secondary-fixed": "#2a1700",
+        "on-surface": "#251911"
+      },
+      "fontFamily": {
+        "display-lg": ["Epilogue", "sans-serif"],
+        "headline-xl": ["Epilogue", "sans-serif"],
+        "headline-lg": ["Epilogue", "sans-serif"],
+        "headline-md": ["Epilogue", "sans-serif"],
+        "headline-sm": ["Epilogue", "sans-serif"],
+        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+        "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+        "label-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "label-md": ["Plus Jakarta Sans", "sans-serif"],
+        "label-sm": ["Plus Jakarta Sans", "sans-serif"]
+      },
+      "spacing": {
+        "max-width": "1280px",
+        "space-xxs": "0.25rem",
+        "space-xs": "0.5rem",
+        "space-sm": "0.75rem",
+        "space-md": "1rem",
+        "space-lg": "1.5rem",
+        "space-xl": "2rem",
+        "space-2xl": "3rem",
+        "space-3xl": "4rem",
+        "margin-mobile": "1rem",
+        "margin-tablet": "2rem",
+        "margin-desktop": "3rem",
+        "gutter-desktop": "1.5rem"
       }
-
-      .auth-container {
-        width: 100%;
-        max-width: 420px;
-        background: white;
-        border-radius: 24px;
-        box-shadow: 0 8px 32px rgba(139, 69, 19, 0.06);
-        overflow: hidden;
-      }
-
-      .auth-header {
-        padding: 50px 30px 30px;
-        text-align: center;
-        background: linear-gradient(135deg, #faf8f3 0%, #f5f1e8 100%);
-        border-bottom: 1px solid rgba(139, 69, 19, 0.05);
-      }
-
-      .auth-logo {
-        font-size: 3.5rem;
-        margin-bottom: 15px;
-        display: inline-block;
-      }
-
-      .auth-title {
-        font-size: 1.75rem;
-        font-weight: 700;
-        color: #7a6b61;
-        margin-bottom: 8px;
-        letter-spacing: 1px;
-      }
-
-      .auth-subtitle {
-        font-size: 0.9rem;
-        color: #a89f94;
-        margin-bottom: 0;
-      }
-
-      .auth-body {
-        padding: 40px 30px;
-        max-height: 600px;
-        overflow-y: auto;
-      }
-
-      .auth-body::-webkit-scrollbar {
-        width: 6px;
-      }
-
-      .auth-body::-webkit-scrollbar-track {
-        background: #faf8f3;
-      }
-
-      .auth-body::-webkit-scrollbar-thumb {
-        background: #c9bfb2;
-        border-radius: 3px;
-      }
-
-      .form-group {
-        margin-bottom: 18px;
-      }
-
-      .form-label {
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: #7a6b61;
-        margin-bottom: 8px;
-        display: block;
-      }
-
-      .form-control {
-        background: #faf8f3;
-        border: 1px solid rgba(139, 69, 19, 0.08);
-        border-radius: 12px;
-        padding: 11px 15px;
-        font-size: 0.95rem;
-        color: #7a6b61;
-        transition: all 0.3s ease;
-      }
-
-      .form-control:focus {
-        background: white;
-        border-color: rgba(139, 69, 19, 0.2);
-        box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.04);
-        color: #7a6b61;
-      }
-
-      .form-control::placeholder {
-        color: #c9bfb2;
-      }
-
-      .btn-auth {
-        width: 100%;
-        padding: 12px;
-        border-radius: 12px;
-        font-weight: 600;
-        font-size: 0.95rem;
-        border: none;
-        background: linear-gradient(135deg, #9d8b7e 0%, #8b7f74 100%);
-        color: white;
-        transition: all 0.3s ease;
-        margin-bottom: 15px;
-        cursor: pointer;
-        margin-top: 10px;
-      }
-
-      .btn-auth:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(139, 69, 19, 0.12);
-        color: white;
-        text-decoration: none;
-      }
-
-      .btn-auth:active {
-        transform: translateY(0);
-      }
-
-      .auth-toggle {
-        text-align: center;
-        padding-top: 15px;
-        border-top: 1px solid rgba(139, 69, 19, 0.05);
-      }
-
-      .auth-toggle-text {
-        font-size: 0.9rem;
-        color: #a89f94;
-        margin-bottom: 0;
-      }
-
-      .auth-toggle-link {
-        font-weight: 600;
-        color: #8b7f74;
-        text-decoration: none;
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .auth-toggle-link:hover {
-        color: #7a6b61;
-      }
-
-      .password-hint {
-        font-size: 0.8rem;
-        color: #c9bfb2;
-        margin-top: 5px;
-      }
-
-      @media (max-width: 480px) {
-        .auth-container {
-          max-width: 100%;
-        }
-
-        .auth-header {
-          padding: 40px 20px 25px;
-        }
-
-        .auth-body {
-          padding: 30px 20px;
-        }
-
-        .auth-logo {
-          font-size: 3rem;
-          margin-bottom: 12px;
-        }
-
-        .auth-title {
-          font-size: 1.5rem;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="auth-wrapper">
-      <div class="auth-container animate-fade-up">
-        <div class="auth-header">
-          <div class="auth-logo">☕</div>
-          <h1 class="auth-title">Kopi Prima</h1>
-          <p class="auth-subtitle">Buat akun baru Anda</p>
-        </div>
-
-        <div class="auth-body">
-          <form id="registerForm">
-            <div class="form-group">
-              <label class="form-label" for="regUsername">Username</label>
-              <input
-                type="text"
-                class="form-control"
-                id="regUsername"
-                placeholder="Pilih username unik"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="regEmail">Email</label>
-              <input
-                type="email"
-                class="form-control"
-                id="regEmail"
-                placeholder="email@contoh.com"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="regPhone">Nomor Telepon</label>
-              <input
-                type="tel"
-                class="form-control"
-                id="regPhone"
-                placeholder="08xx-xxxx-xxxx"
-              />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="regPassword">Kata Sandi</label>
-              <input
-                type="password"
-                class="form-control"
-                id="regPassword"
-                placeholder="Minimal 6 karakter"
-                required
-              />
-              <div class="password-hint">Gunakan kombinasi huruf dan angka</div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="regConfirmPassword"
-                >Konfirmasi Kata Sandi</label
-              >
-              <input
-                type="password"
-                class="form-control"
-                id="regConfirmPassword"
-                placeholder="Ketik ulang kata sandi"
-                required
-              />
-            </div>
-
-            <button type="submit" class="btn-auth">Daftar</button>
-
-            <div class="auth-toggle">
-              <p class="auth-toggle-text">
-                Sudah punya akun?
-                <a href="login.html" class="auth-toggle-link">Masuk di sini</a>
-              </p>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-
-    <script defer src="js/config.js"></script>
-    <script defer src="js/auth.js"></script>
-    <script>
-      const auth = window.authSystem;
-
-      document
-        .getElementById("registerForm")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-
-          const username = document.getElementById("regUsername").value.trim();
-          const email = document.getElementById("regEmail").value.trim();
-          const phone = document.getElementById("regPhone").value.trim();
-          const password = document.getElementById("regPassword").value;
-          const confirmPassword =
-            document.getElementById("regConfirmPassword").value;
-
-          // Validate passwords match
-          if (password !== confirmPassword) {
-            alert("Kata sandi tidak cocok");
-            return;
-          }
-
-          // Validate password length
-          if (password.length < 6) {
-            alert("Kata sandi minimal 6 karakter");
-            return;
-          }
-
-          const res = await auth.register({
-            username,
-            email,
-            phone,
-            password,
-          });
-
-          const ok = res && (res.success === true || res.status === "success");
-          if (ok) {
-            alert(res.message || "Pendaftaran berhasil! Silakan login.");
-            location.href = "login.html";
-          } else {
-            alert(res?.message || "Pendaftaran gagal. Silakan coba lagi.");
-          }
-        });
-    </script>
-  </body>
-</html>
+    }
+  }
+};</script></head>
+<body class="bg-background font-body-md text-on-surface antialiased">
+<main class="w-full max-w-max-width mx-auto px-4 md:px-8 py-8 md:py-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left: Registration Form -->
+<div class="lg:col-span-7 flex flex-col">
+<div class="mb-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-roast-deep text-xs mb-3"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL'1">stars</span><span class="uppercase tracking-wider font-bold">Akses Eksklusif Kurasi Nusantara</span></div>
+<h1 class="text-2xl md:text-3xl text-espresso-dark font-extrabold tracking-tight mb-2">Bergabung dengan Komunitas Penikmat Kopi KoMa</h1>
+<p class="text-sm text-on-surface-variant">Dapatkan akses prioritas panen micro-lot Nusantara dan panduan seduh personal.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-sm">
+<button class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-lg bg-surface-container-low text-espresso-dark font-bold text-sm transition-colors hover:bg-surface-container duration-200" type="button" onclick="alert('Mengarahkan ke Google...')">
+<svg class="w-5 h-5" viewBox="0 0 24 24"><path d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.2 9 5 12 5z" fill="#EA4335"></path><path d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z" fill="#4285F4"></path><path d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.8 0-1.3.2-2.1.4-2.8L1.9 6.3C.7 8.7 0 10.3 0 12s.7 3.3 1.9 5.7l3.7-2.9z" fill="#FBBC05"></path><path d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.2-6.4-5.2L1.9 16C3.7 19.7 7.5 23 12 23z" fill="#34A853"></path></svg>
+<span>Daftar dengan Akun Google</span>
+</button>
+<div class="relative flex py-5 items-center"><div class="flex-grow h-px bg-latte-crema"></div><span class="flex-shrink mx-4 text-xs text-outline uppercase tracking-wider">Atau dengan Email</span><div class="flex-grow h-px bg-latte-crema"></div></div>
+<form class="space-y-4" id="komaRegisterForm" onsubmit="event.preventDefault(); handleRegistrationSuccess();">
+<div><label class="block text-sm font-semibold text-espresso-mid mb-1" for="reg-fullname">Nama Lengkap</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[18px]">person</span><input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-latte-foam text-espresso-dark text-sm placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" id="reg-fullname" placeholder="Contoh: Rian Pratama" required type="text"/></div></div>
+<div><label class="block text-sm font-semibold text-espresso-mid mb-1" for="reg-email">Alamat Email Aktif</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[18px]">mail</span><input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-latte-foam text-espresso-dark text-sm placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" id="reg-email" placeholder="rian.pratama@koma.id" required type="email"/></div></div>
+<div><label class="block text-sm font-semibold text-espresso-mid mb-1" for="reg-phone">Nomor WhatsApp</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[18px]">chat</span><input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-latte-foam text-espresso-dark text-sm placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" id="reg-phone" placeholder="0812 3456 7890" required type="tel"/></div></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div><label class="block text-sm font-semibold text-espresso-mid mb-1" for="reg-password">Kata Sandi</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[18px]">lock</span><input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-latte-foam text-espresso-dark text-sm placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" id="reg-password" placeholder="Min. 8 karakter" required type="password"/></div></div>
+<div><label class="block text-sm font-semibold text-espresso-mid mb-1" for="reg-confirm">Konfirmasi Kata Sandi</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[18px]">lock_reset</span><input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-latte-foam text-espresso-dark text-sm placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" id="reg-confirm" placeholder="Ulangi kata sandi" required type="password"/></div></div>
+</div>
+<label class="flex items-start gap-2 cursor-pointer"><input class="mt-1 w-4 h-4 rounded text-roast-caramel accent-primary cursor-pointer" required type="checkbox"/><span class="text-sm text-on-surface-variant">Saya menyetujui <a class="text-primary font-semibold underline" href="#">Syarat & Ketentuan</a> dan Kebijakan Privasi KoMa.</span></label>
+<button class="w-full py-3 px-4 rounded-lg bg-roast-caramel text-on-primary font-bold text-sm shadow-md hover:bg-roast-deep transition-all duration-200 flex items-center justify-center gap-2" type="submit"><span>Buat Akun Member KoMa</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+<div class="pt-2 flex flex-col items-center gap-2 text-center">
+<div class="inline-flex items-center gap-1.5 text-processing-leaf text-xs bg-latte-foam px-3 py-1 rounded-full"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL'1">verified_user</span><span>100% Data Anda Aman</span></div>
+<p class="text-sm text-on-surface-variant mt-1">Sudah punya akun? <a class="text-primary font-semibold hover:text-roast-deep underline underline-offset-4" href="login.html">Masuk di sini</a></p>
+</div>
+</form>
+</div>
+</div>
+<!-- Right: Benefits -->
+<div class="lg:col-span-5 flex flex-col space-y-4 lg:pt-2">
+<div class="relative rounded-xl overflow-hidden shadow-md bg-surface-container-high">
+<img class="w-full h-56 object-cover" src="img/story.jpg" alt="KoMa Coffee" onerror="this.style.display='none'"/>
+<div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/85 via-espresso-dark/30 to-transparent p-6 flex flex-col justify-end"><span class="text-xs uppercase tracking-widest text-golden-honey mb-1 font-bold">Tradisi & Sains Seduh</span><h3 class="text-lg font-extrabold tracking-tight text-latte-foam">Sensasi Tiap Tetes Karakter Tanah Nusantara</h3></div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm space-y-4">
+<div class="text-sm font-bold text-espresso-dark flex items-center gap-2"><span class="material-symbols-outlined text-roast-caramel">workspace_premium</span><span>Keistimewaan Member KoMa</span></div>
+<div class="space-y-3">
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/70 hover:bg-surface-container-low transition-colors"><div class="p-2 rounded-lg bg-surface-container-highest text-roast-deep shrink-0"><span class="material-symbols-outlined text-[18px]">agriculture</span></div><div><h4 class="text-xs font-bold text-espresso-dark">Akses Micro-lot Langka</h4><p class="text-[11px] text-on-surface-variant">Batch terbatas dari dataran tinggi sebelum dirilis publik.</p></div></div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/70 hover:bg-surface-container-low transition-colors"><div class="p-2 rounded-lg bg-surface-container-highest text-roast-deep shrink-0"><span class="material-symbols-outlined text-[18px]">local_shipping</span></div><div><h4 class="text-xs font-bold text-espresso-dark">Roast-to-Order Priority</h4><p class="text-[11px] text-on-surface-variant">Biji disangrai maksimal 48 jam sebelum dikirim.</p></div></div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-low/70 hover:bg-surface-container-low transition-colors"><div class="p-2 rounded-lg bg-surface-container-highest text-roast-deep shrink-0"><span class="material-symbols-outlined text-[18px]">menu_book</span></div><div><h4 class="text-xs font-bold text-espresso-dark">Personalized Brew Guide</h4><p class="text-[11px] text-on-surface-variant">Konsultasi resep langsung dari Q-Grader bersertifikat.</p></div></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+function handleRegistrationSuccess() {
+  var btn = document.querySelector('#komaRegisterForm button[type="submit"]');
+  if (!btn) return;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[16px]">progress_activity</span><span>Menyiapkan Akun Anda...</span>';
+  setTimeout(function() {
+    btn.classList.remove('bg-roast-caramel');
+    btn.classList.add('bg-processing-leaf');
+    btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check_circle</span><span>Selamat Datang di KoMa!</span>';
+    setTimeout(function() { window.location.href = 'login.html'; }, 1200);
+  }, 1200);
+}
+</script>
+</body></html>
