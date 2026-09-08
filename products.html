@@ -1,376 +1,193 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Jelajahi koleksi lengkap kopi premium Kopi Prima"
-    />
-    <title>Produk Kopi Premium - Kopi Prima</title>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-  </head>
-  <body>
-    <!-- ===== NAVBAR ===== -->
-    <header
-      class="navbar navbar-expand-lg sticky-top"
-      style="
-        background: linear-gradient(
-          135deg,
-          rgba(139, 69, 19, 0.95),
-          rgba(101, 67, 33, 0.95)
-        );
-        backdrop-filter: blur(10px);
-        border-bottom: 2px solid rgba(205, 133, 63, 0.2);
-      "
-    >
-      <div class="container">
-        <a
-          href="index.html"
-          class="navbar-brand fw-bold"
-          style="font-size: 1.5rem; letter-spacing: 2px"
-        >
-          <span style="color: #cd853f">☕</span> KOPI PRIMA
-        </a>
-        <button
-          class="navbar-toggler border-0"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-          aria-controls="navbarNav"
-          aria-label="Toggle navigation"
-          style="color: #f5f5dc"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <nav class="collapse navbar-collapse" id="navbarNav">
-          <div class="navbar-nav ms-auto gap-3">
-            <a
-              class="nav-link fw-500 transition-all"
-              href="index.html"
-              style="color: #f5f5dc"
-              >Beranda</a
-            >
-            <a
-              class="nav-link fw-500 transition-all active"
-              href="products.html"
-              style="color: #f5f5dc"
-              >Produk</a
-            >
-            <a
-              class="nav-link fw-500 transition-all"
-              href="cart.html"
-              style="color: #f5f5dc"
-            >
-              <span>🛒 Keranjang</span>
-              <span class="badge bg-danger ms-2" id="cartCount">0</span>
-            </a>
-            <a
-              class="nav-link fw-500 transition-all"
-              id="authBtn"
-              href="login.html"
-              style="color: #f5f5dc"
-              >Login</a
-            >
-          </div>
-        </nav>
-      </div>
-    </header>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Katalog Biji Kopi - KoMa Specialty Coffee</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "secondary": "#855403",
+        "on-error": "#ffffff",
+        "processing-leaf": "#6F8352",
+        "surface-variant": "#f6ded1",
+        "inverse-primary": "#ffb786",
+        "on-background": "#251911",
+        "inverse-on-surface": "#ffede4",
+        "espresso-mid": "#3D2B1F",
+        "tertiary-fixed-dim": "#b8ce96",
+        "roast-amber": "#B87333",
+        "espresso-dark": "#2B1E16",
+        "surface": "#fff8f5",
+        "primary-container": "#a06235",
+        "on-secondary-container": "#784a00",
+        "on-primary-fixed": "#311300",
+        "surface-container": "#ffeadf",
+        "tertiary-container": "#647747",
+        "on-surface-variant": "#52443b",
+        "on-primary-fixed-variant": "#6d390f",
+        "on-primary-container": "#fff5f0",
+        "surface-container-lowest": "#ffffff",
+        "latte-crema": "#ECE2DA",
+        "secondary-container": "#ffbd6a",
+        "on-secondary-fixed-variant": "#653e00",
+        "primary": "#834a1f",
+        "on-primary": "#ffffff",
+        "primary-fixed-dim": "#ffb786",
+        "roast-caramel": "#A06235",
+        "error-container": "#ffdad6",
+        "surface-bright": "#fff8f5",
+        "tertiary-fixed": "#d4ebb1",
+        "outline-variant": "#d7c2b7",
+        "background": "#fff8f5",
+        "on-tertiary": "#ffffff",
+        "secondary-fixed-dim": "#fcba66",
+        "outline": "#85746a",
+        "error": "#ba1a1a",
+        "primary-fixed": "#ffdcc6",
+        "golden-honey": "#D99B4B",
+        "surface-dim": "#edd5c8",
+        "surface-container-high": "#fce3d6",
+        "on-error-container": "#93000a",
+        "surface-container-highest": "#f6ded1",
+        "tertiary": "#4c5e31",
+        "latte-light": "#F5EFEB",
+        "roast-deep": "#8C4820",
+        "on-tertiary-fixed-variant": "#3a4c21",
+        "on-secondary": "#ffffff",
+        "latte-foam": "#FDFBF7",
+        "on-secondary-fixed": "#2a1700",
+        "on-surface": "#251911"
+      },
+      "fontFamily": {
+        "display-lg": ["Epilogue", "sans-serif"],
+        "headline-xl": ["Epilogue", "sans-serif"],
+        "headline-lg": ["Epilogue", "sans-serif"],
+        "headline-md": ["Epilogue", "sans-serif"],
+        "headline-sm": ["Epilogue", "sans-serif"],
+        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+        "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+        "label-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "label-md": ["Plus Jakarta Sans", "sans-serif"],
+        "label-sm": ["Plus Jakarta Sans", "sans-serif"]
+      },
+      "spacing": {
+        "max-width": "1280px",
+        "space-xxs": "0.25rem",
+        "space-xs": "0.5rem",
+        "space-sm": "0.75rem",
+        "space-md": "1rem",
+        "space-lg": "1.5rem",
+        "space-xl": "2rem",
+        "space-2xl": "3rem",
+        "space-3xl": "4rem",
+        "margin-mobile": "1rem",
+        "margin-tablet": "2rem",
+        "margin-desktop": "3rem",
+        "gutter-desktop": "1.5rem"
+      }
+    }
+  }
+};</script></head>
+<body class="bg-background font-body-md text-on-surface antialiased">
+<nav class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<div class="max-w-max-width mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+<a class="flex items-center gap-2 flex-shrink-0 group" href="index.html">
+<img src="img/koma-logo.png" alt="KoMa" class="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+<div class="items-center gap-1 hidden"><span class="font-bold text-lg text-primary tracking-tight">Ko</span><span class="font-bold text-lg text-espresso-dark tracking-tight">Ma</span></div>
+</a>
+<div class="hidden lg:flex items-center gap-1 font-semibold text-sm text-on-surface-variant">
+<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="index.html">Beranda</a>
+<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="products.html">Produk</a>
+</div>
+<div class="flex items-center gap-2 sm:gap-3">
+<button class="p-2 rounded-full hover:bg-surface-container text-espresso-dark transition-colors" id="account-btn" onclick="location.href='login.html'">
+<span class="material-symbols-outlined text-xl">person</span>
+</button>
+<a class="relative flex items-center gap-2 bg-surface-container-low hover:bg-surface-container px-3 py-2 rounded-full border border-outline-variant/30 text-espresso-dark transition-colors" href="cart.html">
+<span class="material-symbols-outlined text-xl text-primary">shopping_bag</span>
+<span class="hidden sm:inline font-bold text-xs">Keranjang</span>
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center" id="cartCount">0</span>
+</a>
+<button class="lg:hidden p-2 rounded-xl hover:bg-surface-container text-espresso-dark" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- PAGE HEADER -->
+<section class="w-full bg-surface-container-low py-12 px-4 md:px-8 relative overflow-hidden">
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-golden-honey/10 blur-3xl pointer-events-none"></div>
+<div class="max-w-max-width mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6 relative z-10">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-primary text-xs uppercase tracking-widest mb-3 font-bold"><span class="material-symbols-outlined text-sm text-golden-honey" style="font-variation-settings:'FILL'1">eco</span>Kurasi Batch Sangrai Minggu Ini</div>
+<h1 class="text-2xl md:text-3xl text-espresso-dark font-extrabold tracking-tight">Koleksi Biji Kopi Specialty Nusantara</h1>
+<p class="text-sm text-on-surface-variant mt-2">100% Single Origin dipanggang segar setiap minggu dengan transparansi skor SCA dan catatan rasa otentik.</p>
+</div>
+<div class="flex items-center gap-3 overflow-x-auto pb-1">
+<div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-2 rounded-xl shadow-sm min-w-max"><div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-base">verified</span></div><div><span class="block text-[10px] text-on-surface-variant uppercase">Rata-rata Skor SCA</span><span class="text-sm text-espresso-dark font-bold">86.75 / 100</span></div></div>
+<div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-2 rounded-xl shadow-sm min-w-max"><div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-processing-leaf"><span class="material-symbols-outlined text-base">psychiatry</span></div><div><span class="block text-[10px] text-on-surface-variant uppercase">Jaminan Sangrai</span><span class="text-sm text-espresso-dark font-bold">&lt; 7 Hari</span></div></div>
+</div>
+</div>
+</section>
 
-    <main>
-      <!-- ===== PAGE HEADER ===== -->
-      <section
-        style="
-          padding: 60px 20px;
-          background: linear-gradient(135deg, #f5f5dc 0%, #fff8dc 100%);
-        "
-      >
-        <div class="container animate-fade-down">
-          <h1 class="display-4 mb-3">Koleksi Kopi Terlengkap</h1>
-          <p class="lead text-muted">
-            Pilih dari berbagai pilihan kopi premium Nusantara, dari green bean
-            hingga roast bean berkualitas tinggi
-          </p>
-        </div>
-      </section>
+<!-- SEARCH & FILTERS -->
+<section class="w-full bg-white border-b border-outline-variant/30 py-6 px-4 md:px-8">
+<div class="max-w-max-width mx-auto">
+<div class="flex flex-col md:flex-row items-start md:items-end gap-4">
+<div class="flex-1 w-full md:w-auto">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1.5">Cari Produk</label>
+<div class="relative"><input id="searchInput" type="text" class="w-full bg-surface-container-low rounded-lg pl-10 pr-3 py-2.5 text-sm text-espresso-dark focus:outline-none focus:ring-2 focus:ring-roast-caramel/30 transition-all" placeholder="Cari nama, daerah, jenis..."/><span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-lg">search</span></div>
+</div>
+<div class="w-full md:w-auto">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1.5">Urutkan</label>
+<select id="sortSelect" class="w-full md:w-48 bg-surface-container-low rounded-lg px-3 py-2.5 text-sm text-espresso-dark focus:outline-none focus:ring-2 focus:ring-roast-caramel/30 cursor-pointer font-bold">
+<option value="default">Pilih Urutan</option>
+<option value="price-low">Harga Terendah</option>
+<option value="price-high">Harga Tertinggi</option>
+<option value="name-asc">A-Z Nama</option>
+<option value="name-desc">Z-A Nama</option>
+</select>
+</div>
+<div class="w-full md:w-auto">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1.5">Stok</label>
+<select id="stockFilter" class="w-full md:w-36 bg-surface-container-low rounded-lg px-3 py-2.5 text-sm text-espresso-dark focus:outline-none focus:ring-2 focus:ring-roast-caramel/30 cursor-pointer font-bold"><option value="all">Semua</option><option value="available">Tersedia</option></select>
+</div>
+<button id="resetFiltersBtn" class="px-4 py-2.5 rounded-lg bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm transition-all flex items-center gap-1"><span class="material-symbols-outlined text-base">refresh</span>Reset Filter</button>
+</div>
+<p class="mt-3 text-sm text-on-surface-variant">Menampilkan <strong id="resultCount" class="text-espresso-dark">0</strong> produk</p>
+</div>
+</section>
 
-      <!-- ===== FILTERS & SEARCH SECTION ===== -->
-      <section
-        style="
-          padding: 40px 20px;
-          background: white;
-          border-bottom: 1px solid #e9ecef;
-        "
-      >
-        <div class="container">
-          <div class="row g-3 align-items-end animate-fade-up">
-            <div class="col-lg-4 col-md-6">
-              <label class="form-label fw-600 mb-2">🔍 Cari Produk</label>
-              <div class="position-relative">
-                <input
-                  id="searchInput"
-                  type="text"
-                  class="form-control transition-all"
-                  placeholder="Cari nama, daerah, jenis..."
-                  style="
-                    padding-left: 40px;
-                    border-radius: 10px;
-                    border: 2px solid #e9ecef;
-                  "
-                />
-                <span
-                  style="
-                    position: absolute;
-                    left: 12px;
-                    top: 50%;
-                    transform: translateY(-50%);
-                    color: #999;
-                  "
-                  >🔍</span
-                >
-              </div>
-            </div>
-
-            <div class="col-lg-3 col-md-6">
-              <label class="form-label fw-600 mb-2">📊 Urutkan</label>
-              <select
-                id="sortSelect"
-                class="form-select transition-all"
-                style="border-radius: 10px; border: 2px solid #e9ecef"
-              >
-                <option value="default">Pilih Urutan</option>
-                <option value="price-low">💰 Harga Terendah</option>
-                <option value="price-high">💎 Harga Tertinggi</option>
-                <option value="name-asc">A-Z (Nama)</option>
-                <option value="name-desc">Z-A (Nama)</option>
-              </select>
-            </div>
-
-            <div class="col-lg-2 col-md-6">
-              <label class="form-label fw-600 mb-2">Stok</label>
-              <select
-                id="stockFilter"
-                class="form-select transition-all"
-                style="border-radius: 10px; border: 2px solid #e9ecef"
-              >
-                <option value="all">Semua</option>
-                <option value="available">Tersedia</option>
-              </select>
-            </div>
-
-            <div class="col-lg-3 col-md-6">
-              <button
-                id="resetFiltersBtn"
-                class="btn w-100 transition-all"
-                style="
-                  background: linear-gradient(
-                    135deg,
-                    var(--primary-color),
-                    var(--accent-color)
-                  );
-                  color: white;
-                  border: none;
-                  font-weight: 600;
-                  border-radius: 10px;
-                "
-              >
-                🔄 Reset Filter
-              </button>
-            </div>
-          </div>
-
-          <!-- Search Stats -->
-          <div class="mt-3">
-            <p class="text-muted small" id="searchStats">
-              Menampilkan <strong id="resultCount">0</strong> produk
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== PRODUCTS GRID ===== -->
-      <section style="padding: 60px 20px">
-        <div class="container">
-          <div id="productsGrid" class="row g-4">
-            <!-- Loading skeleton -->
-            <div class="col-12 text-center animate-spin py-5">
-              <p class="text-muted">⏳ Memuat produk terbaik kami...</p>
-            </div>
-          </div>
-
-          <!-- Empty State -->
-          <div id="emptyState" class="text-center py-5 d-none">
-            <p class="fs-5 text-muted mb-3">😕 Produk tidak ditemukan</p>
-            <p class="text-muted mb-4">
-              Coba ubah filter atau cari dengan kata kunci lain
-            </p>
-            <button
-              id="resetEmptyBtn"
-              class="btn transition-all"
-              style="
-                background: linear-gradient(
-                  135deg,
-                  var(--primary-color),
-                  var(--accent-color)
-                );
-                color: white;
-                border: none;
-                font-weight: 600;
-                border-radius: 10px;
-              "
-            >
-              Tampilkan Semua Produk
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== CTA SECTION ===== -->
-      <section
-        style="
-          padding: 60px 20px;
-          background: linear-gradient(
-            135deg,
-            var(--primary-color),
-            var(--accent-color)
-          );
-        "
-      >
-        <div class="container text-center text-white animate-fade-up">
-          <h2 class="mb-3">Masih Kebingungan Memilih?</h2>
-          <p class="lead mb-4">
-            Tim kami siap membantu Anda menemukan kopi yang sempurna sesuai
-            kebutuhan
-          </p>
-          <p class="mb-0" style="color: #fdf5e6">
-            📞 Hubungi: +62 812-3456-7890 | 📧 Email: info@kopipirma.com
-          </p>
-        </div>
-      </section>
-    </main>
-
-    <!-- ===== FOOTER ===== -->
-    <footer
-      style="
-        background: var(--primary-color);
-        color: var(--light-cream);
-        padding: 40px 20px 20px;
-      "
-    >
-      <div class="container mb-4">
-        <div class="row g-5">
-          <div class="col-md-3 col-sm-6">
-            <h5 class="mb-3" style="color: #daa520">Kopi Prima</h5>
-            <p class="small">
-              Kopi premium Nusantara dengan kualitas terjamin untuk kebutuhan
-              Anda.
-            </p>
-          </div>
-          <div class="col-md-3 col-sm-6">
-            <h5 class="mb-3" style="color: #daa520">Menu</h5>
-            <ul class="list-unstyled gap-2 d-flex flex-column">
-              <li>
-                <a
-                  href="index.html"
-                  style="color: inherit; text-decoration: none"
-                  >Beranda</a
-                >
-              </li>
-              <li>
-                <a
-                  href="products.html"
-                  style="color: inherit; text-decoration: none"
-                  >Produk</a
-                >
-              </li>
-              <li>
-                <a
-                  href="cart.html"
-                  style="color: inherit; text-decoration: none"
-                  >Keranjang</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="col-md-3 col-sm-6">
-            <h5 class="mb-3" style="color: #daa520">Hubungi Kami</h5>
-            <ul class="list-unstyled gap-2 d-flex flex-column small">
-              <li>📞 +62 812-3456-7890</li>
-              <li>📧 info@kopipirma.com</li>
-              <li>📍 Jakarta, Indonesia</li>
-            </ul>
-          </div>
-          <div class="col-md-3 col-sm-6">
-            <h5 class="mb-3" style="color: #daa520">Ikuti Kami</h5>
-            <div class="d-flex gap-2">
-              <a
-                href="#"
-                style="
-                  width: 40px;
-                  height: 40px;
-                  border-radius: 50%;
-                  background: rgba(255, 255, 255, 0.1);
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  color: inherit;
-                  text-decoration: none;
-                  transition: all 0.3s;
-                "
-                >f</a
-              >
-              <a
-                href="#"
-                style="
-                  width: 40px;
-                  height: 40px;
-                  border-radius: 50%;
-                  background: rgba(255, 255, 255, 0.1);
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  color: inherit;
-                  text-decoration: none;
-                  transition: all 0.3s;
-                "
-                >📷</a
-              >
-              <a
-                href="#"
-                style="
-                  width: 40px;
-                  height: 40px;
-                  border-radius: 50%;
-                  background: rgba(255, 255, 255, 0.1);
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  color: inherit;
-                  text-decoration: none;
-                  transition: all 0.3s;
-                "
-                >𝕏</a
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="text-center py-3 border-top"
-        style="border-color: rgba(255, 255, 255, 0.1); color: var(--cappuccino)"
-      >
-        <p class="mb-0 small">&copy; 2024 Kopi Prima. Semua hak dilindungi.</p>
-      </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script defer src="js/config.js"></script>
-    <script defer src="js/auth.js"></script>
-    <script defer src="js/products-app.js"></script>
-  </body>
-</html>
+<!-- PRODUCTS GRID -->
+<section class="w-full py-12 px-4 md:px-8">
+<div class="max-w-max-width mx-auto">
+<div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<div class="col-12 text-center py-12"><span class="material-symbols-outlined text-primary text-4xl animate-spin">progress_activity</span><p class="text-sm text-on-surface-variant mt-2">Memuat produk terbaik kami...</p></div>
+</div>
+<div id="emptyState" class="text-center py-12 hidden">
+<span class="material-symbols-outlined text-4xl text-outline-variant">inventory_2</span>
+<p class="text-sm text-on-surface-variant mt-2 mb-4">Produk tidak ditemukan. Coba ubah filter atau cari kata kunci lain.</p>
+<button id="resetEmptyBtn" class="px-4 py-2.5 rounded-lg bg-primary text-on-primary font-bold text-sm">Tampilkan Semua Produk</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full bg-espresso-dark text-surface-container-lowest mt-16">
+<div class="max-w-max-width mx-auto px-4 md:px-8 pt-16 pb-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12">
+<div class="space-y-4">
+<div class="flex items-center gap-2"><img src="img/koma-logo.png" alt="KoMa" class="h-8 w-auto brightness-0 invert object-contain" onerror="this.style.display='none'"/><span class="font-bold text-lg text-surface-container-lowest">KoMa</span></div>
+<p class="text-sm text-outline-variant leading-relaxed">Biji kopi specialty Nusantara kurasi artisanal dengan transparansi rasa dari petani hingga cangkir Anda.</p>
+</div>
+<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Menu</h4><ul class="space-y-2 text-sm text-outline-variant"><li><a href="index.html" class="hover:text-golden-honey transition-colors">Beranda</a></li><li><a href="products.html" class="hover:text-golden-honey transition-colors">Produk</a></li><li><a href="cart.html" class="hover:text-golden-honey transition-colors">Keranjang</a></li></ul></div>
+<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Hubungi Kami</h4><ul class="space-y-2 text-sm text-outline-variant"><li>+62 812-3456-7890</li><li>info@komacoffee.com</li><li>Jakarta, Indonesia</li></ul></div>
+<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Ikuti Kami</h4><div class="flex gap-2"><a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm">f</a><a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm">ig</a></div></div>
+</div>
+<div class="border-t border-white/10 pt-6 text-center text-xs text-outline-variant"><p>&copy; 2026 KoMa Specialty Coffee. Semua hak dilindungi.</p></div>
+</div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/script.js"></script>
+<script src="js/products-app.js"></script>
+</body></html>
