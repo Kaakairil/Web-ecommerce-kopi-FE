@@ -1,561 +1,168 @@
-<!doctype html>
-<html lang="id">
-	<head>
-		<meta charset="utf-8" />
-		<meta content="width=device-width, initial-scale=1.0" name="viewport" />
-		<title>Dashboard Admin - KoMa Roastery</title>
-		<link href="https://fonts.googleapis.com" rel="preconnect" />
-		<link
-			crossorigin=""
-			href="https://fonts.gstatic.com"
-			rel="preconnect"
-		/>
-		<link
-			href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
-			rel="stylesheet"
-		/>
-		<link
-			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-			rel="stylesheet"
-		/>
-		<link
-			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-			rel="stylesheet"
-		/>
-		<script src="https://cdn.tailwindcss.com"></script>
-		<script src="js/tailwind-config.js"></script>
-
-		<!-- Page Specific Styles -->
-		<link href="css/dashboard-admin.css" rel="stylesheet" />
-	</head>
-	<body class="bg-background font-body-md text-on-surface antialiased">
-		<nav
-			class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm"
-		>
-			<div
-				class="max-w-max-width mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4"
-			>
-				<a
-					class="flex items-center gap-2 flex-shrink-0 group"
-					href="index.html"
-				>
-					<img
-						src="img/koma-logo.png"
-						alt="KoMa"
-						class="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-						onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-					/>
-					<div class="items-center gap-1 hidden">
-						<span
-							class="font-bold text-lg text-primary tracking-tight"
-							>Ko</span
-						><span
-							class="font-bold text-lg text-espresso-dark tracking-tight"
-							>Ma</span
-						>
-					</div>
-				</a>
-				<div
-					class="hidden lg:flex items-center gap-1 font-semibold text-sm text-on-surface-variant"
-				>
-					<a
-						class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all"
-						href="index.html"
-						>Beranda</a
-					>
-					<a
-						class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all"
-						href="products.html"
-						>Produk</a
-					>
-				</div>
-				<div class="flex items-center gap-2 sm:gap-3">
-					<button
-						class="p-2 rounded-full hover:bg-surface-container text-espresso-dark transition-colors"
-						id="account-btn"
-						onclick="location.href='login.html'"
-					>
-						<span class="material-symbols-outlined text-xl"
-							>person</span
-						>
-					</button>
-					<a
-						class="relative flex items-center gap-2 bg-surface-container-low hover:bg-surface-container px-3 py-2 rounded-full border border-outline-variant/30 text-espresso-dark transition-colors"
-						href="cart.html"
-					>
-						<span
-							class="material-symbols-outlined text-xl text-primary"
-							>shopping_bag</span
-						>
-						<span class="hidden sm:inline font-bold text-xs"
-							>Keranjang</span
-						>
-						<span
-							class="w-5 h-5 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center"
-							id="cartCount"
-							>0</span
-						>
-					</a>
-					<button
-						class="lg:hidden p-2 rounded-xl hover:bg-surface-container text-espresso-dark"
-						onclick="document.getElementById('mobile-nav').classList.toggle('hidden')"
-					>
-						<span class="material-symbols-outlined text-2xl"
-							>menu</span
-						>
-					</button>
-				</div>
-			</div>
-		</nav>
-		<main
-			class="w-full max-w-max-width mx-auto px-4 md:px-8 py-8 space-y-6"
-		>
-			<div
-				class="flex flex-col md:flex-row md:items-center justify-between gap-4"
-			>
-				<div class="space-y-1">
-					<div class="flex items-center gap-2 text-roast-amber">
-						<span
-							class="material-symbols-outlined text-sm"
-							style="font-variation-settings: &quot;FILL&quot; 1"
-							>tune</span
-						><span
-							class="text-xs uppercase tracking-wider font-bold"
-							>Roastery Operations & Control Hub</span
-						>
-					</div>
-					<h1
-						class="text-xl text-espresso-dark font-extrabold tracking-tight"
-					>
-						KoMa Roastery Management & Batch Control
-					</h1>
-					<div
-						class="flex items-center gap-2 text-sm text-on-surface-variant"
-					>
-						<span class="material-symbols-outlined text-base"
-							>calendar_today</span
-						><span id="current-date">Loading...</span>
-					</div>
-				</div>
-				<div class="flex flex-wrap items-center gap-2">
-					<button
-						class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-lowest text-espresso-dark text-sm font-bold shadow-sm hover:bg-surface-container transition-all"
-					>
-						<span class="material-symbols-outlined text-base"
-							>download</span
-						>Ekspor CSV</button
-					><button
-						class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-espresso-dark text-on-primary text-sm font-bold shadow-md hover:bg-espresso-mid transition-all"
-					>
-						<span class="material-symbols-outlined text-base"
-							>print</span
-						>Cetak Laporan
-					</button>
-				</div>
-			</div>
-			<!-- Live Machine Status -->
-			<div
-				class="relative overflow-hidden bg-espresso-dark text-latte-foam rounded-xl p-4 md:p-6 shadow-xl"
-			>
-				<div
-					class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-roast-caramel/10 blur-2xl pointer-events-none"
-				></div>
-				<div
-					class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-				>
-					<div class="flex items-center gap-3">
-						<div
-							class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container-highest/20 text-roast-amber shrink-0"
-						>
-							<span
-								class="material-symbols-outlined text-xl animate-pulse"
-								>local_fire_department</span
-							><span
-								class="absolute top-1 right-1 w-2 h-2 rounded-full bg-processing-leaf ring-2 ring-espresso-dark"
-							></span>
-						</div>
-						<div>
-							<div class="flex items-center gap-2">
-								<span class="text-sm font-bold text-latte-foam"
-									>Mesin Drum Micro-Roaster</span
-								><span
-									class="bg-processing-leaf/20 text-tertiary-fixed px-2 py-0.5 rounded-full text-xs font-bold"
-									>READY</span
-								>
-							</div>
-							<p class="text-xs text-outline-variant">
-								Drum Stabil - Gas 2.4 kPa - Exhaust 85%
-							</p>
-						</div>
-					</div>
-					<div class="flex flex-wrap items-center gap-6">
-						<div>
-							<div
-								class="text-[10px] uppercase tracking-wider text-outline-variant"
-							>
-								Drum Temp
-							</div>
-							<div class="text-lg font-bold text-golden-honey">
-								195.4 C
-							</div>
-						</div>
-						<div>
-							<div
-								class="text-[10px] uppercase tracking-wider text-outline-variant"
-							>
-								Env Temp
-							</div>
-							<div class="text-lg font-bold text-latte-foam">
-								162.0 C
-							</div>
-						</div>
-						<button
-							class="bg-roast-caramel hover:bg-roast-deep text-on-primary px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-md transition-all"
-						>
-							<span class="material-symbols-outlined text-sm"
-								>monitor_heart</span
-							>Live Scope
-						</button>
-					</div>
-				</div>
-			</div>
-			<!-- KPI Cards -->
-			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-				<div
-					class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"
-				>
-					<div class="flex items-center justify-between mb-3">
-						<span
-							class="text-xs uppercase tracking-wider font-bold text-on-surface-variant"
-							>Omset Bulan Ini</span
-						>
-						<div
-							class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center"
-						>
-							<span class="material-symbols-outlined text-base"
-								>payments</span
-							>
-						</div>
-					</div>
-					<div class="text-lg font-extrabold text-espresso-dark">
-						Rp 48.650.000
-					</div>
-					<div
-						class="flex items-center gap-1 mt-1 text-xs text-tertiary font-bold"
-					>
-						<span class="material-symbols-outlined text-xs"
-							>arrow_upward</span
-						>+18.4%
-					</div>
-				</div>
-				<div
-					class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"
-				>
-					<div class="flex items-center justify-between mb-3">
-						<span
-							class="text-xs uppercase tracking-wider font-bold text-on-surface-variant"
-							>Biji Tersangrai</span
-						>
-						<div
-							class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center"
-						>
-							<span class="material-symbols-outlined text-base"
-								>grain</span
-							>
-						</div>
-					</div>
-					<div class="text-lg font-extrabold text-espresso-dark">
-						142
-						<span
-							class="text-sm font-normal text-on-surface-variant"
-							>Kg</span
-						>
-					</div>
-					<div
-						class="flex items-center gap-1 mt-1 text-xs text-roast-amber font-bold"
-					>
-						<span class="material-symbols-outlined text-xs"
-							>task_alt</span
-						>Batch #240 Selesai
-					</div>
-				</div>
-				<div
-					class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"
-				>
-					<div class="flex items-center justify-between mb-3">
-						<span
-							class="text-xs uppercase tracking-wider font-bold text-on-surface-variant"
-							>Pesanan Pending</span
-						>
-						<div
-							class="w-8 h-8 rounded-lg bg-surface-container-high text-roast-caramel flex items-center justify-center"
-						>
-							<span class="material-symbols-outlined text-base"
-								>inventory_2</span
-							>
-						</div>
-					</div>
-					<div class="text-lg font-extrabold text-espresso-dark">
-						18
-						<span
-							class="text-sm font-normal text-on-surface-variant"
-							>Pesanan</span
-						>
-					</div>
-					<div
-						class="flex items-center gap-1 mt-1 text-xs text-primary font-bold"
-					>
-						<span class="material-symbols-outlined text-xs"
-							>local_shipping</span
-						>Siap kirim
-					</div>
-				</div>
-				<div
-					class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"
-				>
-					<div class="flex items-center justify-between mb-3">
-						<span
-							class="text-xs uppercase tracking-wider font-bold text-on-surface-variant"
-							>Stok Green Beans</span
-						>
-						<div
-							class="w-8 h-8 rounded-lg bg-surface-container-high text-processing-leaf flex items-center justify-center"
-						>
-							<span class="material-symbols-outlined text-base"
-								>warehouse</span
-							>
-						</div>
-					</div>
-					<div class="text-lg font-extrabold text-espresso-dark">
-						860
-						<span
-							class="text-sm font-normal text-on-surface-variant"
-							>Kg</span
-						>
-					</div>
-					<div
-						class="flex items-center gap-1 mt-1 text-xs text-on-surface-variant"
-					>
-						<span
-							class="material-symbols-outlined text-xs text-processing-leaf"
-							>check_circle</span
-						>Climate Controlled
-					</div>
-				</div>
-			</div>
-			<!-- Orders Table -->
-			<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
-				<div
-					class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-3"
-				>
-					<div>
-						<div
-							class="text-xs uppercase font-bold text-roast-amber tracking-wider"
-						>
-							Antrian Pesanan
-						</div>
-						<h2 class="text-lg font-bold text-espresso-dark">
-							Manajemen Pesanan Terbaru
-						</h2>
-					</div>
-				</div>
-				<div class="overflow-x-auto">
-					<table class="w-full text-sm text-left">
-						<thead>
-							<tr
-								class="bg-surface-container-low text-on-surface-variant text-xs uppercase tracking-wider"
-							>
-								<th class="py-3 px-3 rounded-l-lg">ID</th>
-								<th class="py-3 px-3">Pembeli</th>
-								<th class="py-3 px-3">Produk</th>
-								<th class="py-3 px-3">Total</th>
-								<th class="py-3 px-3 rounded-r-lg">Status</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-surface-container-low">
-							<tr class="hover:bg-surface-container-low/50">
-								<td class="py-3 px-3 font-bold text-primary">
-									#KM-8841
-								</td>
-								<td class="py-3 px-3">Bima Aditya</td>
-								<td class="py-3 px-3">
-									Aceh Gayo Anaerobic (250g)
-								</td>
-								<td
-									class="py-3 px-3 font-bold text-espresso-dark"
-								>
-									Rp 145.000
-								</td>
-								<td class="py-3 px-3">
-									<span
-										class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/50 text-on-secondary-container text-xs font-bold"
-										>Menunggu Sangrai</span
-									>
-								</td>
-							</tr>
-							<tr class="hover:bg-surface-container-low/50">
-								<td class="py-3 px-3 font-bold text-primary">
-									#KM-8840
-								</td>
-								<td class="py-3 px-3">Kopi Titik Temu</td>
-								<td class="py-3 px-3">Flores Bajawa (3 Kg)</td>
-								<td
-									class="py-3 px-3 font-bold text-espresso-dark"
-								>
-									Rp 840.000
-								</td>
-								<td class="py-3 px-3">
-									<span
-										class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-processing-leaf/20 text-tertiary text-xs font-bold"
-										>Siap Kirim</span
-									>
-								</td>
-							</tr>
-							<tr class="hover:bg-surface-container-low/50">
-								<td class="py-3 px-3 font-bold text-primary">
-									#KM-8839
-								</td>
-								<td class="py-3 px-3">Sarah Nadira</td>
-								<td class="py-3 px-3">
-									Kamojang Lactic (200g)
-								</td>
-								<td
-									class="py-3 px-3 font-bold text-espresso-dark"
-								>
-									Rp 175.000
-								</td>
-								<td class="py-3 px-3">
-									<span
-										class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-processing-leaf/20 text-tertiary text-xs font-bold"
-										>Siap Kirim</span
-									>
-								</td>
-							</tr>
-							<tr
-								class="hover:bg-surface-container-low/50 opacity-75"
-							>
-								<td
-									class="py-3 px-3 font-bold text-on-surface-variant"
-								>
-									#KM-8838
-								</td>
-								<td class="py-3 px-3">Reza Pratama</td>
-								<td class="py-3 px-3">Toraja Sapan (500g)</td>
-								<td
-									class="py-3 px-3 font-bold text-espresso-dark"
-								>
-									Rp 210.000
-								</td>
-								<td class="py-3 px-3">
-									<span
-										class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-xs font-bold"
-										>Selesai</span
-									>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-				</div>
-			</div>
-		</main>
-		<footer
-			class="w-full bg-espresso-dark text-surface-container-lowest mt-16"
-		>
-			<div class="max-w-max-width mx-auto px-4 md:px-8 pt-16 pb-8">
-				<div
-					class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12"
-				>
-					<div class="space-y-4">
-						<div class="flex items-center gap-2">
-							<img
-								src="img/koma-logo.png"
-								alt="KoMa"
-								class="h-8 w-auto brightness-0 invert object-contain"
-								onerror="this.style.display='none'"
-							/><span
-								class="font-bold text-lg text-surface-container-lowest"
-								>KoMa</span
-							>
-						</div>
-						<p class="text-sm text-outline-variant leading-relaxed">
-							Biji kopi specialty Nusantara kurasi artisanal
-							dengan transparansi rasa dari petani hingga cangkir
-							Anda.
-						</p>
-					</div>
-					<div class="space-y-4">
-						<h4
-							class="font-bold text-golden-honey text-sm uppercase tracking-wider"
-						>
-							Menu
-						</h4>
-						<ul class="space-y-2 text-sm text-outline-variant">
-							<li>
-								<a
-									href="index.html"
-									class="hover:text-golden-honey transition-colors"
-									>Beranda</a
-								>
-							</li>
-							<li>
-								<a
-									href="products.html"
-									class="hover:text-golden-honey transition-colors"
-									>Produk</a
-								>
-							</li>
-							<li>
-								<a
-									href="cart.html"
-									class="hover:text-golden-honey transition-colors"
-									>Keranjang</a
-								>
-							</li>
-						</ul>
-					</div>
-					<div class="space-y-4">
-						<h4
-							class="font-bold text-golden-honey text-sm uppercase tracking-wider"
-						>
-							Hubungi Kami
-						</h4>
-						<ul class="space-y-2 text-sm text-outline-variant">
-							<li>+62 812-3456-7890</li>
-							<li>info@komacoffee.com</li>
-							<li>Jakarta, Indonesia</li>
-						</ul>
-					</div>
-					<div class="space-y-4">
-						<h4
-							class="font-bold text-golden-honey text-sm uppercase tracking-wider"
-						>
-							Ikuti Kami
-						</h4>
-						<div class="flex gap-2">
-							<a
-								href="#"
-								class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm"
-								>f</a
-							><a
-								href="#"
-								class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm"
-								>ig</a
-							>
-						</div>
-					</div>
-				</div>
-				<div
-					class="border-t border-white/10 pt-6 text-center text-xs text-outline-variant"
-				>
-					<p>
-						&copy; 2026 KoMa Specialty Coffee. Semua hak dilindungi.
-					</p>
-				</div>
-			</div>
-		</footer>
-		<!-- Scripts -->
-		<script src="js/config.js"></script>
-		<script src="js/auth.js"></script>
-		<script src="js/script.js"></script>
-	</body>
-</html>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Dashboard Admin - KoMa Roastery</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "secondary": "#855403",
+        "on-error": "#ffffff",
+        "processing-leaf": "#6F8352",
+        "surface-variant": "#f6ded1",
+        "inverse-primary": "#ffb786",
+        "on-background": "#251911",
+        "inverse-on-surface": "#ffede4",
+        "espresso-mid": "#3D2B1F",
+        "tertiary-fixed-dim": "#b8ce96",
+        "roast-amber": "#B87333",
+        "espresso-dark": "#2B1E16",
+        "surface": "#fff8f5",
+        "primary-container": "#a06235",
+        "on-secondary-container": "#784a00",
+        "on-primary-fixed": "#311300",
+        "surface-container": "#ffeadf",
+        "tertiary-container": "#647747",
+        "on-surface-variant": "#52443b",
+        "on-primary-fixed-variant": "#6d390f",
+        "on-primary-container": "#fff5f0",
+        "surface-container-lowest": "#ffffff",
+        "latte-crema": "#ECE2DA",
+        "secondary-container": "#ffbd6a",
+        "on-secondary-fixed-variant": "#653e00",
+        "primary": "#834a1f",
+        "on-primary": "#ffffff",
+        "primary-fixed-dim": "#ffb786",
+        "roast-caramel": "#A06235",
+        "error-container": "#ffdad6",
+        "surface-bright": "#fff8f5",
+        "tertiary-fixed": "#d4ebb1",
+        "outline-variant": "#d7c2b7",
+        "background": "#fff8f5",
+        "on-tertiary": "#ffffff",
+        "secondary-fixed-dim": "#fcba66",
+        "outline": "#85746a",
+        "error": "#ba1a1a",
+        "primary-fixed": "#ffdcc6",
+        "golden-honey": "#D99B4B",
+        "surface-dim": "#edd5c8",
+        "surface-container-high": "#fce3d6",
+        "on-error-container": "#93000a",
+        "surface-container-highest": "#f6ded1",
+        "tertiary": "#4c5e31",
+        "latte-light": "#F5EFEB",
+        "roast-deep": "#8C4820",
+        "on-tertiary-fixed-variant": "#3a4c21",
+        "on-secondary": "#ffffff",
+        "latte-foam": "#FDFBF7",
+        "on-secondary-fixed": "#2a1700",
+        "on-surface": "#251911"
+      },
+      "fontFamily": {
+        "display-lg": ["Epilogue", "sans-serif"],
+        "headline-xl": ["Epilogue", "sans-serif"],
+        "headline-lg": ["Epilogue", "sans-serif"],
+        "headline-md": ["Epilogue", "sans-serif"],
+        "headline-sm": ["Epilogue", "sans-serif"],
+        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+        "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+        "label-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "label-md": ["Plus Jakarta Sans", "sans-serif"],
+        "label-sm": ["Plus Jakarta Sans", "sans-serif"]
+      },
+      "spacing": {
+        "max-width": "1280px",
+        "space-xxs": "0.25rem",
+        "space-xs": "0.5rem",
+        "space-sm": "0.75rem",
+        "space-md": "1rem",
+        "space-lg": "1.5rem",
+        "space-xl": "2rem",
+        "space-2xl": "3rem",
+        "space-3xl": "4rem",
+        "margin-mobile": "1rem",
+        "margin-tablet": "2rem",
+        "margin-desktop": "3rem",
+        "gutter-desktop": "1.5rem"
+      }
+    }
+  }
+};</script></head>
+<body class="bg-background font-body-md text-on-surface antialiased">
+<nav class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<div class="max-w-max-width mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+<a class="flex items-center gap-2 flex-shrink-0 group" href="index.html">
+<img src="img/koma-logo.png" alt="KoMa" class="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+<div class="items-center gap-1 hidden"><span class="font-bold text-lg text-primary tracking-tight">Ko</span><span class="font-bold text-lg text-espresso-dark tracking-tight">Ma</span></div>
+</a>
+<div class="hidden lg:flex items-center gap-1 font-semibold text-sm text-on-surface-variant">
+<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="index.html">Beranda</a>
+<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="products.html">Produk</a>
+</div>
+<div class="flex items-center gap-2 sm:gap-3">
+<button class="p-2 rounded-full hover:bg-surface-container text-espresso-dark transition-colors" id="account-btn" onclick="location.href='login.html'">
+<span class="material-symbols-outlined text-xl">person</span>
+</button>
+<a class="relative flex items-center gap-2 bg-surface-container-low hover:bg-surface-container px-3 py-2 rounded-full border border-outline-variant/30 text-espresso-dark transition-colors" href="cart.html">
+<span class="material-symbols-outlined text-xl text-primary">shopping_bag</span>
+<span class="hidden sm:inline font-bold text-xs">Keranjang</span>
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center" id="cartCount">0</span>
+</a>
+<button class="lg:hidden p-2 rounded-xl hover:bg-surface-container text-espresso-dark" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="w-full max-w-max-width mx-auto px-4 md:px-8 py-8 space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="space-y-1"><div class="flex items-center gap-2 text-roast-amber"><span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL'1">tune</span><span class="text-xs uppercase tracking-wider font-bold">Roastery Operations & Control Hub</span></div><h1 class="text-xl text-espresso-dark font-extrabold tracking-tight">KoMa Roastery Management & Batch Control</h1><div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-base">calendar_today</span><span id="current-date">Loading...</span></div></div>
+<div class="flex flex-wrap items-center gap-2"><button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-lowest text-espresso-dark text-sm font-bold shadow-sm hover:bg-surface-container transition-all"><span class="material-symbols-outlined text-base">download</span>Ekspor CSV</button><button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-espresso-dark text-on-primary text-sm font-bold shadow-md hover:bg-espresso-mid transition-all"><span class="material-symbols-outlined text-base">print</span>Cetak Laporan</button></div>
+</div>
+<!-- Live Machine Status -->
+<div class="relative overflow-hidden bg-espresso-dark text-latte-foam rounded-xl p-4 md:p-6 shadow-xl">
+<div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-roast-caramel/10 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-center gap-3"><div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container-highest/20 text-roast-amber shrink-0"><span class="material-symbols-outlined text-xl animate-pulse">local_fire_department</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-processing-leaf ring-2 ring-espresso-dark"></span></div><div><div class="flex items-center gap-2"><span class="text-sm font-bold text-latte-foam">Mesin Drum Micro-Roaster</span><span class="bg-processing-leaf/20 text-tertiary-fixed px-2 py-0.5 rounded-full text-xs font-bold">READY</span></div><p class="text-xs text-outline-variant">Drum Stabil - Gas 2.4 kPa - Exhaust 85%</p></div></div>
+<div class="flex flex-wrap items-center gap-6"><div><div class="text-[10px] uppercase tracking-wider text-outline-variant">Drum Temp</div><div class="text-lg font-bold text-golden-honey">195.4 C</div></div><div><div class="text-[10px] uppercase tracking-wider text-outline-variant">Env Temp</div><div class="text-lg font-bold text-latte-foam">162.0 C</div></div><button class="bg-roast-caramel hover:bg-roast-deep text-on-primary px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-md transition-all"><span class="material-symbols-outlined text-sm">monitor_heart</span>Live Scope</button></div>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Omset Bulan Ini</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center"><span class="material-symbols-outlined text-base">payments</span></div></div><div class="text-lg font-extrabold text-espresso-dark" id="stat-revenue">Rp 48.650.000</div><div class="flex items-center gap-1 mt-1 text-xs text-tertiary font-bold"><span class="material-symbols-outlined text-xs">arrow_upward</span>+18.4%</div></div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Biji Tersangrai</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center"><span class="material-symbols-outlined text-base">grain</span></div></div><div class="text-lg font-extrabold text-espresso-dark">142 <span class="text-sm font-normal text-on-surface-variant">Kg</span></div><div class="flex items-center gap-1 mt-1 text-xs text-roast-amber font-bold"><span class="material-symbols-outlined text-xs">task_alt</span>Batch #240 Selesai</div></div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Pesanan Pending</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-roast-caramel flex items-center justify-center"><span class="material-symbols-outlined text-base">inventory_2</span></div></div><div class="text-lg font-extrabold text-espresso-dark" id="stat-pending-orders">18 <span class="text-sm font-normal text-on-surface-variant">Pesanan</span></div><div class="flex items-center gap-1 mt-1 text-xs text-primary font-bold"><span class="material-symbols-outlined text-xs">local_shipping</span>Siap kirim</div></div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Stok Green Beans</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-processing-leaf flex items-center justify-center"><span class="material-symbols-outlined text-base">warehouse</span></div></div><div class="text-lg font-extrabold text-espresso-dark">860 <span class="text-sm font-normal text-on-surface-variant">Kg</span></div><div class="flex items-center gap-1 mt-1 text-xs text-on-surface-variant"><span class="material-symbols-outlined text-xs text-processing-leaf">check_circle</span>Climate Controlled</div></div>
+</div>
+<!-- Orders Table -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-3"><div><div class="text-xs uppercase font-bold text-roast-amber tracking-wider">Antrian Pesanan</div><h2 class="text-lg font-bold text-espresso-dark">Manajemen Pesanan Terbaru</h2></div></div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left"><thead><tr class="bg-surface-container-low text-on-surface-variant text-xs uppercase tracking-wider"><th class="py-3 px-3 rounded-l-lg">ID</th><th class="py-3 px-3">Pembeli</th><th class="py-3 px-3">Produk</th><th class="py-3 px-3">Total</th><th class="py-3 px-3 rounded-r-lg">Status</th></tr></thead>
+<tbody class="divide-y divide-surface-container-low" id="admin-orders-body">
+<tr class="hover:bg-surface-container-low/50"><td class="py-3 px-3 font-bold text-primary">#KM-8841</td><td class="py-3 px-3">Bima Aditya</td><td class="py-3 px-3">Aceh Gayo Anaerobic (250g)</td><td class="py-3 px-3 font-bold text-espresso-dark">Rp 145.000</td><td class="py-3 px-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/50 text-on-secondary-container text-xs font-bold">Menunggu Sangrai</span></td></tr>
+<tr class="hover:bg-surface-container-low/50"><td class="py-3 px-3 font-bold text-primary">#KM-8840</td><td class="py-3 px-3">Kopi Titik Temu</td><td class="py-3 px-3">Flores Bajawa (3 Kg)</td><td class="py-3 px-3 font-bold text-espresso-dark">Rp 840.000</td><td class="py-3 px-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-processing-leaf/20 text-tertiary text-xs font-bold">Siap Kirim</span></td></tr>
+<tr class="hover:bg-surface-container-low/50"><td class="py-3 px-3 font-bold text-primary">#KM-8839</td><td class="py-3 px-3">Sarah Nadira</td><td class="py-3 px-3">Kamojang Lactic (200g)</td><td class="py-3 px-3 font-bold text-espresso-dark">Rp 175.000</td><td class="py-3 px-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-processing-leaf/20 text-tertiary text-xs font-bold">Siap Kirim</span></td></tr>
+<tr class="hover:bg-surface-container-low/50 opacity-75"><td class="py-3 px-3 font-bold text-on-surface-variant">#KM-8838</td><td class="py-3 px-3">Reza Pratama</td><td class="py-3 px-3">Toraja Sapan (500g)</td><td class="py-3 px-3 font-bold text-espresso-dark">Rp 210.000</td><td class="py-3 px-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-xs font-bold">Selesai</span></td></tr>
+</tbody></table>
+</div>
+</div>
+</main>
+<footer class="w-full bg-espresso-dark text-surface-container-lowest mt-16">
+<div class="max-w-max-width mx-auto px-4 md:px-8 pt-16 pb-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12">
+<div class="space-y-4">
+<div class="flex items-center gap-2"><img src="img/koma-logo.png" alt="KoMa" class="h-8 w-auto brightness-0 invert object-contain" onerror="this.style.display='none'"/><span class="font-bold text-lg text-surface-container-lowest">KoMa</span></div>
+<p class="text-sm text-outline-variant leading-relaxed">Biji kopi specialty Nusantara kurasi artisanal dengan transparansi rasa dari petani hingga cangkir Anda.</p>
+</div>
+<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Menu</h4><ul class="space-y-2 text-sm text-outline-variant"><li><a href="index.html" class="hover:text-golden-honey transition-colors">Beranda</a></li><li><a href="products.html" class="hover:text-golden-honey transition-colors">Produk</a></li><li><a href="cart.html" class="hover:text-golden-honey transition-colors">Keranjang</a></li></ul></div>
+<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Hubungi Kami</h4><ul class="space-y-2 text-sm text-outline-variant"><li>+62 812-3456-7890</li><li>info@komacoffee.com</li><li>Jakarta, Indonesia</li></ul></div>
+<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Ikuti Kami</h4><div class="flex gap-2"><a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm">f</a><a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm">ig</a></div></div>
+</div>
+<div class="border-t border-white/10 pt-6 text-center text-xs text-outline-variant"><p>&copy; 2026 KoMa Specialty Coffee. Semua hak dilindungi.</p></div>
+</div>
+</footer>
+<script src="js/config.js"></script><script src="js/auth.js"></script><script src="js/api.js"></script>
+<script>
+var now=new Date();var d=document.getElementById('current-date');if(d){var days=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabit'];var months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];d.textContent=days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();}
+</script>
+</body></html>
