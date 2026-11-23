@@ -1,1038 +1,334 @@
-<!doctype html>
-<html lang="id">
-	<head>
-		<meta charset="utf-8" />
-		<meta content="width=device-width, initial-scale=1.0" name="viewport" />
-		<title>KoMa Specialty Indonesian Coffee</title>
-		<link href="https://fonts.googleapis.com" rel="preconnect" />
-		<link
-			crossorigin=""
-			href="https://fonts.gstatic.com"
-			rel="preconnect"
-		/>
-		<link
-			href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
-			rel="stylesheet"
-		/>
-		<link
-			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-			rel="stylesheet"
-		/>
-		<link
-			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-			rel="stylesheet"
-		/>
-		<script src="https://cdn.tailwindcss.com"></script>
-		<script src="js/tailwind-config.js"></script>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>KoMa Specialty Indonesian Coffee</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "secondary": "#855403",
+        "on-error": "#ffffff",
+        "processing-leaf": "#6F8352",
+        "surface-variant": "#f6ded1",
+        "inverse-primary": "#ffb786",
+        "on-background": "#251911",
+        "inverse-on-surface": "#ffede4",
+        "espresso-mid": "#3D2B1F",
+        "tertiary-fixed-dim": "#b8ce96",
+        "roast-amber": "#B87333",
+        "espresso-dark": "#2B1E16",
+        "surface": "#fff8f5",
+        "primary-container": "#a06235",
+        "on-secondary-container": "#784a00",
+        "on-primary-fixed": "#311300",
+        "surface-container": "#ffeadf",
+        "tertiary-container": "#647747",
+        "on-surface-variant": "#52443b",
+        "on-primary-fixed-variant": "#6d390f",
+        "on-primary-container": "#fff5f0",
+        "surface-container-lowest": "#ffffff",
+        "latte-crema": "#ECE2DA",
+        "secondary-container": "#ffbd6a",
+        "on-secondary-fixed-variant": "#653e00",
+        "primary": "#834a1f",
+        "on-primary": "#ffffff",
+        "primary-fixed-dim": "#ffb786",
+        "roast-caramel": "#A06235",
+        "error-container": "#ffdad6",
+        "surface-bright": "#fff8f5",
+        "tertiary-fixed": "#d4ebb1",
+        "outline-variant": "#d7c2b7",
+        "background": "#fff8f5",
+        "on-tertiary": "#ffffff",
+        "secondary-fixed-dim": "#fcba66",
+        "outline": "#85746a",
+        "error": "#ba1a1a",
+        "primary-fixed": "#ffdcc6",
+        "golden-honey": "#D99B4B",
+        "surface-dim": "#edd5c8",
+        "surface-container-high": "#fce3d6",
+        "on-error-container": "#93000a",
+        "surface-container-highest": "#f6ded1",
+        "tertiary": "#4c5e31",
+        "latte-light": "#F5EFEB",
+        "roast-deep": "#8C4820",
+        "on-tertiary-fixed-variant": "#3a4c21",
+        "on-secondary": "#ffffff",
+        "latte-foam": "#FDFBF7",
+        "on-secondary-fixed": "#2a1700",
+        "on-surface": "#251911"
+      },
+      "fontFamily": {
+        "display-lg": ["Epilogue", "sans-serif"],
+        "headline-xl": ["Epilogue", "sans-serif"],
+        "headline-lg": ["Epilogue", "sans-serif"],
+        "headline-md": ["Epilogue", "sans-serif"],
+        "headline-sm": ["Epilogue", "sans-serif"],
+        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+        "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+        "label-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "label-md": ["Plus Jakarta Sans", "sans-serif"],
+        "label-sm": ["Plus Jakarta Sans", "sans-serif"]
+      },
+      "spacing": {
+        "max-width": "1280px",
+        "space-xxs": "0.25rem",
+        "space-xs": "0.5rem",
+        "space-sm": "0.75rem",
+        "space-md": "1rem",
+        "space-lg": "1.5rem",
+        "space-xl": "2rem",
+        "space-2xl": "3rem",
+        "space-3xl": "4rem",
+        "margin-mobile": "1rem",
+        "margin-tablet": "2rem",
+        "margin-desktop": "3rem",
+        "gutter-desktop": "1.5rem"
+      }
+    }
+  }
+};</script></head>
+<body class="bg-background font-body-md text-on-surface antialiased">
+<nav class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<div class="max-w-max-width mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+<a class="flex items-center gap-2 flex-shrink-0 group" href="index.html">
+<img src="img/koma-logo.png" alt="KoMa" class="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+<div class="items-center gap-1 hidden"><span class="font-bold text-lg text-primary tracking-tight">Ko</span><span class="font-bold text-lg text-espresso-dark tracking-tight">Ma</span></div>
+</a>
+<div class="hidden lg:flex items-center gap-1 font-semibold text-sm text-on-surface-variant">
+<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="index.html">Beranda</a>
+<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="products.html">Produk</a>
+</div>
+<div class="flex items-center gap-2 sm:gap-3">
+<button class="p-2 rounded-full hover:bg-surface-container text-espresso-dark transition-colors" id="account-btn" onclick="location.href='login.html'">
+<span class="material-symbols-outlined text-xl">person</span>
+</button>
+<a class="relative flex items-center gap-2 bg-surface-container-low hover:bg-surface-container px-3 py-2 rounded-full border border-outline-variant/30 text-espresso-dark transition-colors" href="cart.html">
+<span class="material-symbols-outlined text-xl text-primary">shopping_bag</span>
+<span class="hidden sm:inline font-bold text-xs">Keranjang</span>
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center" id="cartCount">0</span>
+</a>
+<button class="lg:hidden p-2 rounded-xl hover:bg-surface-container text-espresso-dark" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-espresso-dark text-surface-container-lowest px-5 py-3.5 rounded-2xl shadow-2xl" id="cart-toast">
+<span class="material-symbols-outlined text-golden-honey text-2xl">check_circle</span>
+<div><p class="font-bold text-xs" id="toast-title">Berhasil ditambahkan!</p><p class="text-[11px] text-outline-variant" id="toast-desc">Biji kopi dimasukkan ke keranjang belanja.</p></div>
+</div>
 
-		<!-- Page Specific Styles -->
-		<link href="css/index.css" rel="stylesheet" />
-	</head>
-	<body class="bg-background font-body-md text-on-surface antialiased">
-		<nav
-			class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm"
-		>
-			<div
-				class="max-w-max-width mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4"
-			>
-				<a
-					class="flex items-center gap-2 flex-shrink-0 group"
-					href="index.html"
-				>
-					<img
-						src="img/koma-logo.png"
-						alt="KoMa"
-						class="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-						onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-					/>
-					<div class="items-center gap-1 hidden">
-						<span
-							class="font-bold text-lg text-primary tracking-tight"
-							>Ko</span
-						><span
-							class="font-bold text-lg text-espresso-dark tracking-tight"
-							>Ma</span
-						>
-					</div>
-				</a>
-				<div
-					class="hidden lg:flex items-center gap-1 font-semibold text-sm text-on-surface-variant"
-				>
-					<a
-						class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all"
-						href="index.html"
-						>Beranda</a
-					>
-					<a
-						class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all"
-						href="products.html"
-						>Produk</a
-					>
-				</div>
-				<div class="flex items-center gap-2 sm:gap-3">
-					<button
-						class="p-2 rounded-full hover:bg-surface-container text-espresso-dark transition-colors"
-						id="account-btn"
-						onclick="location.href='login.html'"
-					>
-						<span class="material-symbols-outlined text-xl"
-							>person</span
-						>
-					</button>
-					<a
-						class="relative flex items-center gap-2 bg-surface-container-low hover:bg-surface-container px-3 py-2 rounded-full border border-outline-variant/30 text-espresso-dark transition-colors"
-						href="cart.html"
-					>
-						<span
-							class="material-symbols-outlined text-xl text-primary"
-							>shopping_bag</span
-						>
-						<span class="hidden sm:inline font-bold text-xs"
-							>Keranjang</span
-						>
-						<span
-							class="w-5 h-5 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center"
-							id="cartCount"
-							>0</span
-						>
-					</a>
-					<button
-						class="lg:hidden p-2 rounded-xl hover:bg-surface-container text-espresso-dark"
-						onclick="document.getElementById('mobile-nav').classList.toggle('hidden')"
-					>
-						<span class="material-symbols-outlined text-2xl"
-							>menu</span
-						>
-					</button>
-				</div>
-			</div>
-		</nav>
-		<main>
-			<!-- Toast Notification -->
-			<div
-				class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-espresso-dark text-surface-container-lowest px-5 py-3.5 rounded-2xl shadow-2xl"
-				id="cart-toast"
-			>
-				<span
-					class="material-symbols-outlined text-golden-honey text-2xl"
-					>check_circle</span
-				>
-				<div>
-					<p class="font-bold text-xs" id="toast-title">
-						Berhasil ditambahkan!
-					</p>
-					<p class="text-[11px] text-outline-variant" id="toast-desc">
-						Biji kopi dimasukkan ke keranjang belanja.
-					</p>
-				</div>
-			</div>
+<!-- HERO SECTION -->
+<section class="relative w-full overflow-hidden bg-gradient-to-b from-surface to-surface-container-low py-16 md:py-24">
+<div class="max-w-max-width mx-auto px-4 md:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<div class="lg:col-span-7 flex flex-col items-start">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full mb-4 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-golden-honey animate-pulse"></span>
+<span class="font-bold text-xs uppercase tracking-wider text-primary">Panen Nusantara Terpilih - Specialty Grade</span>
+</div>
+<h1 class="text-3xl sm:text-4xl md:text-5xl text-espresso-dark font-extrabold tracking-tight leading-[1.1] mb-4">
+Eksplorasi Keaslian <span class="text-primary italic">Rasa Kopi</span> Nusantara di Setiap Seduhan.
+</h1>
+<p class="text-base text-on-surface-variant max-w-xl mb-6">
+Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Specialty</span> disangrai artisanal setiap minggu dari lereng Aceh Gayo hingga tanah vulkanik Flores Bajawa. Nikmati kesegaran cupping grade tertinggi.
+</p>
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-xl p-4 shadow-sm mb-6">
+<div class="flex items-center justify-between text-xs uppercase text-on-surface-variant mb-2"><span class="font-bold">Spektrum Sangrai Presisi</span><span class="text-golden-honey font-bold">Light - Medium - Dark</span></div>
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="bg-surface-container-low p-2 rounded-lg hover:-translate-y-0.5 transition-transform"><div class="w-3 h-3 rounded-full bg-roast-amber mx-auto mb-1"></div><div class="text-xs font-bold text-espresso-dark">Light Roast</div><div class="text-[10px] text-on-surface-variant">Floral & Citric</div></div>
+<div class="bg-surface-container-low p-2 rounded-lg hover:-translate-y-0.5 transition-transform"><div class="w-3 h-3 rounded-full bg-primary-container mx-auto mb-1"></div><div class="text-xs font-bold text-espresso-dark">Medium Roast</div><div class="text-[10px] text-on-surface-variant">Caramel & Nutty</div></div>
+<div class="bg-surface-container-low p-2 rounded-lg hover:-translate-y-0.5 transition-transform"><div class="w-3 h-3 rounded-full bg-espresso-dark mx-auto mb-1"></div><div class="text-xs font-bold text-espresso-dark">Dark Roast</div><div class="text-[10px] text-on-surface-variant">Cocoa & Bold</div></div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+<a href="products.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm px-6 py-3 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+<span class="material-symbols-outlined text-lg">local_mall</span><span>Beli Biji Kopi Segar</span>
+</a>
+<a href="register.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container text-espresso-dark font-bold text-sm px-6 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300">
+<span class="material-symbols-outlined text-golden-honey text-lg">tune</span><span>Jadi Member KoMa</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="relative rounded-2xl overflow-hidden shadow-2xl bg-espresso-dark p-2">
+<div class="relative overflow-hidden rounded-xl aspect-[4/3] sm:aspect-square">
+<img src="img/petik.jpeg" alt="Varietas Kopi KoMa" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/>
+<div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/80 via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+<div class="backdrop-blur-md bg-espresso-dark/70 text-on-primary px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg"><span class="material-symbols-outlined text-golden-honey text-base">verified</span><span class="text-xs font-bold">Specialty Grade &gt;84 SCA</span></div>
+<div class="backdrop-blur-md bg-surface/90 text-espresso-dark px-3 py-1 rounded-full text-xs font-bold shadow">100% Arabica</div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 backdrop-blur-md bg-surface-container-lowest/90 rounded-xl p-3 shadow-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-primary text-2xl">local_fire_department</span><div><div class="text-xs font-bold text-espresso-dark">Freshly Roasted</div><div class="text-[10px] text-on-surface-variant">Disangrai mingguan - Siap seduh optimal</div></div></div>
+<span class="px-2 py-1 bg-surface-container text-primary font-bold text-[10px] rounded">Resting Ready</span>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute -top-10 -right-10 w-48 h-48 bg-golden-honey/20 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-48 h-48 bg-primary/20 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+</div>
+</div>
+</div>
+</section>
 
-			<!-- HERO SECTION -->
-			<section
-				class="relative w-full overflow-hidden bg-gradient-to-b from-surface to-surface-container-low py-16 md:py-24"
-			>
-				<div class="max-w-max-width mx-auto px-4 md:px-8">
-					<div
-						class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-					>
-						<div class="lg:col-span-7 flex flex-col items-start">
-							<div
-								class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full mb-4 shadow-sm"
-							>
-								<span
-									class="w-2 h-2 rounded-full bg-golden-honey animate-pulse"
-								></span>
-								<span
-									class="font-bold text-xs uppercase tracking-wider text-primary"
-									>Panen Nusantara Terpilih - Specialty
-									Grade</span
-								>
-							</div>
-							<h1
-								class="text-3xl sm:text-4xl md:text-5xl text-espresso-dark font-extrabold tracking-tight leading-[1.1] mb-4"
-							>
-								Eksplorasi Keaslian
-								<span class="text-primary italic"
-									>Rasa Kopi</span
-								>
-								Nusantara di Setiap Seduhan.
-							</h1>
-							<p
-								class="text-base text-on-surface-variant max-w-xl mb-6"
-							>
-								Biji kopi
-								<span class="text-espresso-dark font-semibold"
-									>100% Single Origin Specialty</span
-								>
-								disangrai artisanal setiap minggu dari lereng
-								Aceh Gayo hingga tanah vulkanik Flores Bajawa.
-								Nikmati kesegaran cupping grade tertinggi.
-							</p>
-							<div
-								class="w-full max-w-lg bg-surface-container-lowest rounded-xl p-4 shadow-sm mb-6"
-							>
-								<div
-									class="flex items-center justify-between text-xs uppercase text-on-surface-variant mb-2"
-								>
-									<span class="font-bold"
-										>Spektrum Sangrai Presisi</span
-									><span class="text-golden-honey font-bold"
-										>Light - Medium - Dark</span
-									>
-								</div>
-								<div class="grid grid-cols-3 gap-2 text-center">
-									<div
-										class="bg-surface-container-low p-2 rounded-lg hover:-translate-y-0.5 transition-transform"
-									>
-										<div
-											class="w-3 h-3 rounded-full bg-roast-amber mx-auto mb-1"
-										></div>
-										<div
-											class="text-xs font-bold text-espresso-dark"
-										>
-											Light Roast
-										</div>
-										<div
-											class="text-[10px] text-on-surface-variant"
-										>
-											Floral & Citric
-										</div>
-									</div>
-									<div
-										class="bg-surface-container-low p-2 rounded-lg hover:-translate-y-0.5 transition-transform"
-									>
-										<div
-											class="w-3 h-3 rounded-full bg-primary-container mx-auto mb-1"
-										></div>
-										<div
-											class="text-xs font-bold text-espresso-dark"
-										>
-											Medium Roast
-										</div>
-										<div
-											class="text-[10px] text-on-surface-variant"
-										>
-											Caramel & Nutty
-										</div>
-									</div>
-									<div
-										class="bg-surface-container-low p-2 rounded-lg hover:-translate-y-0.5 transition-transform"
-									>
-										<div
-											class="w-3 h-3 rounded-full bg-espresso-dark mx-auto mb-1"
-										></div>
-										<div
-											class="text-xs font-bold text-espresso-dark"
-										>
-											Dark Roast
-										</div>
-										<div
-											class="text-[10px] text-on-surface-variant"
-										>
-											Cocoa & Bold
-										</div>
-									</div>
-								</div>
-							</div>
-							<div
-								class="flex flex-wrap items-center gap-3 w-full sm:w-auto"
-							>
-								<a
-									href="products.html"
-									class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm px-6 py-3 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5"
-								>
-									<span
-										class="material-symbols-outlined text-lg"
-										>local_mall</span
-									><span>Beli Biji Kopi Segar</span>
-								</a>
-								<a
-									href="register.html"
-									class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container text-espresso-dark font-bold text-sm px-6 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
-								>
-									<span
-										class="material-symbols-outlined text-golden-honey text-lg"
-										>tune</span
-									><span>Jadi Member KoMa</span>
-								</a>
-							</div>
-						</div>
-						<div class="lg:col-span-5 relative">
-							<div
-								class="relative rounded-2xl overflow-hidden shadow-2xl bg-espresso-dark p-2"
-							>
-								<div
-									class="relative overflow-hidden rounded-xl aspect-[4/3] sm:aspect-square"
-								>
-									<img
-										src="img/petik.jpeg"
-										alt="Varietas Kopi KoMa"
-										class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-									/>
-									<div
-										class="absolute inset-0 bg-gradient-to-t from-espresso-dark/80 via-transparent to-transparent"
-									></div>
-									<div
-										class="absolute top-4 left-4 right-4 flex items-center justify-between"
-									>
-										<div
-											class="backdrop-blur-md bg-espresso-dark/70 text-on-primary px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg"
-										>
-											<span
-												class="material-symbols-outlined text-golden-honey text-base"
-												>verified</span
-											><span class="text-xs font-bold"
-												>Specialty Grade &gt;84
-												SCA</span
-											>
-										</div>
-										<div
-											class="backdrop-blur-md bg-surface/90 text-espresso-dark px-3 py-1 rounded-full text-xs font-bold shadow"
-										>
-											100% Arabica
-										</div>
-									</div>
-									<div
-										class="absolute bottom-4 left-4 right-4 backdrop-blur-md bg-surface-container-lowest/90 rounded-xl p-3 shadow-lg"
-									>
-										<div
-											class="flex items-center justify-between"
-										>
-											<div
-												class="flex items-center gap-2.5"
-											>
-												<span
-													class="material-symbols-outlined text-primary text-2xl"
-													>local_fire_department</span
-												>
-												<div>
-													<div
-														class="text-xs font-bold text-espresso-dark"
-													>
-														Freshly Roasted
-													</div>
-													<div
-														class="text-[10px] text-on-surface-variant"
-													>
-														Disangrai mingguan -
-														Siap seduh optimal
-													</div>
-												</div>
-											</div>
-											<span
-												class="px-2 py-1 bg-surface-container text-primary font-bold text-[10px] rounded"
-												>Resting Ready</span
-											>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div
-								class="absolute -top-10 -right-10 w-48 h-48 bg-golden-honey/20 rounded-full blur-3xl -z-10 pointer-events-none"
-							></div>
-							<div
-								class="absolute -bottom-10 -left-10 w-48 h-48 bg-primary/20 rounded-full blur-3xl -z-10 pointer-events-none"
-							></div>
-						</div>
-					</div>
-				</div>
-			</section>
+<!-- ROAST SPECTRUM SELECTOR -->
+<section class="w-full py-12 bg-surface-container-low">
+<div class="max-w-max-width mx-auto px-4 md:px-8">
+<div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-md">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+<div><span class="text-xs text-golden-honey uppercase tracking-widest font-bold">Spektrum Rasa & Derajat Sangrai</span><h2 class="text-xl md:text-2xl text-espresso-dark font-extrabold mt-1">Pilih Karakter Seduhan Anda</h2></div>
+<p class="text-sm text-on-surface-variant max-w-md">Setiap profil sangrai mengeluarkan senyawa aromatik spesifik dari terroir tanah nusantara.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+<div class="roast-tile cursor-pointer group bg-surface-container-low hover:bg-surface-container rounded-xl p-4 transition-all duration-300" data-roast-filter="light">
+<div class="flex items-center justify-between mb-3"><span class="text-sm font-bold text-espresso-dark group-hover:text-primary transition-colors">Light Roast</span><span class="px-2 py-0.5 rounded-full bg-golden-honey/20 text-secondary text-xs font-bold">High Acidity</span></div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden mb-3"><div class="h-full bg-golden-honey w-1/3 rounded-full"></div></div>
+<p class="text-xs text-on-surface-variant mb-3">Dominan rasa buah segar, bunga melati, dan madu lembut. Cocok untuk V60, Kalita.</p>
+<div class="flex flex-wrap gap-1"><span class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark">Citrus Floral</span><span class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark">Tea-like Body</span></div>
+</div>
+<div class="roast-tile cursor-pointer group bg-surface-container rounded-xl p-4 shadow-sm transition-all duration-300" data-roast-filter="medium">
+<div class="flex items-center justify-between mb-3"><span class="text-sm font-bold text-primary">Medium Roast</span><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary text-xs font-bold">Most Popular</span></div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden mb-3"><div class="h-full bg-primary-container w-2/3 rounded-full"></div></div>
+<p class="text-xs text-on-surface-variant mb-3">Keseimbangan manis karamel, cokelat susu, asam buah matang. Ideal untuk Aeropress & French Press.</p>
+<div class="flex flex-wrap gap-1"><span class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark">Brown Sugar</span><span class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark">Roasted Nutty</span></div>
+</div>
+<div class="roast-tile cursor-pointer group bg-surface-container-low hover:bg-surface-container rounded-xl p-4 transition-all duration-300" data-roast-filter="dark">
+<div class="flex items-center justify-between mb-3"><span class="text-sm font-bold text-espresso-dark group-hover:text-primary transition-colors">Dark Roast</span><span class="px-2 py-0.5 rounded-full bg-espresso-mid/20 text-espresso-dark text-xs font-bold">Bold & Crema</span></div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden mb-3"><div class="h-full bg-espresso-dark w-full rounded-full"></div></div>
+<p class="text-xs text-on-surface-variant mb-3">Kental berbobot dengan cokelat pahit pekat, rempah hangat. Sempurna untuk Espresso & Kopi Susu.</p>
+<div class="flex flex-wrap gap-1"><span class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark">Dark Cacao</span><span class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark">Heavy Crema</span></div>
+</div>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pb-1" id="catalog-category-tabs">
+<button class="filter-btn active whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-primary text-on-primary transition-colors shadow-sm" data-category="all">Semua Pilihan</button>
+<button class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-surface-container hover:bg-surface-container-high text-espresso-dark transition-colors" data-category="single-origin">Single Origin Nusantara</button>
+<button class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-surface-container hover:bg-surface-container-high text-espresso-dark transition-colors" data-category="house-blend">House Blend</button>
+<button class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-surface-container hover:bg-surface-container-high text-espresso-dark transition-colors" data-category="filter-roast">Filter Roast (V60)</button>
+<button class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-surface-container hover:bg-surface-container-high text-espresso-dark transition-colors" data-category="espresso-roast">Espresso & Kopi Susu</button>
+</div>
+</div>
+</div>
+</section>
 
-			<!-- ROAST SPECTRUM SELECTOR -->
-			<section class="w-full py-12 bg-surface-container-low">
-				<div class="max-w-max-width mx-auto px-4 md:px-8">
-					<div
-						class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-md"
-					>
-						<div
-							class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6"
-						>
-							<div>
-								<span
-									class="text-xs text-golden-honey uppercase tracking-widest font-bold"
-									>Spektrum Rasa & Derajat Sangrai</span
-								>
-								<h2
-									class="text-xl md:text-2xl text-espresso-dark font-extrabold mt-1"
-								>
-									Pilih Karakter Seduhan Anda
-								</h2>
-							</div>
-							<p class="text-sm text-on-surface-variant max-w-md">
-								Setiap profil sangrai mengeluarkan senyawa
-								aromatik spesifik dari terroir tanah nusantara.
-							</p>
-						</div>
-						<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-							<div
-								class="roast-tile cursor-pointer group bg-surface-container-low hover:bg-surface-container rounded-xl p-4 transition-all duration-300"
-								data-roast-filter="light"
-							>
-								<div
-									class="flex items-center justify-between mb-3"
-								>
-									<span
-										class="text-sm font-bold text-espresso-dark group-hover:text-primary transition-colors"
-										>Light Roast</span
-									><span
-										class="px-2 py-0.5 rounded-full bg-golden-honey/20 text-secondary text-xs font-bold"
-										>High Acidity</span
-									>
-								</div>
-								<div
-									class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden mb-3"
-								>
-									<div
-										class="h-full bg-golden-honey w-1/3 rounded-full"
-									></div>
-								</div>
-								<p class="text-xs text-on-surface-variant mb-3">
-									Dominan rasa buah segar, bunga melati, dan
-									madu lembut. Cocok untuk V60, Kalita.
-								</p>
-								<div class="flex flex-wrap gap-1">
-									<span
-										class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark"
-										>Citrus Floral</span
-									><span
-										class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark"
-										>Tea-like Body</span
-									>
-								</div>
-							</div>
-							<div
-								class="roast-tile cursor-pointer group bg-surface-container rounded-xl p-4 shadow-sm transition-all duration-300"
-								data-roast-filter="medium"
-							>
-								<div
-									class="flex items-center justify-between mb-3"
-								>
-									<span class="text-sm font-bold text-primary"
-										>Medium Roast</span
-									><span
-										class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary text-xs font-bold"
-										>Most Popular</span
-									>
-								</div>
-								<div
-									class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden mb-3"
-								>
-									<div
-										class="h-full bg-primary-container w-2/3 rounded-full"
-									></div>
-								</div>
-								<p class="text-xs text-on-surface-variant mb-3">
-									Keseimbangan manis karamel, cokelat susu,
-									asam buah matang. Ideal untuk Aeropress &
-									French Press.
-								</p>
-								<div class="flex flex-wrap gap-1">
-									<span
-										class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark"
-										>Brown Sugar</span
-									><span
-										class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark"
-										>Roasted Nutty</span
-									>
-								</div>
-							</div>
-							<div
-								class="roast-tile cursor-pointer group bg-surface-container-low hover:bg-surface-container rounded-xl p-4 transition-all duration-300"
-								data-roast-filter="dark"
-							>
-								<div
-									class="flex items-center justify-between mb-3"
-								>
-									<span
-										class="text-sm font-bold text-espresso-dark group-hover:text-primary transition-colors"
-										>Dark Roast</span
-									><span
-										class="px-2 py-0.5 rounded-full bg-espresso-mid/20 text-espresso-dark text-xs font-bold"
-										>Bold & Crema</span
-									>
-								</div>
-								<div
-									class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden mb-3"
-								>
-									<div
-										class="h-full bg-espresso-dark w-full rounded-full"
-									></div>
-								</div>
-								<p class="text-xs text-on-surface-variant mb-3">
-									Kental berbobot dengan cokelat pahit pekat,
-									rempah hangat. Sempurna untuk Espresso &
-									Kopi Susu.
-								</p>
-								<div class="flex flex-wrap gap-1">
-									<span
-										class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark"
-										>Dark Cacao</span
-									><span
-										class="text-[10px] font-semibold bg-surface-container-lowest px-2 py-1 rounded text-espresso-dark"
-										>Heavy Crema</span
-									>
-								</div>
-							</div>
-						</div>
-						<div
-							class="flex items-center gap-2 overflow-x-auto pb-1"
-							id="catalog-category-tabs"
-						>
-							<button
-								class="filter-btn active whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-primary text-on-primary transition-colors shadow-sm"
-								data-category="all"
-							>
-								Semua Pilihan
-							</button>
-							<button
-								class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-surface-container hover:bg-surface-container-high text-espresso-dark transition-colors"
-								data-category="single-origin"
-							>
-								Single Origin Nusantara
-							</button>
-							<button
-								class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-surface-container hover:bg-surface-container-high text-espresso-dark transition-colors"
-								data-category="house-blend"
-							>
-								House Blend
-							</button>
-							<button
-								class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-surface-container hover:bg-surface-container-high text-espresso-dark transition-colors"
-								data-category="filter-roast"
-							>
-								Filter Roast (V60)
-							</button>
-							<button
-								class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-surface-container hover:bg-surface-container-high text-espresso-dark transition-colors"
-								data-category="espresso-roast"
-							>
-								Espresso & Kopi Susu
-							</button>
-						</div>
-					</div>
-				</div>
-			</section>
+<!-- FEATURED PRODUCTS PREVIEW -->
+<section class="w-full py-16 md:py-20 bg-surface" id="katalog-kopi">
+<div class="max-w-max-width mx-auto px-4 md:px-8">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-12">
+<div><span class="text-xs text-primary font-bold uppercase tracking-widest">Katalog Segar Roastery</span><h2 class="text-2xl md:text-3xl text-espresso-dark font-extrabold tracking-tight mt-1">Biji Kopi Specialty Kurasi</h2></div>
+<div class="text-on-surface-variant text-sm flex items-center gap-1"><span class="material-symbols-outlined text-primary text-lg">schedule</span><span>Dipanggang mingguan dalam batch kecil</span></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="productsPreview">
+<div class="col-12 text-center py-8"><span class="material-symbols-outlined text-primary text-3xl animate-spin">progress_activity</span><p class="text-sm text-on-surface-variant mt-2">Memuat produk terbaik kami...</p></div>
+</div>
+<div class="text-center mt-8"><a href="products.html" class="inline-flex items-center gap-2 bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm px-6 py-3 rounded-lg shadow-md transition-all duration-300">Lihat Semua Produk <span class="material-symbols-outlined text-lg">arrow_forward</span></a></div>
+</div>
+</section>
 
-			<!-- FEATURED PRODUCTS PREVIEW -->
-			<section class="w-full py-16 md:py-20 bg-surface" id="katalog-kopi">
-				<div class="max-w-max-width mx-auto px-4 md:px-8">
-					<div
-						class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-12"
-					>
-						<div>
-							<span
-								class="text-xs text-primary font-bold uppercase tracking-widest"
-								>Katalog Segar Roastery</span
-							>
-							<h2
-								class="text-2xl md:text-3xl text-espresso-dark font-extrabold tracking-tight mt-1"
-							>
-								Biji Kopi Specialty Kurasi
-							</h2>
-						</div>
-						<div
-							class="text-on-surface-variant text-sm flex items-center gap-1"
-						>
-							<span
-								class="material-symbols-outlined text-primary text-lg"
-								>schedule</span
-							><span>Dipanggang mingguan dalam batch kecil</span>
-						</div>
-					</div>
-					<div
-						class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-						id="productsPreview"
-					>
-						<div class="col-12 text-center py-8">
-							<span
-								class="material-symbols-outlined text-primary text-3xl animate-spin"
-								>progress_activity</span
-							>
-							<p class="text-sm text-on-surface-variant mt-2">
-								Memuat produk terbaik kami...
-							</p>
-						</div>
-					</div>
-					<div class="text-center mt-8">
-						<a
-							href="products.html"
-							class="inline-flex items-center gap-2 bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm px-6 py-3 rounded-lg shadow-md transition-all duration-300"
-							>Lihat Semua Produk
-							<span class="material-symbols-outlined text-lg"
-								>arrow_forward</span
-							></a
-						>
-					</div>
-				</div>
-			</section>
+<!-- SPECIALTY PILLARS -->
+<section class="w-full py-16 bg-surface-container-low">
+<div class="max-w-max-width mx-auto px-4 md:px-8">
+<div class="text-center max-w-2xl mx-auto mb-12"><span class="text-xs text-golden-honey uppercase tracking-widest font-bold">Integritas Seduhan</span><h2 class="text-2xl md:text-3xl text-espresso-dark font-extrabold mt-1">Mengapa Memilih Biji Kopi KoMa?</h2></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300"><div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary mb-4"><span class="material-symbols-outlined text-2xl">local_fire_department</span></div><h3 class="text-sm font-bold text-espresso-dark mb-2">Roasting Segar Mingguan</h3><p class="text-xs text-on-surface-variant">Disangrai batch mikro dengan mesin drum presisi agar rasa konsisten.</p></div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300"><div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-processing-leaf mb-4"><span class="material-symbols-outlined text-2xl">handshake</span></div><h3 class="text-sm font-bold text-espresso-dark mb-2">Direct Trade Petani Lokal</h3><p class="text-xs text-on-surface-variant">Kemitraan langsung dengan kelompok tani di 6 pulau nusantara.</p></div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300"><div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-golden-honey mb-4"><span class="material-symbols-outlined text-2xl">tune</span></div><h3 class="text-sm font-bold text-espresso-dark mb-2">Kustomisasi Giling Gratis</h3><p class="text-xs text-on-surface-variant">Bebas pilih biji utuh atau digiling sesuai alat seduh favorit Anda.</p></div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300"><div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-roast-amber mb-4"><span class="material-symbols-outlined text-2xl">shield</span></div><h3 class="text-sm font-bold text-espresso-dark mb-2">One-Way Degas Packaging</h3><p class="text-xs text-on-surface-variant">Kemasan zipper foil dengan katup degassing menjaga aroma hingga 6 bulan.</p></div>
+</div>
+</div>
+</section>
 
-			<!-- SPECIALTY PILLARS -->
-			<section class="w-full py-16 bg-surface-container-low">
-				<div class="max-w-max-width mx-auto px-4 md:px-8">
-					<div class="text-center max-w-2xl mx-auto mb-12">
-						<span
-							class="text-xs text-golden-honey uppercase tracking-widest font-bold"
-							>Integritas Seduhan</span
-						>
-						<h2
-							class="text-2xl md:text-3xl text-espresso-dark font-extrabold mt-1"
-						>
-							Mengapa Memilih Biji Kopi KoMa?
-						</h2>
-					</div>
-					<div
-						class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-					>
-						<div
-							class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300"
-						>
-							<div
-								class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary mb-4"
-							>
-								<span class="material-symbols-outlined text-2xl"
-									>local_fire_department</span
-								>
-							</div>
-							<h3
-								class="text-sm font-bold text-espresso-dark mb-2"
-							>
-								Roasting Segar Mingguan
-							</h3>
-							<p class="text-xs text-on-surface-variant">
-								Disangrai batch mikro dengan mesin drum presisi
-								agar rasa konsisten.
-							</p>
-						</div>
-						<div
-							class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300"
-						>
-							<div
-								class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-processing-leaf mb-4"
-							>
-								<span class="material-symbols-outlined text-2xl"
-									>handshake</span
-								>
-							</div>
-							<h3
-								class="text-sm font-bold text-espresso-dark mb-2"
-							>
-								Direct Trade Petani Lokal
-							</h3>
-							<p class="text-xs text-on-surface-variant">
-								Kemitraan langsung dengan kelompok tani di 6
-								pulau nusantara.
-							</p>
-						</div>
-						<div
-							class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300"
-						>
-							<div
-								class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-golden-honey mb-4"
-							>
-								<span class="material-symbols-outlined text-2xl"
-									>tune</span
-								>
-							</div>
-							<h3
-								class="text-sm font-bold text-espresso-dark mb-2"
-							>
-								Kustomisasi Giling Gratis
-							</h3>
-							<p class="text-xs text-on-surface-variant">
-								Bebas pilih biji utuh atau digiling sesuai alat
-								seduh favorit Anda.
-							</p>
-						</div>
-						<div
-							class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300"
-						>
-							<div
-								class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-roast-amber mb-4"
-							>
-								<span class="material-symbols-outlined text-2xl"
-									>shield</span
-								>
-							</div>
-							<h3
-								class="text-sm font-bold text-espresso-dark mb-2"
-							>
-								One-Way Degas Packaging
-							</h3>
-							<p class="text-xs text-on-surface-variant">
-								Kemasan zipper foil dengan katup degassing
-								menjaga aroma hingga 6 bulan.
-							</p>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- TESTIMONIALS -->
-			<section class="w-full py-16 bg-surface-container-low">
-				<div class="max-w-max-width mx-auto px-4 md:px-8">
-					<div
-						class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-12"
-					>
-						<div>
-							<span
-								class="text-xs text-golden-honey uppercase tracking-widest font-bold"
-								>Suara Penikmat Seduh</span
-							>
-							<h2
-								class="text-2xl md:text-3xl text-espresso-dark font-extrabold mt-1"
-							>
-								Ulasan Komunitas KoMa
-							</h2>
-						</div>
-						<div class="flex items-center gap-2">
-							<div class="flex text-golden-honey">
-								<span
-									class="material-symbols-outlined text-lg"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-lg"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-lg"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-lg"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-lg"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								>
-							</div>
-							<span class="text-sm text-espresso-dark font-bold"
-								>4.9 / 5.0</span
-							>
-						</div>
-					</div>
-					<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-						<div
-							class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm"
-						>
-							<div class="flex text-golden-honey mb-3">
-								<span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								>
-							</div>
-							<p class="text-sm text-espresso-dark italic mb-4">
-								"Gayo Anaerobic Natural-nya juara! Diseduh pakai
-								V60 aroma apel merah dan madunya semerbak."
-							</p>
-							<div
-								class="flex items-center gap-3 pt-3 border-t border-latte-crema"
-							>
-								<div
-									class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-espresso-dark text-xs font-bold"
-								>
-									DP
-								</div>
-								<div>
-									<div
-										class="text-xs font-bold text-espresso-dark"
-									>
-										Dimas Pratama
-									</div>
-									<div
-										class="text-[10px] text-on-surface-variant"
-									>
-										Home Brewer, Bandung
-									</div>
-								</div>
-							</div>
-						</div>
-						<div
-							class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm"
-						>
-							<div class="flex text-golden-honey mb-3">
-								<span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								>
-							</div>
-							<p class="text-sm text-espresso-dark italic mb-4">
-								"Signature Espresso Blend jadi andalan coffee
-								shop saya. Crema tebal, manis dark chocolate
-								stabil."
-							</p>
-							<div
-								class="flex items-center gap-3 pt-3 border-t border-latte-crema"
-							>
-								<div
-									class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center text-espresso-dark text-xs font-bold"
-								>
-									SA
-								</div>
-								<div>
-									<div
-										class="text-xs font-bold text-espresso-dark"
-									>
-										Sarah Amalia
-									</div>
-									<div
-										class="text-[10px] text-on-surface-variant"
-									>
-										Coffee Shop Owner, Jakarta
-									</div>
-								</div>
-							</div>
-						</div>
-						<div
-							class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm"
-						>
-							<div class="flex text-golden-honey mb-3">
-								<span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								><span
-									class="material-symbols-outlined text-base"
-									style="
-										font-variation-settings: &quot;FILL&quot;
-											1;
-									"
-									>star</span
-								>
-							</div>
-							<p class="text-sm text-espresso-dark italic mb-4">
-								"Gilingan gratisnya rapi. Kalibrasi untuk
-								Aeropress pas, ekstrasi manisnya maksimal."
-							</p>
-							<div
-								class="flex items-center gap-3 pt-3 border-t border-latte-crema"
-							>
-								<div
-									class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-espresso-dark text-xs font-bold"
-								>
-									BH
-								</div>
-								<div>
-									<div
-										class="text-xs font-bold text-espresso-dark"
-									>
-										Bambang Haryanto
-									</div>
-									<div
-										class="text-[10px] text-on-surface-variant"
-									>
-										Manual Brew, Surabaya
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-		</main>
-		<footer
-			class="w-full bg-espresso-dark text-surface-container-lowest mt-16"
-		>
-			<div class="max-w-max-width mx-auto px-4 md:px-8 pt-16 pb-8">
-				<div
-					class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12"
-				>
-					<div class="space-y-4">
-						<div class="flex items-center gap-2">
-							<img
-								src="img/koma-logo.png"
-								alt="KoMa"
-								class="h-8 w-auto brightness-0 invert object-contain"
-								onerror="this.style.display='none'"
-							/><span
-								class="font-bold text-lg text-surface-container-lowest"
-								>KoMa</span
-							>
-						</div>
-						<p class="text-sm text-outline-variant leading-relaxed">
-							Biji kopi specialty Nusantara kurasi artisanal
-							dengan transparansi rasa dari petani hingga cangkir
-							Anda.
-						</p>
-					</div>
-					<div class="space-y-4">
-						<h4
-							class="font-bold text-golden-honey text-sm uppercase tracking-wider"
-						>
-							Menu
-						</h4>
-						<ul class="space-y-2 text-sm text-outline-variant">
-							<li>
-								<a
-									href="index.html"
-									class="hover:text-golden-honey transition-colors"
-									>Beranda</a
-								>
-							</li>
-							<li>
-								<a
-									href="products.html"
-									class="hover:text-golden-honey transition-colors"
-									>Produk</a
-								>
-							</li>
-							<li>
-								<a
-									href="cart.html"
-									class="hover:text-golden-honey transition-colors"
-									>Keranjang</a
-								>
-							</li>
-						</ul>
-					</div>
-					<div class="space-y-4">
-						<h4
-							class="font-bold text-golden-honey text-sm uppercase tracking-wider"
-						>
-							Hubungi Kami
-						</h4>
-						<ul class="space-y-2 text-sm text-outline-variant">
-							<li>+62 812-3456-7890</li>
-							<li>info@komacoffee.com</li>
-							<li>Jakarta, Indonesia</li>
-						</ul>
-					</div>
-					<div class="space-y-4">
-						<h4
-							class="font-bold text-golden-honey text-sm uppercase tracking-wider"
-						>
-							Ikuti Kami
-						</h4>
-						<div class="flex gap-2">
-							<a
-								href="#"
-								class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm"
-								>f</a
-							><a
-								href="#"
-								class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm"
-								>ig</a
-							>
-						</div>
-					</div>
-				</div>
-				<div
-					class="border-t border-white/10 pt-6 text-center text-xs text-outline-variant"
-				>
-					<p>
-						&copy; 2026 KoMa Specialty Coffee. Semua hak dilindungi.
-					</p>
-				</div>
-			</div>
-		</footer>
-		<script src="js/config.js"></script>
-		<script src="js/auth.js"></script>
-		<script src="js/script.js"></script>
-		<script src="js/index-app.js"></script>
-	</body>
-</html>
+<!-- TESTIMONIALS -->
+<section class="w-full py-16 bg-surface-container-low">
+<div class="max-w-max-width mx-auto px-4 md:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-12">
+<div><span class="text-xs text-golden-honey uppercase tracking-widest font-bold">Suara Penikmat Seduh</span><h2 class="text-2xl md:text-3xl text-espresso-dark font-extrabold mt-1">Ulasan Komunitas KoMa</h2></div>
+<div class="flex items-center gap-2"><div class="flex text-golden-honey"><span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL'1">star</span></div><span class="text-sm text-espresso-dark font-bold">4.9 / 5.0</span></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm"><div class="flex text-golden-honey mb-3"><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span></div><p class="text-sm text-espresso-dark italic mb-4">"Gayo Anaerobic Natural-nya juara! Diseduh pakai V60 aroma apel merah dan madunya semerbak."</p><div class="flex items-center gap-3 pt-3 border-t border-latte-crema"><div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-espresso-dark text-xs font-bold">DP</div><div><div class="text-xs font-bold text-espresso-dark">Dimas Pratama</div><div class="text-[10px] text-on-surface-variant">Home Brewer, Bandung</div></div></div></div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm"><div class="flex text-golden-honey mb-3"><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span></div><p class="text-sm text-espresso-dark italic mb-4">"Signature Espresso Blend jadi andalan coffee shop saya. Crema tebal, manis dark chocolate stabil."</p><div class="flex items-center gap-3 pt-3 border-t border-latte-crema"><div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center text-espresso-dark text-xs font-bold">SA</div><div><div class="text-xs font-bold text-espresso-dark">Sarah Amalia</div><div class="text-[10px] text-on-surface-variant">Coffee Shop Owner, Jakarta</div></div></div></div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm"><div class="flex text-golden-honey mb-3"><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL'1">star</span></div><p class="text-sm text-espresso-dark italic mb-4">"Gilingan gratisnya rapi. Kalibrasi untuk Aeropress pas, ekstrasi manisnya maksimal."</p><div class="flex items-center gap-3 pt-3 border-t border-latte-crema"><div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-espresso-dark text-xs font-bold">BH</div><div><div class="text-xs font-bold text-espresso-dark">Bambang Haryanto</div><div class="text-[10px] text-on-surface-variant">Manual Brew, Surabaya</div></div></div></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full bg-espresso-dark text-surface-container-lowest mt-16">
+<div class="max-w-max-width mx-auto px-4 md:px-8 pt-16 pb-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12">
+<div class="space-y-4">
+<div class="flex items-center gap-2"><img src="img/koma-logo.png" alt="KoMa" class="h-8 w-auto brightness-0 invert object-contain" onerror="this.style.display='none'"/><span class="font-bold text-lg text-surface-container-lowest">KoMa</span></div>
+<p class="text-sm text-outline-variant leading-relaxed">Biji kopi specialty Nusantara kurasi artisanal dengan transparansi rasa dari petani hingga cangkir Anda.</p>
+</div>
+<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Menu</h4><ul class="space-y-2 text-sm text-outline-variant"><li><a href="index.html" class="hover:text-golden-honey transition-colors">Beranda</a></li><li><a href="products.html" class="hover:text-golden-honey transition-colors">Produk</a></li><li><a href="cart.html" class="hover:text-golden-honey transition-colors">Keranjang</a></li></ul></div>
+<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Hubungi Kami</h4><ul class="space-y-2 text-sm text-outline-variant"><li>+62 812-3456-7890</li><li>info@komacoffee.com</li><li>Jakarta, Indonesia</li></ul></div>
+<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Ikuti Kami</h4><div class="flex gap-2"><a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm">f</a><a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm">ig</a></div></div>
+</div>
+<div class="border-t border-white/10 pt-6 text-center text-xs text-outline-variant"><p>&copy; 2026 KoMa Specialty Coffee. Semua hak dilindungi.</p></div>
+</div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/index-app.js"></script>
+<script>
+(function() {
+  var toast = document.getElementById('cart-toast');
+  var toastTitle = document.getElementById('toast-title');
+  var toastDesc = document.getElementById('toast-desc');
+  var toastTimeout;
+  function showToast(product, price) {
+    if (!toast) return;
+    clearTimeout(toastTimeout);
+    toastTitle.textContent = product + ' Ditambahkan!';
+    toastDesc.textContent = 'Rp ' + Number(price).toLocaleString('id-ID') + ' telah masuk keranjang.';
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    toastTimeout = setTimeout(function() {
+      toast.classList.add('translate-y-20', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 3000);
+  }
+  document.querySelectorAll('.add-to-cart-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var product = this.getAttribute('data-product') || 'Biji Kopi';
+      var price = this.getAttribute('data-price') || '98000';
+      this.classList.add('scale-95');
+      setTimeout(function() { btn.classList.remove('scale-95'); }, 150);
+      showToast(product, price);
+    });
+  });
+  var roastTiles = document.querySelectorAll('.roast-tile');
+  var beanCards = document.querySelectorAll('.bean-card');
+  roastTiles.forEach(function(tile) {
+    tile.addEventListener('click', function() {
+      roastTiles.forEach(function(t) { t.classList.remove('bg-surface-container','shadow-sm'); t.classList.add('bg-surface-container-low'); });
+      this.classList.remove('bg-surface-container-low');
+      this.classList.add('bg-surface-container','shadow-sm');
+      var roast = this.getAttribute('data-roast-filter');
+      beanCards.forEach(function(card) {
+        card.style.display = (roast === 'all' || card.getAttribute('data-roast') === roast) ? 'flex' : 'none';
+      });
+    });
+  });
+  var categoryTabs = document.querySelectorAll('#catalog-category-tabs .filter-btn');
+  categoryTabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      categoryTabs.forEach(function(t) { t.classList.remove('bg-primary','text-on-primary','shadow-sm'); t.classList.add('bg-surface-container','text-espresso-dark'); });
+      this.classList.remove('bg-surface-container','text-espresso-dark');
+      this.classList.add('bg-primary','text-on-primary','shadow-sm');
+      var category = this.getAttribute('data-category');
+      beanCards.forEach(function(card) {
+        var cats = card.getAttribute('data-category') || '';
+        card.style.display = (category === 'all' || cats.includes(category)) ? 'flex' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body></html>
