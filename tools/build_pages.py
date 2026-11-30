@@ -2,7 +2,7 @@
 """Generate all HTML pages for KoMa Coffee e-commerce matching reference design."""
 import os
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Shared Tailwind config
 TW_CONFIG = """tailwind.config = {
@@ -100,19 +100,19 @@ def head(title):
 
 NAVBAR = '''<nav class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
 <div class="max-w-max-width mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
-<a class="flex items-center gap-2 flex-shrink-0 group" href="index.html">
-<img src="img/koma-logo.png" alt="KoMa" class="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+<a class="flex items-center gap-2 flex-shrink-0 group" href="__P__index.html">
+<img src="__P__assets/img/koma-logo.png" alt="KoMa" class="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
 <div class="items-center gap-1 hidden"><span class="font-bold text-lg text-primary tracking-tight">Ko</span><span class="font-bold text-lg text-espresso-dark tracking-tight">Ma</span></div>
 </a>
 <div class="hidden lg:flex items-center gap-1 font-semibold text-sm text-on-surface-variant">
-<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="index.html">Beranda</a>
-<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="products.html">Produk</a>
+<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="__P__index.html">Beranda</a>
+<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="__P__products.html">Produk</a>
 </div>
 <div class="flex items-center gap-2 sm:gap-3">
-<button class="p-2 rounded-full hover:bg-surface-container text-espresso-dark transition-colors" id="account-btn" onclick="location.href='login.html'">
+<button class="p-2 rounded-full hover:bg-surface-container text-espresso-dark transition-colors" id="account-btn" onclick="location.href='__P__login.html'">
 <span class="material-symbols-outlined text-xl">person</span>
 </button>
-<a class="relative flex items-center gap-2 bg-surface-container-low hover:bg-surface-container px-3 py-2 rounded-full border border-outline-variant/30 text-espresso-dark transition-colors" href="cart.html">
+<a class="relative flex items-center gap-2 bg-surface-container-low hover:bg-surface-container px-3 py-2 rounded-full border border-outline-variant/30 text-espresso-dark transition-colors" href="__P__cart.html">
 <span class="material-symbols-outlined text-xl text-primary">shopping_bag</span>
 <span class="hidden sm:inline font-bold text-xs">Keranjang</span>
 <span class="w-5 h-5 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center" id="cartCount">0</span>
@@ -128,10 +128,10 @@ FOOTER = '''<footer class="w-full bg-espresso-dark text-surface-container-lowest
 <div class="max-w-max-width mx-auto px-4 md:px-8 pt-16 pb-8">
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12">
 <div class="space-y-4">
-<div class="flex items-center gap-2"><img src="img/koma-logo.png" alt="KoMa" class="h-8 w-auto brightness-0 invert object-contain" onerror="this.style.display='none'"/><span class="font-bold text-lg text-surface-container-lowest">KoMa</span></div>
+<div class="flex items-center gap-2"><img src="__P__assets/img/koma-logo.png" alt="KoMa" class="h-8 w-auto brightness-0 invert object-contain" onerror="this.style.display='none'"/><span class="font-bold text-lg text-surface-container-lowest">KoMa</span></div>
 <p class="text-sm text-outline-variant leading-relaxed">Biji kopi specialty Nusantara kurasi artisanal dengan transparansi rasa dari petani hingga cangkir Anda.</p>
 </div>
-<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Menu</h4><ul class="space-y-2 text-sm text-outline-variant"><li><a href="index.html" class="hover:text-golden-honey transition-colors">Beranda</a></li><li><a href="products.html" class="hover:text-golden-honey transition-colors">Produk</a></li><li><a href="cart.html" class="hover:text-golden-honey transition-colors">Keranjang</a></li></ul></div>
+<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Menu</h4><ul class="space-y-2 text-sm text-outline-variant"><li><a href="__P__index.html" class="hover:text-golden-honey transition-colors">Beranda</a></li><li><a href="__P__products.html" class="hover:text-golden-honey transition-colors">Produk</a></li><li><a href="__P__cart.html" class="hover:text-golden-honey transition-colors">Keranjang</a></li></ul></div>
 <div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Hubungi Kami</h4><ul class="space-y-2 text-sm text-outline-variant"><li>+62 812-3456-7890</li><li>info@komacoffee.com</li><li>Jakarta, Indonesia</li></ul></div>
 <div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Ikuti Kami</h4><div class="flex gap-2"><a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm">f</a><a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm">ig</a></div></div>
 </div>
@@ -140,6 +140,13 @@ FOOTER = '''<footer class="w-full bg-espresso-dark text-surface-container-lowest
 </footer>'''
 
 def write_file(name, content):
+    # __P__ prefixes page links ('' from pages/, 'pages/' from root);
+    # __A__ prefixes shared assets and index.html ('../' from pages/, '' from root).
+    in_pages = name.startswith('pages/')
+    content = content.replace('__P__index.html', ('../' if in_pages else '') + 'index.html')
+    content = content.replace('__P__assets/', '__A__assets/')
+    content = content.replace('__P__', '' if in_pages else 'pages/')
+    content = content.replace('__A__', '../' if in_pages else '')
     path = os.path.join(BASE, name)
     with open(path, 'w', encoding='utf-8') as f:
         f.write(content)
@@ -182,10 +189,10 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 </div>
 </div>
 <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-<a href="products.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm px-6 py-3 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+<a href="__P__products.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm px-6 py-3 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
 <span class="material-symbols-outlined text-lg">local_mall</span><span>Beli Biji Kopi Segar</span>
 </a>
-<a href="register.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container text-espresso-dark font-bold text-sm px-6 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300">
+<a href="__P__register.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container text-espresso-dark font-bold text-sm px-6 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300">
 <span class="material-symbols-outlined text-golden-honey text-lg">tune</span><span>Jadi Member KoMa</span>
 </a>
 </div>
@@ -193,7 +200,7 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 <div class="lg:col-span-5 relative">
 <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-espresso-dark p-2">
 <div class="relative overflow-hidden rounded-xl aspect-[4/3] sm:aspect-square">
-<img src="img/petik.jpeg" alt="Varietas Kopi KoMa" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/>
+<img src="__P__assets/img/petik.jpeg" alt="Varietas Kopi KoMa" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/>
 <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/80 via-transparent to-transparent"></div>
 <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
 <div class="backdrop-blur-md bg-espresso-dark/70 text-on-primary px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg"><span class="material-symbols-outlined text-golden-honey text-base">verified</span><span class="text-xs font-bold">Specialty Grade &gt;84 SCA</span></div>
@@ -263,7 +270,7 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="productsPreview">
 <div class="col-12 text-center py-8"><span class="material-symbols-outlined text-primary text-3xl animate-spin">progress_activity</span><p class="text-sm text-on-surface-variant mt-2">Memuat produk terbaik kami...</p></div>
 </div>
-<div class="text-center mt-8"><a href="products.html" class="inline-flex items-center gap-2 bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm px-6 py-3 rounded-lg shadow-md transition-all duration-300">Lihat Semua Produk <span class="material-symbols-outlined text-lg">arrow_forward</span></a></div>
+<div class="text-center mt-8"><a href="__P__products.html" class="inline-flex items-center gap-2 bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm px-6 py-3 rounded-lg shadow-md transition-all duration-300">Lihat Semua Produk <span class="material-symbols-outlined text-lg">arrow_forward</span></a></div>
 </div>
 </section>
 
@@ -296,10 +303,10 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 </section>
 </main>
 {FOOTER}
-<script src="js/config.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/api.js"></script>
-<script src="js/index-app.js"></script>
+<script src="__P__assets/js/config.js"></script>
+<script src="__P__assets/js/api.js"></script>
+<script src="__P__assets/js/auth.js"></script>
+<script src="__P__assets/js/index-app.js"></script>
 <script>
 (function() {{
   var toast = document.getElementById('cart-toast');
@@ -426,13 +433,14 @@ PRODUCTS = head("Katalog Biji Kopi - KoMa Specialty Coffee") + f'''
 </section>
 </main>
 {FOOTER}
-<script src="js/config.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/api.js"></script>
-<script src="js/products-app.js"></script>
+<script src="__P__assets/js/config.js"></script>
+<script src="__P__assets/js/api.js"></script>
+<script src="__P__assets/js/auth.js"></script>
+
+<script src="__P__assets/js/products-app.js"></script>
 </body></html>'''
 
-write_file('products.html', PRODUCTS)
+write_file('pages/products.html', PRODUCTS)
 
 # ============================================================
 # CART.HTML
@@ -465,7 +473,7 @@ CART = head("Keranjang Belanja - KoMa Specialty Coffee") + f'''
 <div id="emptyCartState" class="bg-surface-container-lowest rounded-xl p-8 text-center shadow-sm">
 <span class="material-symbols-outlined text-4xl text-outline-variant">shopping_bag</span>
 <p class="text-sm text-on-surface-variant mt-2 mb-4">Keranjang Anda masih kosong. Mulai jelajahi biji kopi specialty kami!</p>
-<a href="products.html" class="inline-flex items-center gap-2 bg-primary text-on-primary font-bold text-sm px-6 py-3 rounded-lg hover:bg-roast-deep transition-colors"><span class="material-symbols-outlined text-lg">shopping_cart</span>Jelajahi Produk</a>
+<a href="__P__products.html" class="inline-flex items-center gap-2 bg-primary text-on-primary font-bold text-sm px-6 py-3 rounded-lg hover:bg-roast-deep transition-colors"><span class="material-symbols-outlined text-lg">shopping_cart</span>Jelajahi Produk</a>
 </div>
 </div>
 <!-- Right: Order Summary -->
@@ -486,7 +494,7 @@ CART = head("Keranjang Belanja - KoMa Specialty Coffee") + f'''
 <div><span class="text-xs uppercase tracking-wider text-on-surface-variant block">Total Pembayaran</span></div>
 <span class="text-xl font-extrabold text-primary" id="cartTotal">Rp 0</span>
 </div>
-<div class="mt-4"><a class="w-full bg-primary hover:bg-roast-deep text-on-primary py-3.5 px-4 rounded-lg font-bold text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 text-center" href="cart.html" onclick="return false;"><span class="material-symbols-outlined text-lg">lock</span>Lanjut ke Pembayaran</a></div>
+<form id="checkoutForm" class="mt-4 space-y-3"><label class="block text-xs font-semibold" for="shippingAddress">Alamat pengiriman</label><textarea id="shippingAddress" required class="w-full rounded-lg border p-3" rows="2"></textarea><label class="block text-xs font-semibold" for="paymentMethod">Metode pembayaran</label><select id="paymentMethod" class="w-full rounded-lg border p-3"><option>Bank Transfer</option><option>QRIS</option><option>Cash on Delivery</option></select><p id="cartMessage" role="status"></p><button type="submit" class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold">Proses Checkout</button></form>
 <div class="mt-4 pt-2 text-center"><span class="text-[10px] font-bold uppercase tracking-widest text-outline block mb-2">Metode Pembayaran</span><div class="flex items-center justify-center flex-wrap gap-1.5 text-[10px] text-on-surface font-bold"><span class="px-2 py-1 bg-surface-container rounded">QRIS</span><span class="px-2 py-1 bg-surface-container rounded">GoPay</span><span class="px-2 py-1 bg-surface-container rounded">OVO</span><span class="px-2 py-1 bg-surface-container rounded">BCA VA</span></div></div>
 </div>
 </aside>
@@ -494,13 +502,14 @@ CART = head("Keranjang Belanja - KoMa Specialty Coffee") + f'''
 </section>
 </main>
 {FOOTER}
-<script src="js/config.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/api.js"></script>
-<script src="js/cart-app.js"></script>
+<script src="__P__assets/js/config.js"></script>
+<script src="__P__assets/js/api.js"></script>
+<script src="__P__assets/js/auth.js"></script>
+
+<script src="__P__assets/js/cart-app.js"></script>
 </body></html>'''
 
-write_file('cart.html', CART)
+write_file('pages/cart.html', CART)
 
 # ============================================================
 # LOGIN.HTML
@@ -514,7 +523,7 @@ LOGIN = head("Masuk - KoMa Specialty Coffee") + f'''
 <div>
 <div class="flex items-center justify-between gap-3 mb-8">
 <div class="flex items-center gap-2"><span class="inline-block w-2.5 h-2.5 rounded-full bg-roast-caramel animate-pulse"></span><span class="text-xs uppercase tracking-widest text-primary font-bold">Roastery Reserve Portal</span></div>
-<a href="index.html" class="text-primary font-bold text-lg tracking-tight">KoMa</a>
+<a href="__P__index.html" class="text-primary font-bold text-lg tracking-tight">KoMa</a>
 </div>
 <div class="space-y-2 mb-8">
 <h1 class="text-xl md:text-2xl text-espresso-dark font-extrabold tracking-tight">Selamat Datang Kembali di Komunitas KoMa</h1>
@@ -533,11 +542,11 @@ LOGIN = head("Masuk - KoMa Specialty Coffee") + f'''
 <button class="w-full bg-primary hover:bg-roast-deep text-on-primary font-bold text-sm py-3.5 px-4 rounded-xl transition-all shadow-md shadow-primary/25 hover:shadow-lg flex items-center justify-center gap-2" type="submit"><span id="btnLabel">Masuk ke Akun KoMa</span><span class="material-symbols-outlined text-lg">arrow_forward</span></button>
 </form>
 </div>
-<div class="mt-8 pt-4 flex flex-wrap items-center justify-center gap-1.5 text-center"><span class="text-sm text-on-surface-variant">Belum memiliki akun KoMa?</span><a class="text-sm text-primary hover:text-roast-deep font-semibold underline underline-offset-4 transition-colors" href="register.html">Daftar sebagai Member Komunitas</a></div>
+<div class="mt-8 pt-4 flex flex-wrap items-center justify-center gap-1.5 text-center"><span class="text-sm text-on-surface-variant">Belum memiliki akun KoMa?</span><a class="text-sm text-primary hover:text-roast-deep font-semibold underline underline-offset-4 transition-colors" href="__P__register.html">Daftar sebagai Member Komunitas</a></div>
 </div>
 <!-- Right: Member Benefits -->
 <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl overflow-hidden bg-espresso-dark text-inverse-on-surface relative shadow-xl shadow-espresso-dark/15">
-<div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity" style="background-image:url('img/coffe_trees.jpeg')"></div>
+<div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity" style="background-image:url('__P__assets/img/coffe_trees.jpeg')"></div>
 <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark via-espresso-dark/80 to-espresso-dark/40"></div>
 <div class="relative z-10 p-6 sm:p-8 flex flex-col h-full justify-between">
 <div>
@@ -559,22 +568,10 @@ LOGIN = head("Masuk - KoMa Specialty Coffee") + f'''
 </div>
 </div>
 </main>
-<script>
-document.getElementById('komaLoginForm').addEventListener('submit', function(e) {{
-  e.preventDefault();
-  var btn = this.querySelector('button[type="submit"]');
-  var label = document.getElementById('btnLabel');
-  btn.disabled = true;
-  label.textContent = 'Menyiapkan Racikan...';
-  setTimeout(function() {{
-    if (typeof handleLoginSubmit === 'function') handleLoginSubmit();
-    else {{ label.textContent = 'Berhasil Masuk!'; setTimeout(function() {{ btn.disabled = false; label.textContent = 'Masuk ke Akun KoMa'; }}, 1500); }}
-  }}, 800);
-}});
-</script>
+<script src="__P__assets/js/config.js"></script><script src="__P__assets/js/api.js"></script><script src="__P__assets/js/auth.js"></script>
 </body></html>'''
 
-write_file('login.html', LOGIN)
+write_file('pages/login.html', LOGIN)
 
 # ============================================================
 # REGISTER.HTML
@@ -591,7 +588,7 @@ REGISTER = head("Daftar Member - KoMa Specialty Coffee") + f'''
 <p class="text-sm text-on-surface-variant">Dapatkan akses prioritas panen micro-lot Nusantara dan panduan seduh personal.</p>
 </div>
 <div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-sm">
-<form class="space-y-4" id="komaRegisterForm" onsubmit="event.preventDefault(); handleRegistrationSuccess();">
+<form class="space-y-4" id="komaRegisterForm" >
 <div><label class="block text-sm font-semibold text-espresso-mid mb-1" for="reg-fullname">Nama Lengkap</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[18px]">person</span><input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-latte-foam text-espresso-dark text-sm placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" id="reg-fullname" placeholder="Contoh: Rian Pratama" required type="text"/></div></div>
 <div><label class="block text-sm font-semibold text-espresso-mid mb-1" for="reg-email">Alamat Email Aktif</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[18px]">mail</span><input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-latte-foam text-espresso-dark text-sm placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" id="reg-email" placeholder="rian.pratama@koma.id" required type="email"/></div></div>
 <div><label class="block text-sm font-semibold text-espresso-mid mb-1" for="reg-phone">Nomor WhatsApp</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[18px]">chat</span><input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-latte-foam text-espresso-dark text-sm placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" id="reg-phone" placeholder="0812 3456 7890" required type="tel"/></div></div>
@@ -603,7 +600,7 @@ REGISTER = head("Daftar Member - KoMa Specialty Coffee") + f'''
 <button class="w-full py-3 px-4 rounded-lg bg-roast-caramel text-on-primary font-bold text-sm shadow-md hover:bg-roast-deep transition-all duration-200 flex items-center justify-center gap-2" type="submit"><span>Buat Akun Member KoMa</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
 <div class="pt-2 flex flex-col items-center gap-2 text-center">
 <div class="inline-flex items-center gap-1.5 text-processing-leaf text-xs bg-latte-foam px-3 py-1 rounded-full"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL'1">verified_user</span><span>100% Data Anda Aman</span></div>
-<p class="text-sm text-on-surface-variant mt-1">Sudah punya akun? <a class="text-primary font-semibold hover:text-roast-deep underline underline-offset-4" href="login.html">Masuk di sini</a></p>
+<p class="text-sm text-on-surface-variant mt-1">Sudah punya akun? <a class="text-primary font-semibold hover:text-roast-deep underline underline-offset-4" href="__P__login.html">Masuk di sini</a></p>
 </div>
 </form>
 </div>
@@ -611,7 +608,7 @@ REGISTER = head("Daftar Member - KoMa Specialty Coffee") + f'''
 <!-- Right: Benefits -->
 <div class="lg:col-span-5 flex flex-col space-y-4 lg:pt-2">
 <div class="relative rounded-xl overflow-hidden shadow-md bg-surface-container-high">
-<img class="w-full h-56 object-cover" src="img/story.jpg" alt="KoMa Coffee" onerror="this.style.display='none'"/>
+<img class="w-full h-56 object-cover" src="__P__assets/img/story.jpg" alt="KoMa Coffee" onerror="this.style.display='none'"/>
 <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/85 via-espresso-dark/30 to-transparent p-6 flex flex-col justify-end"><span class="text-xs uppercase tracking-widest text-golden-honey mb-1 font-bold">Tradisi & Sains Seduh</span><h3 class="text-lg font-extrabold tracking-tight text-latte-foam">Sensasi Tiap Tetes Karakter Tanah Nusantara</h3></div>
 </div>
 <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm space-y-4">
@@ -625,23 +622,9 @@ REGISTER = head("Daftar Member - KoMa Specialty Coffee") + f'''
 </div>
 </div>
 </main>
-<script>
-function handleRegistrationSuccess() {{
-  var btn = document.querySelector('#komaRegisterForm button[type="submit"]');
-  if (!btn) return;
-  btn.disabled = true;
-  btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[16px]">progress_activity</span><span>Menyiapkan Akun Anda...</span>';
-  setTimeout(function() {{
-    btn.classList.remove('bg-roast-caramel');
-    btn.classList.add('bg-processing-leaf');
-    btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check_circle</span><span>Selamat Datang di KoMa!</span>';
-    setTimeout(function() {{ window.location.href = 'login.html'; }}, 1200);
-  }}, 1200);
-}}
-</script>
-</body></html>'''
+<script src="__P__assets/js/config.js"></script><script src="__P__assets/js/api.js"></script><script src="__P__assets/js/auth.js"></script>
 
-write_file('register.html', REGISTER)
+</body></html>'''
 
 # ============================================================
 # DASHBOARD_CUST.HTML
@@ -675,10 +658,11 @@ DASH_CUST = head("Dashboard Pelanggan - KoMa Specialty Coffee") + f'''
 </div>
 </main>
 {FOOTER}
-<script src="js/config.js"></script><script src="js/auth.js"></script><script src="js/api.js"></script>
+<script src="__P__assets/js/config.js"></script><script src="__P__assets/js/api.js"></script><script src="__P__assets/js/auth.js"></script>
+<script src="__P__assets/js/dashboard-cust.js"></script>
 </body></html>'''
 
-write_file('dashboard_cust.html', DASH_CUST)
+write_file('pages/dashboard-cust.html', DASH_CUST)
 
 # ============================================================
 # DASHBOARD_ADMIN.HTML
@@ -721,12 +705,13 @@ DASH_ADMIN = head("Dashboard Admin - KoMa Roastery") + f'''
 </div>
 </main>
 {FOOTER}
-<script src="js/config.js"></script><script src="js/auth.js"></script><script src="js/api.js"></script>
+<script src="__P__assets/js/config.js"></script><script src="__P__assets/js/api.js"></script><script src="__P__assets/js/auth.js"></script>
+<script src="__P__assets/js/dashboard-admin.js"></script>
 <script>
 var now=new Date();var d=document.getElementById('current-date');if(d){{var days=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabit'];var months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];d.textContent=days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();}}
 </script>
 </body></html>'''
 
-write_file('dashboard_admin.html', DASH_ADMIN)
+write_file('pages/dashboard-admin.html', DASH_ADMIN)
 
 print("\nAll files generated successfully!")

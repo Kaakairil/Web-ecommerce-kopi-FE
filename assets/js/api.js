@@ -41,8 +41,8 @@
 			localStorage.removeItem("refreshToken");
 			localStorage.removeItem("currentUser");
 		} catch (e) { /* storage unavailable */ }
-		if (!location.pathname.endsWith("login.html")) {
-			window.location.href = "login.html";
+		if (!location.pathname.endsWith("../pages/login.html")) {
+			window.location.href = "../pages/login.html";
 		}
 	}
 
@@ -66,10 +66,9 @@
 			if (token) headers["Authorization"] = "Bearer " + token;
 		}
 
-		var controller = new AbortController();
-		var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
-
 		var attempt = function (tryIndex) {
+			var controller = new AbortController();
+			var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
 			return fetch(BASE + path, {
 				method: method,
 				headers: headers,
