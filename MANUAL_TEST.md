@@ -1,6 +1,6 @@
 # Frontend API smoke test
 
-1. Set `window.API_BASE` in `js/config.js` to the reachable Flask API origin (`https://…/api`); never put Supabase service-role credentials in frontend files.
+1. Set `window.API_BASE` in `assets/js/config.js` to the reachable Flask API origin (`https://…/api`); never put Supabase service-role credentials in frontend files.
 2. Add at least one available product and matching stock row in Supabase, then confirm `GET /api/v1/products` returns it.
 3. Register a customer, log in, and confirm the browser stores only `accessToken`, `refreshToken`, and `currentUser`; the role redirect should open the customer dashboard.
 4. Browse products, add an item, and confirm `/api/v1/cart` reflects the server-side cart and navbar count. Change quantity, remove an item, and clear the cart.
