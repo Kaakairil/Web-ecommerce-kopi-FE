@@ -297,8 +297,8 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 </main>
 {FOOTER}
 <script src="js/config.js"></script>
-<script src="js/auth.js"></script>
 <script src="js/api.js"></script>
+<script src="js/auth.js"></script>
 <script src="js/index-app.js"></script>
 <script>
 (function() {{
@@ -427,8 +427,9 @@ PRODUCTS = head("Katalog Biji Kopi - KoMa Specialty Coffee") + f'''
 </main>
 {FOOTER}
 <script src="js/config.js"></script>
-<script src="js/auth.js"></script>
 <script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+
 <script src="js/products-app.js"></script>
 </body></html>'''
 
@@ -486,7 +487,7 @@ CART = head("Keranjang Belanja - KoMa Specialty Coffee") + f'''
 <div><span class="text-xs uppercase tracking-wider text-on-surface-variant block">Total Pembayaran</span></div>
 <span class="text-xl font-extrabold text-primary" id="cartTotal">Rp 0</span>
 </div>
-<div class="mt-4"><a class="w-full bg-primary hover:bg-roast-deep text-on-primary py-3.5 px-4 rounded-lg font-bold text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 text-center" href="cart.html" onclick="return false;"><span class="material-symbols-outlined text-lg">lock</span>Lanjut ke Pembayaran</a></div>
+<form id="checkoutForm" class="mt-4 space-y-3"><label class="block text-xs font-semibold" for="shippingAddress">Alamat pengiriman</label><textarea id="shippingAddress" required class="w-full rounded-lg border p-3" rows="2"></textarea><label class="block text-xs font-semibold" for="paymentMethod">Metode pembayaran</label><select id="paymentMethod" class="w-full rounded-lg border p-3"><option>Bank Transfer</option><option>QRIS</option><option>Cash on Delivery</option></select><p id="cartMessage" role="status"></p><button type="submit" class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold">Proses Checkout</button></form>
 <div class="mt-4 pt-2 text-center"><span class="text-[10px] font-bold uppercase tracking-widest text-outline block mb-2">Metode Pembayaran</span><div class="flex items-center justify-center flex-wrap gap-1.5 text-[10px] text-on-surface font-bold"><span class="px-2 py-1 bg-surface-container rounded">QRIS</span><span class="px-2 py-1 bg-surface-container rounded">GoPay</span><span class="px-2 py-1 bg-surface-container rounded">OVO</span><span class="px-2 py-1 bg-surface-container rounded">BCA VA</span></div></div>
 </div>
 </aside>
@@ -495,8 +496,9 @@ CART = head("Keranjang Belanja - KoMa Specialty Coffee") + f'''
 </main>
 {FOOTER}
 <script src="js/config.js"></script>
-<script src="js/auth.js"></script>
 <script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+
 <script src="js/cart-app.js"></script>
 </body></html>'''
 
@@ -559,19 +561,7 @@ LOGIN = head("Masuk - KoMa Specialty Coffee") + f'''
 </div>
 </div>
 </main>
-<script>
-document.getElementById('komaLoginForm').addEventListener('submit', function(e) {{
-  e.preventDefault();
-  var btn = this.querySelector('button[type="submit"]');
-  var label = document.getElementById('btnLabel');
-  btn.disabled = true;
-  label.textContent = 'Menyiapkan Racikan...';
-  setTimeout(function() {{
-    if (typeof handleLoginSubmit === 'function') handleLoginSubmit();
-    else {{ label.textContent = 'Berhasil Masuk!'; setTimeout(function() {{ btn.disabled = false; label.textContent = 'Masuk ke Akun KoMa'; }}, 1500); }}
-  }}, 800);
-}});
-</script>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/auth.js"></script>
 </body></html>'''
 
 write_file('login.html', LOGIN)
@@ -591,7 +581,7 @@ REGISTER = head("Daftar Member - KoMa Specialty Coffee") + f'''
 <p class="text-sm text-on-surface-variant">Dapatkan akses prioritas panen micro-lot Nusantara dan panduan seduh personal.</p>
 </div>
 <div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-sm">
-<form class="space-y-4" id="komaRegisterForm" onsubmit="event.preventDefault(); handleRegistrationSuccess();">
+<form class="space-y-4" id="komaRegisterForm" >
 <div><label class="block text-sm font-semibold text-espresso-mid mb-1" for="reg-fullname">Nama Lengkap</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[18px]">person</span><input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-latte-foam text-espresso-dark text-sm placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" id="reg-fullname" placeholder="Contoh: Rian Pratama" required type="text"/></div></div>
 <div><label class="block text-sm font-semibold text-espresso-mid mb-1" for="reg-email">Alamat Email Aktif</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[18px]">mail</span><input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-latte-foam text-espresso-dark text-sm placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" id="reg-email" placeholder="rian.pratama@koma.id" required type="email"/></div></div>
 <div><label class="block text-sm font-semibold text-espresso-mid mb-1" for="reg-phone">Nomor WhatsApp</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[18px]">chat</span><input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-latte-foam text-espresso-dark text-sm placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" id="reg-phone" placeholder="0812 3456 7890" required type="tel"/></div></div>
@@ -625,23 +615,9 @@ REGISTER = head("Daftar Member - KoMa Specialty Coffee") + f'''
 </div>
 </div>
 </main>
-<script>
-function handleRegistrationSuccess() {{
-  var btn = document.querySelector('#komaRegisterForm button[type="submit"]');
-  if (!btn) return;
-  btn.disabled = true;
-  btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[16px]">progress_activity</span><span>Menyiapkan Akun Anda...</span>';
-  setTimeout(function() {{
-    btn.classList.remove('bg-roast-caramel');
-    btn.classList.add('bg-processing-leaf');
-    btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check_circle</span><span>Selamat Datang di KoMa!</span>';
-    setTimeout(function() {{ window.location.href = 'login.html'; }}, 1200);
-  }}, 1200);
-}}
-</script>
-</body></html>'''
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/auth.js"></script>
 
-write_file('register.html', REGISTER)
+</body></html>'''
 
 # ============================================================
 # DASHBOARD_CUST.HTML
@@ -675,7 +651,8 @@ DASH_CUST = head("Dashboard Pelanggan - KoMa Specialty Coffee") + f'''
 </div>
 </main>
 {FOOTER}
-<script src="js/config.js"></script><script src="js/auth.js"></script><script src="js/api.js"></script>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/auth.js"></script>
+<script src="js/dashboard-cust.js"></script>
 </body></html>'''
 
 write_file('dashboard_cust.html', DASH_CUST)
@@ -721,7 +698,8 @@ DASH_ADMIN = head("Dashboard Admin - KoMa Roastery") + f'''
 </div>
 </main>
 {FOOTER}
-<script src="js/config.js"></script><script src="js/auth.js"></script><script src="js/api.js"></script>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/auth.js"></script>
+<script src="js/dashboard-admin.js"></script>
 <script>
 var now=new Date();var d=document.getElementById('current-date');if(d){{var days=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabit'];var months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];d.textContent=days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();}}
 </script>
