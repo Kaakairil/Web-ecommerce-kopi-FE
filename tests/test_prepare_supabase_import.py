@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).with_name("prepare_supabase_import.py")
+SCRIPT = Path(__file__).parents[1] / "tools" / "prepare_supabase_import.py"
 spec = importlib.util.spec_from_file_location("prepare_supabase_import", SCRIPT)
 prepare = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prepare)
