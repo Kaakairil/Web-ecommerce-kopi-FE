@@ -159,7 +159,7 @@
 <div><span class="text-xs uppercase tracking-wider text-on-surface-variant block">Total Pembayaran</span></div>
 <span class="text-xl font-extrabold text-primary" id="cartTotal">Rp 0</span>
 </div>
-<div class="mt-4"><a class="w-full bg-primary hover:bg-roast-deep text-on-primary py-3.5 px-4 rounded-lg font-bold text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 text-center" href="cart.html" onclick="return false;"><span class="material-symbols-outlined text-lg">lock</span>Lanjut ke Pembayaran</a></div>
+<form id="checkoutForm" class="mt-4 space-y-3"><label class="block text-xs font-semibold" for="shippingAddress">Alamat pengiriman</label><textarea id="shippingAddress" required class="w-full rounded-lg border p-3" rows="2"></textarea><label class="block text-xs font-semibold" for="paymentMethod">Metode pembayaran</label><select id="paymentMethod" class="w-full rounded-lg border p-3"><option>Bank Transfer</option><option>QRIS</option><option>Cash on Delivery</option></select><p id="cartMessage" role="status"></p><button type="submit" class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold">Proses Checkout</button></form>
 <div class="mt-4 pt-2 text-center"><span class="text-[10px] font-bold uppercase tracking-widest text-outline block mb-2">Metode Pembayaran</span><div class="flex items-center justify-center flex-wrap gap-1.5 text-[10px] text-on-surface font-bold"><span class="px-2 py-1 bg-surface-container rounded">QRIS</span><span class="px-2 py-1 bg-surface-container rounded">GoPay</span><span class="px-2 py-1 bg-surface-container rounded">OVO</span><span class="px-2 py-1 bg-surface-container rounded">BCA VA</span></div></div>
 </div>
 </aside>
@@ -181,7 +181,8 @@
 </div>
 </footer>
 <script src="js/config.js"></script>
-<script src="js/auth.js"></script>
 <script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+
 <script src="js/cart-app.js"></script>
 </body></html>
