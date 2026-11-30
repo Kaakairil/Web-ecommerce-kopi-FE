@@ -4,7 +4,7 @@
   const text = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
   const message = value => text("cartMessage", value);
   async function load() {
-    if (!window.authApi.user()) { location.href = "login.html"; return; }
+    if (!window.authApi.user()) { location.href = "../pages/login.html"; return; }
     try { cart = (await apiFetch("/cart")).data; render(); }
     catch (error) { message(error.message || "Keranjang gagal dimuat"); }
   }
