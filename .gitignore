@@ -1,3 +1,12 @@
 __pycache__/
 *.pyc
 .env
+.env.*
+!.env.example
+supabase-import
+.mcp.json
+# Local AI tooling and installed skills
+.claude/
+.agents/
+.superpowers/
+skills-lock.json
