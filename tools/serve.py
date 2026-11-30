@@ -15,7 +15,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
-        if self.path.startswith("/img/"):
+        if self.path.startswith("/assets/img/"):
             self.send_header("Cache-Control", "public, max-age=31536000, immutable")
         else:
             self.send_header("Cache-Control", "no-cache")
