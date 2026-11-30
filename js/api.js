@@ -66,10 +66,9 @@
 			if (token) headers["Authorization"] = "Bearer " + token;
 		}
 
-		var controller = new AbortController();
-		var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
-
 		var attempt = function (tryIndex) {
+			var controller = new AbortController();
+			var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
 			return fetch(BASE + path, {
 				method: method,
 				headers: headers,
