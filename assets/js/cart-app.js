@@ -31,13 +31,78 @@
     try { await apiFetch(path, { method, body }); await load(); window.updateCartCount?.(); }
     catch (error) { message(error.message || "Perubahan gagal"); }
   }
+  async function loadSnapJs(snapJsUrl, clientKey) {
+    if (window.snap) return;
+    await new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = snapJsUrl;
+      script.setAttribute("data-client-key", clientKey);
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("snap.js gagal dimuat"));
+      document.head.append(script);
+    });
+  }
+  async function pollStatus(orderId) {
+    const deadline = Date.now() + 30000;
+    while (Date.now() < deadline) {
+      try {
+        const { data } = await apiFetch(`/payments/status?order_id=${encodeURIComponent(orderId)}`);
+        if (data.status !== "pending") return data.status;
+      } catch (error) { /* webhook may lag; keep polling */ }
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+    return "pending";
+  }
+  async function payWithSnap(order) {
+    const config = (await apiFetch("/")).data.payment;
+    if (!config.configured) { message(`Pesanan berhasil: ${order.transaction_code}`); return; }
+    await loadSnapJs(config.snap_js, config.client_key);
+    message("Menunggu pembayaran...");
+    let outcome = "closed";
+    try {
+      outcome = await new Promise((resolve, reject) => {
+        window.snap.pay(order.snap_token, {
+          onSuccess: () => resolve("paid"),
+          onPending: () => resolve("pending"),
+          onError: () => reject(new Error("Pembayaran gagal diproses Midtrans")),
+          onClose: () => resolve("closed"),
+        });
+      });
+    } catch (error) { message(error.message || "Pembayaran gagal"); return; }
+    if (outcome === "paid") {
+      // Poll anyway: FE must not claim paid while the BE (webhook) says pending.
+      const status = await pollStatus(order.transaction_code);
+      message(status === "paid" ? `Pembayaran berhasil: ${order.transaction_code}` : `Pembayaran diproses: ${order.transaction_code}`);
+      return;
+    }
+    if (outcome === "closed") {
+      message("Popup ditutup — memeriksa status pembayaran...");
+      const status = await pollStatus(order.transaction_code);
+      message(status === "paid" ? `Pembayaran berhasil: ${order.transaction_code}` : `Pesanan ${order.transaction_code} menunggu pembayaran.`);
+      return;
+    }
+    const status = await pollStatus(order.transaction_code);
+    message(status === "paid" ? `Pembayaran berhasil: ${order.transaction_code}` : `Status pesanan ${order.transaction_code}: ${status}.`);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     load(); document.getElementById("clearCartBtn")?.addEventListener("click", () => mutate("/cart", "DELETE"));
     document.getElementById("checkoutForm")?.addEventListener("submit", async event => {
       event.preventDefault(); const button = event.currentTarget.querySelector('[type="submit"]'); button.disabled = true;
       try {
         const result = await apiFetch("/cart/checkout", { method: "POST", idempotencyKey: crypto.randomUUID(), body: { shipping_address: document.getElementById("shippingAddress").value.trim(), payment_method: document.getElementById("paymentMethod").value } });
-        message(`Pesanan berhasil: ${result.data.transaction_code}`); await load();
+        if (result.data.payment_required && result.data.snap_token) {
+          await payWithSnap(result.data);
+        } else if (result.data.snap_error) {
+          message(`Pesanan ${result.data.transaction_code} dibuat — mencoba lagi pembayaran...`);
+          try {
+            const retry = await apiFetch("/payments/retry-token", { method: "POST", body: { transaction_code: result.data.transaction_code } });
+            await payWithSnap(retry.data);
+          } catch (retryError) { message(`Pesanan ${result.data.transaction_code} menunggu pembayaran — coba lagi nanti.`); }
+        } else {
+          message(`Pesanan berhasil: ${result.data.transaction_code}`);
+        }
+        await load();
       } catch (error) { message(error.message || "Checkout gagal"); }
       finally { button.disabled = false; }
     });
