@@ -626,6 +626,8 @@ REGISTER = head("Daftar Member - KoMa Specialty Coffee") + f'''
 
 </body></html>'''
 
+write_file('pages/register.html', REGISTER)
+
 # ============================================================
 # DASHBOARD_CUST.HTML
 # ============================================================
