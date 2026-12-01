@@ -218,27 +218,36 @@
 	animation: heartBeat 1.3s ease-in-out;
 }
 
-/* Stagger animation delays */
-.stagger-item:nth-child(1) {
-	animation-delay: 0.1s;
+/* Stagger animation delays — sibling-index() (Baseline 2026-08-18),
+   capped at 0.7s to match the old nth-child(n + 7) plateau. */
+.stagger-item {
+	animation-delay: min(calc(sibling-index() * 0.1s), 0.7s);
 }
-.stagger-item:nth-child(2) {
-	animation-delay: 0.2s;
-}
-.stagger-item:nth-child(3) {
-	animation-delay: 0.3s;
-}
-.stagger-item:nth-child(4) {
-	animation-delay: 0.4s;
-}
-.stagger-item:nth-child(5) {
-	animation-delay: 0.5s;
-}
-.stagger-item:nth-child(6) {
-	animation-delay: 0.6s;
-}
-.stagger-item:nth-child(n + 7) {
-	animation-delay: 0.7s;
+
+/* Literal time in @supports avoids var() always-true parsing.
+   :nth-child gated so its higher specificity doesn't override sibling-index(). */
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+	.stagger-item:nth-child(1) {
+		animation-delay: 0.1s;
+	}
+	.stagger-item:nth-child(2) {
+		animation-delay: 0.2s;
+	}
+	.stagger-item:nth-child(3) {
+		animation-delay: 0.3s;
+	}
+	.stagger-item:nth-child(4) {
+		animation-delay: 0.4s;
+	}
+	.stagger-item:nth-child(5) {
+		animation-delay: 0.5s;
+	}
+	.stagger-item:nth-child(6) {
+		animation-delay: 0.6s;
+	}
+	.stagger-item:nth-child(n + 7) {
+		animation-delay: 0.7s;
+	}
 }
 
 /* Hover effects */
