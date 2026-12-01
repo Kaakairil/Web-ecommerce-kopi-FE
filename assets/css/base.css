@@ -21,7 +21,14 @@
 	}
 }
 
-/* Scrollbar styling */
-::-webkit-scrollbar {
-	display: none;
+/* Scrollbar styling — standard property (Baseline 2024-12-11) */
+html {
+	scrollbar-width: none;
+}
+
+/* WebKit fallback only where the standard property is unsupported */
+@supports not (scrollbar-color: auto) {
+	::-webkit-scrollbar {
+		display: none;
+	}
 }
