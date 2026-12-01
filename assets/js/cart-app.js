@@ -58,11 +58,6 @@
     if (!config.configured) { message(`Pesanan berhasil: ${order.transaction_code}`); return; }
     await loadSnapJs(config.snap_js, config.client_key);
     message("Menunggu pembayaran...");
-    const statusMap = {
-      onSuccess: () => "paid",
-      onPending: () => "pending",
-      onError: () => "error",
-    };
     let outcome = "closed";
     try {
       outcome = await new Promise((resolve, reject) => {
@@ -74,7 +69,12 @@
         });
       });
     } catch (error) { message(error.message || "Pembayaran gagal"); return; }
-    if (outcome === "paid") { message(`Pembayaran berhasil: ${order.transaction_code}`); return; }
+    if (outcome === "paid") {
+      // Poll anyway: FE must not claim paid while the BE (webhook) says pending.
+      const status = await pollStatus(order.transaction_code);
+      message(status === "paid" ? `Pembayaran berhasil: ${order.transaction_code}` : `Pembayaran diproses: ${order.transaction_code}`);
+      return;
+    }
     if (outcome === "closed") {
       message("Popup ditutup — memeriksa status pembayaran...");
       const status = await pollStatus(order.transaction_code);
@@ -94,7 +94,11 @@
         if (result.data.payment_required && result.data.snap_token) {
           await payWithSnap(result.data);
         } else if (result.data.snap_error) {
-          message(`Pesanan ${result.data.transaction_code} dibuat, pembayaran gagal diproses — coba bayar lagi nanti.`);
+          message(`Pesanan ${result.data.transaction_code} dibuat — mencoba lagi pembayaran...`);
+          try {
+            const retry = await apiFetch("/payments/retry-token", { method: "POST", body: { transaction_code: result.data.transaction_code } });
+            await payWithSnap(retry.data);
+          } catch (retryError) { message(`Pesanan ${result.data.transaction_code} menunggu pembayaran — coba lagi nanti.`); }
         } else {
           message(`Pesanan berhasil: ${result.data.transaction_code}`);
         }
