@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", async () => {
   try {
-    const [{ data: stats }, { data: orders }] = await Promise.all([apiFetch("/admin/dashboard"), apiFetch("/admin/transactions")]);
+    const [{ data: stats }, { data: orders }] = await Promise.all([apiFetch("/admin/dashboard"), apiFetch("/admin/transactions?per_page=100")]);
     const money = value => `Rp ${Number(value || 0).toLocaleString("id-ID")}`;
     document.getElementById("stat-revenue").textContent = money(stats.total_revenue);
     document.getElementById("stat-pending-orders").textContent = orders.filter(order => order.status === "pending").length;
