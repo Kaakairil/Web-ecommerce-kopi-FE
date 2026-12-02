@@ -31,6 +31,17 @@
     try { await apiFetch(path, { method, body }); await load(); window.updateCartCount?.(); }
     catch (error) { message(error.message || "Perubahan gagal"); }
   }
+  // crypto.randomUUID() requires a secure context (https or localhost).
+  // Plain-http LAN deploys throw — fall back to Math.random v4.
+  function idempotencyKey() {
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+      try { return crypto.randomUUID(); } catch (e) { /* insecure context */ }
+    }
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0;
+      return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+    });
+  }
   async function loadSnapJs(snapJsUrl, clientKey) {
     if (window.snap) return;
     await new Promise((resolve, reject) => {
@@ -90,7 +101,7 @@
     document.getElementById("checkoutForm")?.addEventListener("submit", async event => {
       event.preventDefault(); const button = event.currentTarget.querySelector('[type="submit"]'); button.disabled = true;
       try {
-        const result = await apiFetch("/cart/checkout", { method: "POST", idempotencyKey: crypto.randomUUID(), body: { shipping_address: document.getElementById("shippingAddress").value.trim(), payment_method: document.getElementById("paymentMethod").value } });
+        const result = await apiFetch("/cart/checkout", { method: "POST", idempotencyKey: idempotencyKey(), body: { shipping_address: document.getElementById("shippingAddress").value.trim(), payment_method: document.getElementById("paymentMethod").value } });
         if (result.data.payment_required && result.data.snap_token) {
           await payWithSnap(result.data);
         } else if (result.data.snap_error) {
