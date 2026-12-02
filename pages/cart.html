@@ -147,8 +147,6 @@
 <h2 class="text-lg font-bold text-on-surface mb-4">Ringkasan Pesanan</h2>
 <div class="mb-4 pb-4 bg-surface-container-low/60 p-3 rounded-lg">
 <label class="text-xs uppercase tracking-wider text-on-surface-variant font-bold block mb-1.5">Voucher / Diskon Member</label>
-<div class="flex gap-2"><input type="text" class="flex-1 bg-surface-container-lowest uppercase tracking-wider text-xs px-3 py-2 rounded-md text-on-surface font-bold focus:outline-none" placeholder="KODE VOUCHER" id="voucherInput"/><button class="bg-primary hover:bg-roast-deep text-on-primary text-xs px-3.5 py-2 rounded-md transition-colors font-bold" id="applyVoucherBtn">Terapkan</button></div>
-<p class="text-[10px] text-on-surface-variant mt-1" id="voucherMsg"></p>
 </div>
 <div class="space-y-2.5 text-sm text-on-surface">
 <div class="flex justify-between"><span class="text-on-surface-variant">Subtotal Produk</span><span class="font-semibold" id="cartSubtotal">Rp 0</span></div>
@@ -159,7 +157,7 @@
 <div><span class="text-xs uppercase tracking-wider text-on-surface-variant block">Total Pembayaran</span></div>
 <span class="text-xl font-extrabold text-primary" id="cartTotal">Rp 0</span>
 </div>
-<form id="checkoutForm" class="mt-4 space-y-3"><label class="block text-xs font-semibold" for="shippingAddress">Alamat pengiriman</label><textarea id="shippingAddress" required class="w-full rounded-lg border p-3" rows="2"></textarea><label class="block text-xs font-semibold" for="paymentMethod">Metode pembayaran</label><select id="paymentMethod" class="w-full rounded-lg border p-3"><option>Bank Transfer</option><option>QRIS</option><option>Cash on Delivery</option></select><p id="cartMessage" role="status"></p><button type="submit" class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold">Proses Checkout</button></form>
+<form id="checkoutForm" class="mt-4 space-y-3"><label class="block text-xs font-semibold text-espresso-mid" for="shippingAddress">Alamat pengiriman</label><textarea id="shippingAddress" required class="w-full rounded-lg bg-latte-foam text-espresso-dark text-sm p-3 placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" rows="2" placeholder="Jalan, nomor rumah, kota"></textarea><label class="block text-xs font-semibold text-espresso-mid" for="paymentMethod">Metode pembayaran</label><select id="paymentMethod" class="w-full rounded-lg bg-latte-foam text-espresso-dark text-sm p-3 focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all"><option>Bank Transfer</option><option>QRIS</option><option>Cash on Delivery</option></select><p id="cartMessage" role="status" class="text-xs text-error"></p><button type="submit" class="w-full bg-primary hover:bg-roast-deep text-on-primary py-3 rounded-lg font-bold transition-colors">Proses Checkout</button></form>
 <div class="mt-4 pt-2 text-center"><span class="text-[10px] font-bold uppercase tracking-widest text-outline block mb-2">Metode Pembayaran</span><div class="flex items-center justify-center flex-wrap gap-1.5 text-[10px] text-on-surface font-bold"><span class="px-2 py-1 bg-surface-container rounded">QRIS</span><span class="px-2 py-1 bg-surface-container rounded">GoPay</span><span class="px-2 py-1 bg-surface-container rounded">OVO</span><span class="px-2 py-1 bg-surface-container rounded">BCA VA</span></div></div>
 </div>
 </aside>

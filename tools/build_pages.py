@@ -307,62 +307,7 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 <script src="__P__assets/js/api.js"></script>
 <script src="__P__assets/js/auth.js"></script>
 <script src="__P__assets/js/index-app.js"></script>
-<script>
-(function() {{
-  var toast = document.getElementById('cart-toast');
-  var toastTitle = document.getElementById('toast-title');
-  var toastDesc = document.getElementById('toast-desc');
-  var toastTimeout;
-  function showToast(product, price) {{
-    if (!toast) return;
-    clearTimeout(toastTimeout);
-    toastTitle.textContent = product + ' Ditambahkan!';
-    toastDesc.textContent = 'Rp ' + Number(price).toLocaleString('id-ID') + ' telah masuk keranjang.';
-    toast.classList.remove('translate-y-20', 'opacity-0');
-    toast.classList.add('translate-y-0', 'opacity-100');
-    toastTimeout = setTimeout(function() {{
-      toast.classList.add('translate-y-20', 'opacity-0');
-      toast.classList.remove('translate-y-0', 'opacity-100');
-    }}, 3000);
-  }}
-  document.querySelectorAll('.add-to-cart-btn').forEach(function(btn) {{
-    btn.addEventListener('click', function(e) {{
-      e.preventDefault();
-      var product = this.getAttribute('data-product') || 'Biji Kopi';
-      var price = this.getAttribute('data-price') || '98000';
-      this.classList.add('scale-95');
-      setTimeout(function() {{ btn.classList.remove('scale-95'); }}, 150);
-      showToast(product, price);
-    }});
-  }});
-  var roastTiles = document.querySelectorAll('.roast-tile');
-  var beanCards = document.querySelectorAll('.bean-card');
-  roastTiles.forEach(function(tile) {{
-    tile.addEventListener('click', function() {{
-      roastTiles.forEach(function(t) {{ t.classList.remove('bg-surface-container','shadow-sm'); t.classList.add('bg-surface-container-low'); }});
-      this.classList.remove('bg-surface-container-low');
-      this.classList.add('bg-surface-container','shadow-sm');
-      var roast = this.getAttribute('data-roast-filter');
-      beanCards.forEach(function(card) {{
-        card.style.display = (roast === 'all' || card.getAttribute('data-roast') === roast) ? 'flex' : 'none';
-      }});
-    }});
-  }});
-  var categoryTabs = document.querySelectorAll('#catalog-category-tabs .filter-btn');
-  categoryTabs.forEach(function(tab) {{
-    tab.addEventListener('click', function() {{
-      categoryTabs.forEach(function(t) {{ t.classList.remove('bg-primary','text-on-primary','shadow-sm'); t.classList.add('bg-surface-container','text-espresso-dark'); }});
-      this.classList.remove('bg-surface-container','text-espresso-dark');
-      this.classList.add('bg-primary','text-on-primary','shadow-sm');
-      var category = this.getAttribute('data-category');
-      beanCards.forEach(function(card) {{
-        var cats = card.getAttribute('data-category') || '';
-        card.style.display = (category === 'all' || cats.includes(category)) ? 'flex' : 'none';
-      }});
-    }});
-  }});
-}})();
-</script>
+
 </body></html>'''
 
 write_file('index.html', INDEX)
@@ -482,8 +427,6 @@ CART = head("Keranjang Belanja - KoMa Specialty Coffee") + f'''
 <h2 class="text-lg font-bold text-on-surface mb-4">Ringkasan Pesanan</h2>
 <div class="mb-4 pb-4 bg-surface-container-low/60 p-3 rounded-lg">
 <label class="text-xs uppercase tracking-wider text-on-surface-variant font-bold block mb-1.5">Voucher / Diskon Member</label>
-<div class="flex gap-2"><input type="text" class="flex-1 bg-surface-container-lowest uppercase tracking-wider text-xs px-3 py-2 rounded-md text-on-surface font-bold focus:outline-none" placeholder="KODE VOUCHER" id="voucherInput"/><button class="bg-primary hover:bg-roast-deep text-on-primary text-xs px-3.5 py-2 rounded-md transition-colors font-bold" id="applyVoucherBtn">Terapkan</button></div>
-<p class="text-[10px] text-on-surface-variant mt-1" id="voucherMsg"></p>
 </div>
 <div class="space-y-2.5 text-sm text-on-surface">
 <div class="flex justify-between"><span class="text-on-surface-variant">Subtotal Produk</span><span class="font-semibold" id="cartSubtotal">Rp 0</span></div>
@@ -494,7 +437,7 @@ CART = head("Keranjang Belanja - KoMa Specialty Coffee") + f'''
 <div><span class="text-xs uppercase tracking-wider text-on-surface-variant block">Total Pembayaran</span></div>
 <span class="text-xl font-extrabold text-primary" id="cartTotal">Rp 0</span>
 </div>
-<form id="checkoutForm" class="mt-4 space-y-3"><label class="block text-xs font-semibold" for="shippingAddress">Alamat pengiriman</label><textarea id="shippingAddress" required class="w-full rounded-lg border p-3" rows="2"></textarea><label class="block text-xs font-semibold" for="paymentMethod">Metode pembayaran</label><select id="paymentMethod" class="w-full rounded-lg border p-3"><option>Bank Transfer</option><option>QRIS</option><option>Cash on Delivery</option></select><p id="cartMessage" role="status"></p><button type="submit" class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold">Proses Checkout</button></form>
+<form id="checkoutForm" class="mt-4 space-y-3"><label class="block text-xs font-semibold text-espresso-mid" for="shippingAddress">Alamat pengiriman</label><textarea id="shippingAddress" required class="w-full rounded-lg bg-latte-foam text-espresso-dark text-sm p-3 placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" rows="2" placeholder="Jalan, nomor rumah, kota"></textarea><label class="block text-xs font-semibold text-espresso-mid" for="paymentMethod">Metode pembayaran</label><select id="paymentMethod" class="w-full rounded-lg bg-latte-foam text-espresso-dark text-sm p-3 focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all"><option>Bank Transfer</option><option>QRIS</option><option>Cash on Delivery</option></select><p id="cartMessage" role="status" class="text-xs text-error"></p><button type="submit" class="w-full bg-primary hover:bg-roast-deep text-on-primary py-3 rounded-lg font-bold transition-colors">Proses Checkout</button></form>
 <div class="mt-4 pt-2 text-center"><span class="text-[10px] font-bold uppercase tracking-widest text-outline block mb-2">Metode Pembayaran</span><div class="flex items-center justify-center flex-wrap gap-1.5 text-[10px] text-on-surface font-bold"><span class="px-2 py-1 bg-surface-container rounded">QRIS</span><span class="px-2 py-1 bg-surface-container rounded">GoPay</span><span class="px-2 py-1 bg-surface-container rounded">OVO</span><span class="px-2 py-1 bg-surface-container rounded">BCA VA</span></div></div>
 </div>
 </aside>
@@ -535,10 +478,9 @@ LOGIN = head("Masuk - KoMa Specialty Coffee") + f'''
 <div class="relative"><span class="material-symbols-outlined absolute left-3 top-3.5 text-outline pointer-events-none">local_cafe</span><input autocomplete="username" spellcheck="false" class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface text-sm pl-11 pr-4 py-3 rounded-xl outline-none transition-all placeholder:text-outline/60 focus:shadow-md focus:shadow-roast-caramel/10" id="identifier" placeholder="nama@email.com atau 0812xxxx" required type="text"/></div>
 </div>
 <div class="space-y-1">
-<div class="flex items-center justify-between"><label class="block text-sm font-semibold text-espresso-mid" for="password">Kata Sandi</label><a class="text-xs text-primary hover:text-roast-deep underline underline-offset-4 transition-colors" href="#">Lupa Kata Sandi?</a></div>
+<div class="flex items-center justify-between"><label class="block text-sm font-semibold text-espresso-mid" for="password">Kata Sandi</label></div>
 <div class="relative"><span class="material-symbols-outlined absolute left-3 top-3.5 text-outline pointer-events-none">lock</span><input autocomplete="current-password" class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface text-sm pl-11 pr-12 py-3 rounded-xl outline-none transition-all placeholder:text-outline/60 focus:shadow-md focus:shadow-roast-caramel/10" id="password" placeholder="••••••••" required type="password"/><button class="absolute right-3 top-3 text-outline hover:text-espresso-dark transition-colors" id="togglePasswordBtn" onclick="var p=document.getElementById('password');var i=document.getElementById('pwdEyeIcon');p.type=p.type==='password'?'text':'password';i.textContent=p.type==='password'?'visibility':'visibility_off'" type="button"><span class="material-symbols-outlined text-[20px]" id="pwdEyeIcon">visibility</span></button></div>
 </div>
-<div class="flex items-center gap-2 pt-1"><input class="w-4 h-4 rounded text-roast-caramel accent-primary cursor-pointer" id="rememberMe" type="checkbox"/><span class="text-sm text-on-surface-variant font-medium">Ingat saya di perangkat ini</span></div>
 <button class="w-full bg-primary hover:bg-roast-deep text-on-primary font-bold text-sm py-3.5 px-4 rounded-xl transition-all shadow-md shadow-primary/25 hover:shadow-lg flex items-center justify-center gap-2" type="submit"><span id="btnLabel">Masuk ke Akun KoMa</span><span class="material-symbols-outlined text-lg">arrow_forward</span></button>
 </form>
 </div>
@@ -641,10 +583,10 @@ DASH_CUST = head("Dashboard Pelanggan - KoMa Specialty Coffee") + f'''
 </div>
 <!-- KPI Cards -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Total Pesanan</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center"><span class="material-symbols-outlined text-base">shopping_bag</span></div></div><div class="text-xl font-extrabold text-espresso-dark" id="stat-total-orders">12</div><div class="text-xs text-processing-leaf font-bold mt-1">3 pesanan aktif</div></div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Total Pesanan</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center"><span class="material-symbols-outlined text-base">shopping_bag</span></div></div><div class="text-xl font-extrabold text-espresso-dark" id="stat-total-orders">12</div><div class="text-xs text-on-surface-variant mt-1">Selama menjadi member</div></div>
 <div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Total Pengeluaran</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center"><span class="material-symbols-outlined text-base">payments</span></div></div><div class="text-xl font-extrabold text-espresso-dark" id="stat-total-spent">Rp 1.250.000</div><div class="text-xs text-on-surface-variant mt-1">Selama menjadi member</div></div>
-<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Poin Loyalitas</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-golden-honey flex items-center justify-center"><span class="material-symbols-outlined text-base">star</span></div></div><div class="text-xl font-extrabold text-espresso-dark">2.850</div><div class="text-xs text-golden-honey font-bold mt-1">Tier: Gold Member</div></div>
-<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Favorit</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-roast-caramel flex items-center justify-center"><span class="material-symbols-outlined text-base">favorite</span></div></div><div class="text-xl font-extrabold text-espresso-dark">5</div><div class="text-xs text-on-surface-variant mt-1">Biji kopi tersimpan</div></div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Item di Keranjang</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-golden-honey flex items-center justify-center"><span class="material-symbols-outlined text-base">shopping_cart</span></div></div><div class="text-xl font-extrabold text-espresso-dark" id="stat-cart-items">0</div><div class="text-xs text-on-surface-variant mt-1"><a href="__P__cart.html" class="text-primary hover:text-roast-deep font-bold">Lihat keranjang</a></div></div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Transaksi Berhasil</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-roast-caramel flex items-center justify-center"><span class="material-symbols-outlined text-base">favorite</span></div></div><div class="text-xl font-extrabold text-espresso-dark" id="stat-success-orders">0</div><div class="text-xs text-on-surface-variant mt-1">Pesanan selesai</div></div>
 </div>
 <!-- Recent Orders -->
 <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
@@ -675,22 +617,20 @@ DASH_ADMIN = head("Dashboard Admin - KoMa Roastery") + f'''
 <main class="w-full max-w-max-width mx-auto px-4 md:px-8 py-8 space-y-6">
 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
 <div class="space-y-1"><div class="flex items-center gap-2 text-roast-amber"><span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL'1">tune</span><span class="text-xs uppercase tracking-wider font-bold">Roastery Operations & Control Hub</span></div><h1 class="text-xl text-espresso-dark font-extrabold tracking-tight">KoMa Roastery Management & Batch Control</h1><div class="flex items-center gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-base">calendar_today</span><span id="current-date">Loading...</span></div></div>
-<div class="flex flex-wrap items-center gap-2"><button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-lowest text-espresso-dark text-sm font-bold shadow-sm hover:bg-surface-container transition-all"><span class="material-symbols-outlined text-base">download</span>Ekspor CSV</button><button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-espresso-dark text-on-primary text-sm font-bold shadow-md hover:bg-espresso-mid transition-all"><span class="material-symbols-outlined text-base">print</span>Cetak Laporan</button></div>
 </div>
 <!-- Live Machine Status -->
 <div class="relative overflow-hidden bg-espresso-dark text-latte-foam rounded-xl p-4 md:p-6 shadow-xl">
 <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-roast-caramel/10 blur-2xl pointer-events-none"></div>
 <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-<div class="flex items-center gap-3"><div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container-highest/20 text-roast-amber shrink-0"><span class="material-symbols-outlined text-xl animate-pulse">local_fire_department</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-processing-leaf ring-2 ring-espresso-dark"></span></div><div><div class="flex items-center gap-2"><span class="text-sm font-bold text-latte-foam">Mesin Drum Micro-Roaster</span><span class="bg-processing-leaf/20 text-tertiary-fixed px-2 py-0.5 rounded-full text-xs font-bold">READY</span></div><p class="text-xs text-outline-variant">Drum Stabil - Gas 2.4 kPa - Exhaust 85%</p></div></div>
 <div class="flex flex-wrap items-center gap-6"><div><div class="text-[10px] uppercase tracking-wider text-outline-variant">Drum Temp</div><div class="text-lg font-bold text-golden-honey">195.4 C</div></div><div><div class="text-[10px] uppercase tracking-wider text-outline-variant">Env Temp</div><div class="text-lg font-bold text-latte-foam">162.0 C</div></div><button class="bg-roast-caramel hover:bg-roast-deep text-on-primary px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-md transition-all"><span class="material-symbols-outlined text-sm">monitor_heart</span>Live Scope</button></div>
 </div>
 </div>
 <!-- KPI Cards -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Omset Bulan Ini</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center"><span class="material-symbols-outlined text-base">payments</span></div></div><div class="text-lg font-extrabold text-espresso-dark" id="stat-revenue">Rp 48.650.000</div><div class="flex items-center gap-1 mt-1 text-xs text-tertiary font-bold"><span class="material-symbols-outlined text-xs">arrow_upward</span>+18.4%</div></div>
-<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Biji Tersangrai</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center"><span class="material-symbols-outlined text-base">grain</span></div></div><div class="text-lg font-extrabold text-espresso-dark">142 <span class="text-sm font-normal text-on-surface-variant">Kg</span></div><div class="flex items-center gap-1 mt-1 text-xs text-roast-amber font-bold"><span class="material-symbols-outlined text-xs">task_alt</span>Batch #240 Selesai</div></div>
-<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Pesanan Pending</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-roast-caramel flex items-center justify-center"><span class="material-symbols-outlined text-base">inventory_2</span></div></div><div class="text-lg font-extrabold text-espresso-dark" id="stat-pending-orders">18 <span class="text-sm font-normal text-on-surface-variant">Pesanan</span></div><div class="flex items-center gap-1 mt-1 text-xs text-primary font-bold"><span class="material-symbols-outlined text-xs">local_shipping</span>Siap kirim</div></div>
-<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Stok Green Beans</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-processing-leaf flex items-center justify-center"><span class="material-symbols-outlined text-base">warehouse</span></div></div><div class="text-lg font-extrabold text-espresso-dark">860 <span class="text-sm font-normal text-on-surface-variant">Kg</span></div><div class="flex items-center gap-1 mt-1 text-xs text-on-surface-variant"><span class="material-symbols-outlined text-xs text-processing-leaf">check_circle</span>Climate Controlled</div></div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Omset Bulan Ini</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center"><span class="material-symbols-outlined text-base">payments</span></div></div><div class="text-lg font-extrabold text-espresso-dark" id="stat-revenue">Rp 48.650.000</div><div class="text-xs text-on-surface-variant mt-1">Total pendapatan</div></div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Total Pengguna</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center"><span class="material-symbols-outlined text-base">group</span></div></div><div class="text-lg font-extrabold text-espresso-dark" id="stat-total-users">0</div><div class="text-xs text-on-surface-variant mt-1">Akun terdaftar</div></div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Pesanan Pending</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-roast-caramel flex items-center justify-center"><span class="material-symbols-outlined text-base">inventory_2</span></div></div><div class="text-lg font-extrabold text-espresso-dark" id="stat-pending-orders"><span class="text-sm font-normal text-on-surface-variant">Pesanan</span></div><div class="text-xs text-on-surface-variant mt-1">Menunggu diproses</div></div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><div class="flex items-center justify-between mb-3"><span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Produk Stok Rendah</span><div class="w-8 h-8 rounded-lg bg-surface-container-high text-processing-leaf flex items-center justify-center"><span class="material-symbols-outlined text-base">warehouse</span></div></div><div class="text-lg font-extrabold text-espresso-dark" id="stat-low-stock">0</div><div class="text-xs text-on-surface-variant mt-1">Perlu restock</div></div>
 </div>
 <!-- Orders Table -->
 <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
