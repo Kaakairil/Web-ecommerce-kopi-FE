@@ -35,15 +35,52 @@
 		return new Promise(function (res) { setTimeout(res, ms); });
 	}
 
-	function clearSessionAndRedirect() {
+	var loginPath = typeof location !== "undefined" &&
+		(/(^|\/)login\.html$/.test(location.pathname) ||
+			location.pathname.endsWith("/pages/login.html"));
+
+	function clearSession() {
 		try {
 			localStorage.removeItem("accessToken");
 			localStorage.removeItem("refreshToken");
 			localStorage.removeItem("currentUser");
 		} catch (e) { /* storage unavailable */ }
-		if (!location.pathname.endsWith("../pages/login.html")) {
+	}
+
+	function clearSessionAndRedirect() {
+		clearSession();
+		// No redirect from the login page itself — a failed login must stay
+		// on the form so "Invalid credentials" is visible (H2 regression).
+		if (!loginPath) {
 			window.location.href = "../pages/login.html";
 		}
+	}
+
+	/**
+	 * Try to mint a new access token with the stored refresh token.
+	 * Returns true when the session was refreshed; false otherwise (and
+	 * clears the session when refresh is impossible/expired).
+	 */
+	function tryRefresh() {
+		var refresh = null;
+		try { refresh = localStorage.getItem("refreshToken"); } catch (e) { /* node */ }
+		if (!refresh) { clearSession(); return Promise.resolve(false); }
+		return fetch(BASE + "/refresh", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ refresh_token: refresh }),
+		}).then(function (resp) {
+			if (!resp.ok) { clearSession(); return false; }
+			return resp.json().catch(function () { return {}; }).then(function (payload) {
+				var data = payload && payload.data;
+				if (!data || !data.access_token) { clearSession(); return false; }
+				try {
+					localStorage.setItem("accessToken", data.access_token);
+					if (data.refresh_token) localStorage.setItem("refreshToken", data.refresh_token);
+				} catch (e) { /* storage unavailable */ }
+				return true;
+			});
+		}).catch(function () { clearSession(); return false; });
 	}
 
 	/**
@@ -77,8 +114,21 @@
 			}).then(function (resp) {
 				clearTimeout(timer);
 				if (resp.status === 401) {
-					clearSessionAndRedirect();
-					throw { status: 401, message: "Sesi berakhir, silakan login" };
+					// One refresh attempt before giving up: the 15-min access
+					// token must not log the user out while a 30-day refresh
+					// token is still valid. `refreshed` guards against loops.
+					if (opts.refreshed) {
+						clearSessionAndRedirect();
+						throw { status: 401, message: "Sesi berakhir, silakan login" };
+					}
+					return tryRefresh().then(function (ok) {
+						if (!ok) {
+							clearSessionAndRedirect();
+							throw { status: 401, message: "Sesi berakhir, silakan login" };
+						}
+						var retry = Object.assign({}, opts, { refreshed: true });
+						return apiFetch(path, retry);
+					});
 				}
 				return resp.json().catch(function () { return {}; }).then(function (payload) {
 					if (!resp.ok) {
@@ -124,6 +174,19 @@
 			}
 
 			// 1. fake fetch: 2 network failures then success (exercises retry)
+			// Shared by the redirect checks in tests 5/6: `location` can only
+			// be defined once (non-configurable), so both stages must read the
+			// same binding.
+			var redirected = false;
+			try {
+				Object.defineProperty(window, "location", {
+					value: {
+						get href() { return ""; },
+						set href(v) { redirected = true; },
+					},
+				});
+			} catch (e) { /* non-browser */ }
+
 			var calls = 0;
 			var realFetch = typeof fetch !== "undefined" ? fetch : null;
 			window.fetch = function () {
@@ -172,7 +235,58 @@
 					window.fetch = realFetch;
 					recordSuccess();
 					assert("recordSuccess resets breaker", !breakerOpen());
-
+				});
+			}).then(function () {
+				// 5. H2: 401 with a valid refresh token → refresh + retry, no redirect
+				try { localStorage.setItem("refreshToken", "rt-valid"); } catch (e) {}
+				var calls401 = 0;
+				window.fetch = function (url, init) {
+					calls401 += 1;
+					if (String(url).indexOf("/refresh") !== -1) {
+						return Promise.resolve({
+							ok: true, status: 200,
+							json: function () { return Promise.resolve({ status: "success", data: { access_token: "new-access", refresh_token: "rt-new" } }); },
+						});
+					}
+					if (calls401 <= 2) {
+						return Promise.resolve({ ok: false, status: 401, json: function () { return Promise.resolve({}); } });
+					}
+					return Promise.resolve({
+						ok: true, status: 200,
+						json: function () { return Promise.resolve({ status: "success", message: "ok", data: [1] }); },
+					});
+				};
+				var realHrefSetter = window.location;
+				return apiFetch("/products").then(function (result) {
+					assert("401 refreshes then retries", result.data.length === 1 && localStorage.getItem("accessToken") === "new-access");
+					assert("no redirect after successful refresh", !redirected);
+				});
+			}).then(function () {
+				// 6. H2: 401 with no refresh token → session cleared, redirect
+				try { localStorage.removeItem("refreshToken"); } catch (e) {}
+				window.fetch = function () {
+					return Promise.resolve({ ok: false, status: 401, json: function () { return Promise.resolve({}); } });
+				};
+				return apiFetch("/products").catch(function (err) {
+					assert("401 without refresh redirects", err.status === 401 && redirected);
+					assert("session cleared", !localStorage.getItem("accessToken"));
+				});
+			}).then(function () {
+				// 7. H2: refresh attempt fails → no infinite loop, one retry max
+				try { localStorage.setItem("refreshToken", "rt-bad"); } catch (e) {}
+				var callCount = 0;
+				window.fetch = function (url) {
+					callCount += 1;
+					if (String(url).indexOf("/refresh") !== -1) {
+						return Promise.resolve({ ok: false, status: 401, json: function () { return Promise.resolve({}); } });
+					}
+					return Promise.resolve({ ok: false, status: 401, json: function () { return Promise.resolve({}); } });
+				};
+				return apiFetch("/products").catch(function (err) {
+					assert("failed refresh ends in 401 throw", err.status === 401);
+					assert("no refresh loop (≤3 calls: req+refresh+retry)", callCount <= 3);
+					window.fetch = realFetch;
+					recordSuccess();
 					console.log(failures === 0 ? "SELF-CHECK: ALL PASS" : "SELF-CHECK: " + failures + " FAILURES");
 					resolve(failures);
 				});
@@ -192,8 +306,17 @@
 	if (typeof module !== "undefined" && module.exports) {
 		module.exports = { apiFetch: apiFetch, selfCheck: selfCheck };
 		if (require.main === module) {
-			// node shim so the IIFE body above can reference window
+			// node shim so the IIFE body above can reference window;
+			// localStorage stub so the refresh-flow self-checks (5-7) run in node
 			global.window = global;
+			if (typeof localStorage === "undefined") {
+				var store = {};
+				global.localStorage = {
+					getItem: function (k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
+					setItem: function (k, v) { store[k] = String(v); },
+					removeItem: function (k) { delete store[k]; },
+				};
+			}
 			selfCheck().then(function (failures) {
 				process.exit(failures === 0 ? 0 : 1);
 			});
