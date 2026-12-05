@@ -96,7 +96,7 @@ TW_CONFIG = """tailwind.config = {
 
 def head(title):
     return f'''<!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>{title}</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{{html,body{{margin:0;padding:0;}}body{{overscroll-behavior:none;}}main>:first-child{{margin-top:0!important;}}main>:last-child{{margin-bottom:0!important;}}}}html{{scrollbar-width:none;}}@supports not (scrollbar-color: auto){{::-webkit-scrollbar{{display:none;}}}}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">{TW_CONFIG}</script></head>'''
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta name="description" content="KoMa Coffee menyediakan biji kopi specialty Nusantara yang disangrai segar setiap minggu."/><link rel="icon" href="__A__assets/img/koma-logo.png" type="image/png"/><title>{title}</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{{html,body{{margin:0;padding:0;}}body{{overscroll-behavior:none;}}main>:first-child{{margin-top:0!important;}}main>:last-child{{margin-bottom:0!important;}}}}html{{scrollbar-width:none;}}@supports not (scrollbar-color: auto){{::-webkit-scrollbar{{display:none;}}}}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">{TW_CONFIG}</script></head>'''
 
 NAVBAR = '''<nav class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
 <div class="max-w-max-width mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
@@ -105,8 +105,8 @@ NAVBAR = '''<nav class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl 
 <div class="items-center gap-1 hidden"><span class="font-bold text-lg text-primary tracking-tight">Ko</span><span class="font-bold text-lg text-espresso-dark tracking-tight">Ma</span></div>
 </a>
 <div class="hidden lg:flex items-center gap-1 font-semibold text-sm text-on-surface-variant">
-<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="__P__index.html">Beranda</a>
-<a class="px-3 py-2 rounded-lg hover:text-primary hover:bg-surface-container transition-all" href="__P__products.html">Produk</a>
+<a class="min-h-11 px-3 py-2 rounded-lg inline-flex items-center hover:text-primary hover:bg-surface-container transition-all" href="__P__index.html">Beranda</a>
+<a class="min-h-11 px-3 py-2 rounded-lg inline-flex items-center hover:text-primary hover:bg-surface-container transition-all" href="__P__products.html">Produk</a>
 </div>
 <div class="flex items-center gap-2 sm:gap-3">
 <button class="p-2 rounded-full hover:bg-surface-container text-espresso-dark transition-colors" id="account-btn" onclick="location.href='__P__login.html'">
@@ -131,9 +131,9 @@ FOOTER = '''<footer class="w-full bg-espresso-dark text-surface-container-lowest
 <div class="flex items-center gap-2"><img src="__P__assets/img/koma-logo.png" alt="KoMa" class="h-8 w-auto brightness-0 invert object-contain" onerror="this.style.display='none'"/><span class="font-bold text-lg text-surface-container-lowest">KoMa</span></div>
 <p class="text-sm text-outline-variant leading-relaxed">Biji kopi specialty Nusantara kurasi artisanal dengan transparansi rasa dari petani hingga cangkir Anda.</p>
 </div>
-<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Menu</h4><ul class="space-y-2 text-sm text-outline-variant"><li><a href="__P__index.html" class="hover:text-golden-honey transition-colors">Beranda</a></li><li><a href="__P__products.html" class="hover:text-golden-honey transition-colors">Produk</a></li><li><a href="__P__cart.html" class="hover:text-golden-honey transition-colors">Keranjang</a></li></ul></div>
-<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Hubungi Kami</h4><ul class="space-y-2 text-sm text-outline-variant"><li>+62 812-3456-7890</li><li>info@komacoffee.com</li><li>Jakarta, Indonesia</li></ul></div>
-<div class="space-y-4"><h4 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Ikuti Kami</h4><div class="flex gap-2"><a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm">f</a><a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm">ig</a></div></div>
+<div class="space-y-4"><h2 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Menu</h2><ul class="space-y-2 text-sm text-outline-variant"><li><a href="__P__index.html" class="hover:text-golden-honey transition-colors">Beranda</a></li><li><a href="__P__products.html" class="hover:text-golden-honey transition-colors">Produk</a></li><li><a href="__P__cart.html" class="hover:text-golden-honey transition-colors">Keranjang</a></li></ul></div>
+<div class="space-y-4"><h2 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Hubungi Kami</h2><ul class="space-y-2 text-sm text-outline-variant"><li>+62 812-3456-7890</li><li>info@komacoffee.com</li><li>Jakarta, Indonesia</li></ul></div>
+<div class="space-y-4"><h2 class="font-bold text-golden-honey text-sm uppercase tracking-wider">Ikuti Kami</h2><div class="flex gap-2"><a href="#" class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm"><span aria-hidden="true">f</span><span class="sr-only">Facebook KoMa</span></a><a href="#" class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-golden-honey/30 transition-colors text-sm"><span aria-hidden="true">ig</span><span class="sr-only">Instagram KoMa</span></a></div></div>
 </div>
 <div class="border-t border-white/10 pt-6 text-center text-xs text-outline-variant"><p>&copy; 2026 KoMa Specialty Coffee. Semua hak dilindungi.</p></div>
 </div>
@@ -181,7 +181,7 @@ Eksplorasi Keaslian <span class="text-primary italic">Rasa Kopi</span> Nusantara
 Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Specialty</span> disangrai artisanal setiap minggu dari lereng Aceh Gayo hingga tanah vulkanik Flores Bajawa. Nikmati kesegaran cupping grade tertinggi.
 </p>
 <div class="w-full max-w-lg bg-surface-container-lowest rounded-xl p-4 shadow-sm mb-6">
-<div class="flex items-center justify-between text-xs uppercase text-on-surface-variant mb-2"><span class="font-bold">Spektrum Sangrai Presisi</span><span class="text-golden-honey font-bold">Light - Medium - Dark</span></div>
+<div class="flex items-center justify-between text-xs uppercase text-on-surface-variant mb-2"><span class="font-bold">Spektrum Sangrai Presisi</span><span class="text-secondary font-bold">Light - Medium - Dark</span></div>
 <div class="grid grid-cols-3 gap-2 text-center">
 <div class="bg-surface-container-low p-2 rounded-lg hover:-translate-y-0.5 transition-transform"><div class="w-3 h-3 rounded-full bg-roast-amber mx-auto mb-1"></div><div class="text-xs font-bold text-espresso-dark">Light Roast</div><div class="text-[10px] text-on-surface-variant">Floral & Citric</div></div>
 <div class="bg-surface-container-low p-2 rounded-lg hover:-translate-y-0.5 transition-transform"><div class="w-3 h-3 rounded-full bg-primary-container mx-auto mb-1"></div><div class="text-xs font-bold text-espresso-dark">Medium Roast</div><div class="text-[10px] text-on-surface-variant">Caramel & Nutty</div></div>
@@ -226,7 +226,7 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 <div class="max-w-max-width mx-auto px-4 md:px-8">
 <div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-md">
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-<div><span class="text-xs text-golden-honey uppercase tracking-widest font-bold">Spektrum Rasa & Derajat Sangrai</span><h2 class="text-xl md:text-2xl text-espresso-dark font-extrabold mt-1">Pilih Karakter Seduhan Anda</h2></div>
+<div><span class="text-xs text-secondary uppercase tracking-widest font-bold">Spektrum Rasa & Derajat Sangrai</span><h2 class="text-xl md:text-2xl text-espresso-dark font-extrabold mt-1">Pilih Karakter Seduhan Anda</h2></div>
 <p class="text-sm text-on-surface-variant max-w-md">Setiap profil sangrai mengeluarkan senyawa aromatik spesifik dari terroir tanah nusantara.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -277,7 +277,7 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 <!-- SPECIALTY PILLARS -->
 <section class="w-full py-16 bg-surface-container-low">
 <div class="max-w-max-width mx-auto px-4 md:px-8">
-<div class="text-center max-w-2xl mx-auto mb-12"><span class="text-xs text-golden-honey uppercase tracking-widest font-bold">Integritas Seduhan</span><h2 class="text-2xl md:text-3xl text-espresso-dark font-extrabold mt-1">Mengapa Memilih Biji Kopi KoMa?</h2></div>
+<div class="text-center max-w-2xl mx-auto mb-12"><span class="text-xs text-secondary uppercase tracking-widest font-bold">Integritas Seduhan</span><h2 class="text-2xl md:text-3xl text-espresso-dark font-extrabold mt-1">Mengapa Memilih Biji Kopi KoMa?</h2></div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300"><div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary mb-4"><span class="material-symbols-outlined text-2xl">local_fire_department</span></div><h3 class="text-sm font-bold text-espresso-dark mb-2">Roasting Segar Mingguan</h3><p class="text-xs text-on-surface-variant">Disangrai batch mikro dengan mesin drum presisi agar rasa konsisten.</p></div>
 <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300"><div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-processing-leaf mb-4"><span class="material-symbols-outlined text-2xl">handshake</span></div><h3 class="text-sm font-bold text-espresso-dark mb-2">Direct Trade Petani Lokal</h3><p class="text-xs text-on-surface-variant">Kemitraan langsung dengan kelompok tani di 6 pulau nusantara.</p></div>
@@ -291,7 +291,7 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 <section class="w-full py-16 bg-surface-container-low">
 <div class="max-w-max-width mx-auto px-4 md:px-8">
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-12">
-<div><span class="text-xs text-golden-honey uppercase tracking-widest font-bold">Suara Penikmat Seduh</span><h2 class="text-2xl md:text-3xl text-espresso-dark font-extrabold mt-1">Ulasan Komunitas KoMa</h2></div>
+<div><span class="text-xs text-secondary uppercase tracking-widest font-bold">Suara Penikmat Seduh</span><h2 class="text-2xl md:text-3xl text-espresso-dark font-extrabold mt-1">Ulasan Komunitas KoMa</h2></div>
 <div class="flex items-center gap-2"><div class="flex text-golden-honey"><span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL'1">star</span><span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL'1">star</span></div><span class="text-sm text-espresso-dark font-bold">4.9 / 5.0</span></div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -340,11 +340,11 @@ PRODUCTS = head("Katalog Biji Kopi - KoMa Specialty Coffee") + f'''
 <div class="max-w-max-width mx-auto">
 <div class="flex flex-col md:flex-row items-start md:items-end gap-4">
 <div class="flex-1 w-full md:w-auto">
-<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1.5">Cari Produk</label>
-<div class="relative"><input id="searchInput" type="text" class="w-full bg-surface-container-low rounded-lg pl-10 pr-3 py-2.5 text-sm text-espresso-dark focus:outline-none focus:ring-2 focus:ring-roast-caramel/30 transition-all" placeholder="Cari nama, daerah, jenis..."/><span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-lg">search</span></div>
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1.5" for="searchInput">Cari Produk</label>
+<div class="relative"><input id="searchInput" type="text" class="w-full bg-surface-container-low rounded-lg pl-10 pr-3 py-2.5 text-sm text-espresso-dark focus:outline-none focus:ring-2 focus:ring-roast-caramel/30 transition-all" placeholder="Cari nama, daerah, jenis..."/><span aria-hidden="true" class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-lg">search</span></div>
 </div>
 <div class="w-full md:w-auto">
-<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1.5">Urutkan</label>
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1.5" for="sortSelect">Urutkan</label>
 <select id="sortSelect" class="w-full md:w-48 bg-surface-container-low rounded-lg px-3 py-2.5 text-sm text-espresso-dark focus:outline-none focus:ring-2 focus:ring-roast-caramel/30 cursor-pointer font-bold">
 <option value="default">Pilih Urutan</option>
 <option value="price-low">Harga Terendah</option>
@@ -354,7 +354,7 @@ PRODUCTS = head("Katalog Biji Kopi - KoMa Specialty Coffee") + f'''
 </select>
 </div>
 <div class="w-full md:w-auto">
-<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1.5">Stok</label>
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1.5" for="stockFilter">Stok</label>
 <select id="stockFilter" class="w-full md:w-36 bg-surface-container-low rounded-lg px-3 py-2.5 text-sm text-espresso-dark focus:outline-none focus:ring-2 focus:ring-roast-caramel/30 cursor-pointer font-bold"><option value="all">Semua</option><option value="available">Tersedia</option></select>
 </div>
 <button id="resetFiltersBtn" class="px-4 py-2.5 rounded-lg bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm transition-all flex items-center gap-1"><span class="material-symbols-outlined text-base">refresh</span>Reset Filter</button>
@@ -366,6 +366,7 @@ PRODUCTS = head("Katalog Biji Kopi - KoMa Specialty Coffee") + f'''
 <!-- PRODUCTS GRID -->
 <section class="w-full py-12 px-4 md:px-8">
 <div class="max-w-max-width mx-auto">
+<h2 class="sr-only" id="productsHeading">Daftar produk</h2>
 <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
 <div class="col-12 text-center py-12"><span class="material-symbols-outlined text-primary text-4xl animate-spin">progress_activity</span><p class="text-sm text-on-surface-variant mt-2">Memuat produk terbaik kami...</p></div>
 </div>
@@ -479,7 +480,7 @@ LOGIN = head("Masuk - KoMa Specialty Coffee") + f'''
 </div>
 <div class="space-y-1">
 <div class="flex items-center justify-between"><label class="block text-sm font-semibold text-espresso-mid" for="password">Kata Sandi</label></div>
-<div class="relative"><span class="material-symbols-outlined absolute left-3 top-3.5 text-outline pointer-events-none">lock</span><input autocomplete="current-password" class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface text-sm pl-11 pr-12 py-3 rounded-xl outline-none transition-all placeholder:text-outline/60 focus:shadow-md focus:shadow-roast-caramel/10" id="password" placeholder="••••••••" required type="password"/><button class="absolute right-3 top-3 text-outline hover:text-espresso-dark transition-colors" id="togglePasswordBtn" onclick="var p=document.getElementById('password');var i=document.getElementById('pwdEyeIcon');p.type=p.type==='password'?'text':'password';i.textContent=p.type==='password'?'visibility':'visibility_off'" type="button"><span class="material-symbols-outlined text-[20px]" id="pwdEyeIcon">visibility</span></button></div>
+<div class="relative"><span class="material-symbols-outlined absolute left-3 top-3.5 text-outline pointer-events-none">lock</span><input autocomplete="current-password" class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface text-sm pl-11 pr-14 py-3 rounded-xl outline-none transition-all placeholder:text-outline/60 focus:shadow-md focus:shadow-roast-caramel/10" id="password" placeholder="••••••••" required type="password"/><button aria-controls="password" aria-label="Tampilkan kata sandi" aria-pressed="false" class="absolute right-1 top-1 w-11 h-11 rounded-xl flex items-center justify-center text-outline hover:text-espresso-dark hover:bg-surface-container transition-colors" id="togglePasswordBtn" onclick="var p=document.getElementById('password');var i=document.getElementById('pwdEyeIcon');var show=p.type==='password';p.type=show?'text':'password';i.textContent=show?'visibility_off':'visibility';this.setAttribute('aria-label',show?'Sembunyikan kata sandi':'Tampilkan kata sandi');this.setAttribute('aria-pressed',String(show))" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[20px]" id="pwdEyeIcon">visibility</span></button></div>
 </div>
 <button class="w-full bg-primary hover:bg-roast-deep text-on-primary font-bold text-sm py-3.5 px-4 rounded-xl transition-all shadow-md shadow-primary/25 hover:shadow-lg flex items-center justify-center gap-2" type="submit"><span id="btnLabel">Masuk ke Akun KoMa</span><span class="material-symbols-outlined text-lg">arrow_forward</span></button>
 </form>
