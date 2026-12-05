@@ -47,7 +47,11 @@ class BuiltPageAccessibilityTests(unittest.TestCase):
 
     def test_homepage_title_is_language_matched(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("<title>Beranda - KoMa Specialty Coffee</title>", page)
+        self.assertIn("<title>Homepage</title>", page)
+
+    def test_products_page_title_is_simple(self):
+        page = (ROOT / "pages" / "products.html").read_text(encoding="utf-8")
+        self.assertIn("<title>Produk</title>", page)
 
 
 if __name__ == "__main__":

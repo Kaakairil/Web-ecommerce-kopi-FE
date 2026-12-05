@@ -155,7 +155,7 @@ def write_file(name, content):
 # ============================================================
 # INDEX.HTML
 # ============================================================
-INDEX = head("Beranda - KoMa Specialty Coffee") + f'''
+INDEX = head("Homepage") + f'''
 <body class="bg-background font-body-md text-on-surface antialiased">
 {NAVBAR}
 <main>
@@ -339,7 +339,7 @@ write_file('index.html', INDEX)
 # ============================================================
 # PRODUCTS.HTML
 # ============================================================
-PRODUCTS = head("Katalog Biji Kopi - KoMa Specialty Coffee") + f'''
+PRODUCTS = head("Produk") + f'''
 <body class="bg-background font-body-md text-on-surface antialiased">
 {NAVBAR}
 <main>
