@@ -24,7 +24,7 @@ function productCard(p){
   const priceWrap=document.createElement("div");
   const price=document.createElement("p"); price.className="text-sm font-extrabold text-primary"; price.textContent=rupiah(finalPrice);
   priceWrap.append(price);
-  if(hasDiscount&&p.original_price){const orig=document.createElement("p");orig.className="text-[11px] text-outline line-through";orig.textContent=rupiah(p.original_price);priceWrap.append(orig);}
+  if(hasDiscount&&p.original_price){const orig=document.createElement("p");orig.className="text-[11px] text-on-surface-variant line-through";orig.textContent=rupiah(p.original_price);priceWrap.append(orig);}
   const button=document.createElement("button");
   button.className="px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors "+(stock>0?"bg-primary text-on-primary hover:bg-roast-deep":"bg-surface-container text-outline-variant cursor-not-allowed");
   button.disabled=stock<=0;
