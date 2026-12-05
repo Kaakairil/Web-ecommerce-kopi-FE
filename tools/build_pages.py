@@ -155,7 +155,7 @@ def write_file(name, content):
 # ============================================================
 # INDEX.HTML
 # ============================================================
-INDEX = head("KoMa Specialty Indonesian Coffee") + f'''
+INDEX = head("Beranda - KoMa Specialty Coffee") + f'''
 <body class="bg-background font-body-md text-on-surface antialiased">
 {NAVBAR}
 <main>
@@ -166,41 +166,32 @@ INDEX = head("KoMa Specialty Indonesian Coffee") + f'''
 </div>
 
 <!-- HERO SECTION -->
-<section class="relative w-full overflow-hidden bg-gradient-to-b from-surface to-surface-container-low py-16 md:py-24">
+<section class="relative w-full overflow-hidden bg-gradient-to-b from-surface to-surface-container-low py-16 md:py-28">
 <div class="max-w-max-width mx-auto px-4 md:px-8">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 <div class="lg:col-span-7 flex flex-col items-start">
-<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full mb-4 shadow-sm">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full mb-5 shadow-sm">
 <span class="w-2 h-2 rounded-full bg-golden-honey animate-pulse"></span>
 <span class="font-bold text-xs uppercase tracking-wider text-primary">Panen Nusantara Terpilih - Specialty Grade</span>
 </div>
-<h1 class="text-3xl sm:text-4xl md:text-5xl text-espresso-dark font-extrabold tracking-tight leading-[1.1] mb-4">
-Eksplorasi Keaslian <span class="text-primary italic">Rasa Kopi</span> Nusantara di Setiap Seduhan.
+<h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-espresso-dark font-extrabold tracking-tight leading-[1.08] mb-5">
+Eksplorasi Keaslian <span class="text-primary italic">Rasa Kopi</span> Nusantara.
 </h1>
-<p class="text-base text-on-surface-variant max-w-xl mb-6">
-Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Specialty</span> disangrai artisanal setiap minggu dari lereng Aceh Gayo hingga tanah vulkanik Flores Bajawa. Nikmati kesegaran cupping grade tertinggi.
+<p class="text-base md:text-lg text-on-surface-variant max-w-xl mb-8">
+Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Specialty</span> disangrai artisanal setiap minggu. Dari lereng Aceh Gayo hingga tanah vulkanik Flores Bajawa untuk secangkir kebahagiaanmu.
 </p>
-<div class="w-full max-w-lg bg-surface-container-lowest rounded-xl p-4 shadow-sm mb-6">
-<div class="flex items-center justify-between text-xs uppercase text-on-surface-variant mb-2"><span class="font-bold">Spektrum Sangrai Presisi</span><span class="text-secondary font-bold">Light - Medium - Dark</span></div>
-<div class="grid grid-cols-3 gap-2 text-center">
-<div class="bg-surface-container-low p-2 rounded-lg hover:-translate-y-0.5 transition-transform"><div class="w-3 h-3 rounded-full bg-roast-amber mx-auto mb-1"></div><div class="text-xs font-bold text-espresso-dark">Light Roast</div><div class="text-[10px] text-on-surface-variant">Floral & Citric</div></div>
-<div class="bg-surface-container-low p-2 rounded-lg hover:-translate-y-0.5 transition-transform"><div class="w-3 h-3 rounded-full bg-primary-container mx-auto mb-1"></div><div class="text-xs font-bold text-espresso-dark">Medium Roast</div><div class="text-[10px] text-on-surface-variant">Caramel & Nutty</div></div>
-<div class="bg-surface-container-low p-2 rounded-lg hover:-translate-y-0.5 transition-transform"><div class="w-3 h-3 rounded-full bg-espresso-dark mx-auto mb-1"></div><div class="text-xs font-bold text-espresso-dark">Dark Roast</div><div class="text-[10px] text-on-surface-variant">Cocoa & Bold</div></div>
-</div>
-</div>
-<div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-<a href="__P__products.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm px-6 py-3 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+<div class="flex flex-wrap items-center gap-3">
+<a href="__P__products.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-roast-deep text-on-primary font-bold text-sm px-7 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300">
 <span class="material-symbols-outlined text-lg">local_mall</span><span>Beli Biji Kopi Segar</span>
 </a>
-<a href="__P__register.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container text-espresso-dark font-bold text-sm px-6 py-3 rounded-lg shadow-sm hover:shadow-md transition-all duration-300">
+<a href="__P__register.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container text-espresso-dark font-bold text-sm px-7 py-3.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300">
 <span class="material-symbols-outlined text-golden-honey text-lg">tune</span><span>Jadi Member KoMa</span>
 </a>
 </div>
 </div>
 <div class="lg:col-span-5 relative">
-<div class="relative rounded-2xl overflow-hidden shadow-2xl bg-espresso-dark p-2">
-<div class="relative overflow-hidden rounded-xl aspect-[4/3] sm:aspect-square">
-<img src="__P__assets/img/petik.jpeg" alt="Varietas Kopi KoMa" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/>
+<div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] sm:aspect-square">
+<img src="__P__assets/img/petik.avif" alt="Varietas Kopi KoMa" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"/>
 <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/80 via-transparent to-transparent"></div>
 <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
 <div class="backdrop-blur-md bg-espresso-dark/70 text-on-primary px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg"><span class="material-symbols-outlined text-golden-honey text-base">verified</span><span class="text-xs font-bold">Specialty Grade &gt;84 SCA</span></div>
@@ -213,10 +204,20 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 </div>
 </div>
 </div>
-</div>
 <div class="absolute -top-10 -right-10 w-48 h-48 bg-golden-honey/20 rounded-full blur-3xl -z-10 pointer-events-none"></div>
 <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-primary/20 rounded-full blur-3xl -z-10 pointer-events-none"></div>
 </div>
+</div>
+</div>
+</section>
+
+<!-- PROMO STRIP -->
+<section class="w-full bg-espresso-dark text-surface-container-lowest py-8">
+<div class="max-w-max-width mx-auto px-4 md:px-8">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left">
+<div class="flex flex-col sm:flex-row items-center gap-3"><span class="material-symbols-outlined text-golden-honey text-3xl">local_shipping</span><div><div class="font-bold text-sm">Gratis Ongkir</div><div class="text-xs text-outline-variant">Min. belanja Rp250.000</div></div></div>
+<div class="flex flex-col sm:flex-row items-center gap-3"><span class="material-symbols-outlined text-golden-honey text-3xl">eco</span><div><div class="font-bold text-sm">Grind Gratis</div><div class="text-xs text-outline-variant">Sesuai alat seduh favoritmu</div></div></div>
+<div class="flex flex-col sm:flex-row items-center gap-3"><span class="material-symbols-outlined text-golden-honey text-3xl">schedule</span><div><div class="font-bold text-sm">Sangrai Mingguan</div><div class="text-xs text-outline-variant">Batch kecil, rasa konsisten</div></div></div>
 </div>
 </div>
 </section>
@@ -274,6 +275,29 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 </div>
 </section>
 
+<!-- STORY STRIP -->
+<section class="w-full py-16 md:py-20 bg-surface-container-lowest">
+<div class="max-w-max-width mx-auto px-4 md:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+<div class="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
+<img src="__P__assets/img/story.avif" alt="Kisah di balik biji kopi KoMa" class="w-full h-full object-cover" onerror="this.style.display='none'"/>
+<div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/70 via-transparent to-transparent"></div>
+</div>
+<div>
+<span class="text-xs text-secondary uppercase tracking-widest font-bold">Tentang KoMa</span>
+<h2 class="text-2xl md:text-3xl text-espresso-dark font-extrabold tracking-tight mt-2 mb-4">Dari Kebun ke Cangkir, Satu Kisah Rasa Nusantara.</h2>
+<p class="text-sm md:text-base text-on-surface-variant leading-relaxed mb-5">Kami bekerja langsung bersama petani di enam pulau — dari Aceh Gayo, Jawa Barat, hingga Flores Bajawa. Setiap batch disangrai mingguan dalam jumlah kecil agar karakter terroir-nya utuh sampai ke cangkir Anda.</p>
+<div class="flex flex-wrap gap-x-8 gap-y-3">
+<div class="flex items-center gap-3"><span class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined">agriculture</span></span><div><div class="text-sm font-extrabold text-espresso-dark">6+</div><div class="text-xs text-on-surface-variant">Pulau sumber biji</div></div></div>
+<div class="flex items-center gap-3"><span class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined">local_fire_department</span></span><div><div class="text-sm font-extrabold text-espresso-dark">&lt; 7 Hari</div><div class="text-xs text-on-surface-variant">Usia sangrai terkirim</div></div></div>
+<div class="flex items-center gap-3"><span class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined">shield</span></span><div><div class="text-sm font-extrabold text-espresso-dark">100%</div><div class="text-xs text-on-surface-variant">Direct-trade petani</div></div></div>
+</div>
+<a href="__P__products.html" class="mt-6 inline-flex items-center gap-2 text-primary hover:text-roast-deep font-bold text-sm">Temukan Kisah Rasa Anda <span class="material-symbols-outlined text-lg">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</section>
+
 <!-- SPECIALTY PILLARS -->
 <section class="w-full py-16 bg-surface-container-low">
 <div class="max-w-max-width mx-auto px-4 md:px-8">
@@ -320,13 +344,13 @@ PRODUCTS = head("Katalog Biji Kopi - KoMa Specialty Coffee") + f'''
 {NAVBAR}
 <main>
 <!-- PAGE HEADER -->
-<section class="w-full bg-surface-container-low py-12 px-4 md:px-8 relative overflow-hidden">
+<section class="w-full bg-surface-container-low py-14 md:py-20 px-4 md:px-8 relative overflow-hidden">
 <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-golden-honey/10 blur-3xl pointer-events-none"></div>
 <div class="max-w-max-width mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6 relative z-10">
 <div class="max-w-2xl">
 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-primary text-xs uppercase tracking-widest mb-3 font-bold"><span class="material-symbols-outlined text-sm text-golden-honey" style="font-variation-settings:'FILL'1">eco</span>Kurasi Batch Sangrai Minggu Ini</div>
-<h1 class="text-2xl md:text-3xl text-espresso-dark font-extrabold tracking-tight">Koleksi Biji Kopi Specialty Nusantara</h1>
-<p class="text-sm text-on-surface-variant mt-2">100% Single Origin dipanggang segar setiap minggu dengan transparansi skor SCA dan catatan rasa otentik.</p>
+<h1 class="text-3xl md:text-4xl text-espresso-dark font-extrabold tracking-tight leading-tight">Koleksi Biji Kopi Specialty Nusantara</h1>
+<p class="text-sm text-on-surface-variant mt-3 max-w-xl">100% Single Origin dipanggang segar setiap minggu dengan transparansi skor SCA dan catatan rasa otentik.</p>
 </div>
 <div class="flex items-center gap-3 overflow-x-auto pb-1">
 <div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-2 rounded-xl shadow-sm min-w-max"><div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-base">verified</span></div><div><span class="block text-[10px] text-on-surface-variant uppercase">Rata-rata Skor SCA</span><span class="text-sm text-espresso-dark font-bold">86.75 / 100</span></div></div>
@@ -489,7 +513,7 @@ LOGIN = head("Masuk - KoMa Specialty Coffee") + f'''
 </div>
 <!-- Right: Member Benefits -->
 <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl overflow-hidden bg-espresso-dark text-inverse-on-surface relative shadow-xl shadow-espresso-dark/15">
-<div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity" style="background-image:url('__P__assets/img/coffe_trees.jpeg')"></div>
+<div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity" style="background-image:url('__P__assets/img/coffe_trees.avif')"></div>
 <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark via-espresso-dark/80 to-espresso-dark/40"></div>
 <div class="relative z-10 p-6 sm:p-8 flex flex-col h-full justify-between">
 <div>
@@ -551,7 +575,7 @@ REGISTER = head("Daftar Member - KoMa Specialty Coffee") + f'''
 <!-- Right: Benefits -->
 <div class="lg:col-span-5 flex flex-col space-y-4 lg:pt-2">
 <div class="relative rounded-xl overflow-hidden shadow-md bg-surface-container-high">
-<img class="w-full h-56 object-cover" src="__P__assets/img/story.jpg" alt="KoMa Coffee" onerror="this.style.display='none'"/>
+<img class="w-full h-56 object-cover" src="__P__assets/img/story.avif" alt="KoMa Coffee" onerror="this.style.display='none'"/>
 <div class="absolute inset-0 bg-gradient-to-t from-espresso-dark/85 via-espresso-dark/30 to-transparent p-6 flex flex-col justify-end"><span class="text-xs uppercase tracking-widest text-golden-honey mb-1 font-bold">Tradisi & Sains Seduh</span><h3 class="text-lg font-extrabold tracking-tight text-latte-foam">Sensasi Tiap Tetes Karakter Tanah Nusantara</h3></div>
 </div>
 <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm space-y-4">

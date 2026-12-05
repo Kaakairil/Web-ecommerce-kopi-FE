@@ -29,6 +29,26 @@ class BuiltPageAccessibilityTests(unittest.TestCase):
         self.assertIn('aria-label="Tampilkan kata sandi"', page)
         self.assertIn('w-11 h-11', page)
 
+    def test_simple_home_hero_has_single_primary_cta(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        # exactly one hero CTA targeting the product catalog
+        self.assertEqual(page.count("Beli Biji Kopi Segar"), 1)
+
+    def test_home_includes_promo_and_story_strip(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Gratis", page)
+        self.assertIn("Kisah", page)
+
+    def test_products_header_matches_simple_hero_style(self):
+        page = (ROOT / "pages" / "products.html").read_text(encoding="utf-8")
+        self.assertIn('<h2 class="sr-only" id="productsHeading">Daftar produk</h2>', page)
+        self.assertIn('for="searchInput"', page)
+        self.assertIn('href="..', page)  # hero CTA stays relative-safe
+
+    def test_homepage_title_is_language_matched(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>Beranda - KoMa Specialty Coffee</title>", page)
+
 
 if __name__ == "__main__":
     unittest.main()
