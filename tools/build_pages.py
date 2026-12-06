@@ -98,6 +98,10 @@ def head(title):
     return f'''<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta name="description" content="KoMa Coffee menyediakan biji kopi specialty Nusantara yang disangrai segar setiap minggu."/><link rel="icon" href="__A__assets/img/koma-logo.png" type="image/png"/><title>{title}</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{{html,body{{margin:0;padding:0;}}body{{overscroll-behavior:none;}}main>:first-child{{margin-top:0!important;}}main>:last-child{{margin-bottom:0!important;}}}}html{{scrollbar-width:none;}}@supports not (scrollbar-color: auto){{::-webkit-scrollbar{{display:none;}}}}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">{TW_CONFIG}</script></head>'''
 
+_SKEL_ = '<div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col"><div class="aspect-square bg-surface-container animate-pulse"></div><div class="p-4 flex flex-col gap-2"><div class="h-3.5 bg-surface-container animate-pulse rounded w-3/4"></div><div class="h-3 bg-surface-container animate-pulse rounded w-1/2"></div><div class="h-4 bg-surface-container animate-pulse rounded w-1/3 mt-1"></div></div></div>'
+SKELL_HOME = _SKEL_ * 3
+SKELL_GRID = _SKEL_ * 6
+
 NAVBAR = '''<nav class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
 <div class="max-w-max-width mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
 <a class="flex items-center gap-2 flex-shrink-0 group" href="__P__index.html">
@@ -275,7 +279,7 @@ Biji kopi <span class="text-espresso-dark font-semibold">100% Single Origin Spec
 <div class="text-on-surface-variant text-sm flex items-center gap-1"><span class="material-symbols-outlined text-primary text-lg">schedule</span><span>Dipanggang mingguan dalam batch kecil</span></div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="productsPreview">
-<div class="col-12 text-center py-8"><span class="material-symbols-outlined text-primary text-3xl animate-spin">progress_activity</span><p class="text-sm text-on-surface-variant mt-2">Memuat produk terbaik kami...</p></div>
+{SKELL_HOME}
 </div>
 <div class="text-center mt-8"><a href="__P__products.html" class="inline-flex items-center gap-2 bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm px-6 py-3 rounded-lg shadow-md transition-all duration-300">Lihat Semua Produk <span class="material-symbols-outlined text-lg">arrow_forward</span></a></div>
 </div>
@@ -398,7 +402,7 @@ PRODUCTS = head("Produk") + f'''
 <div class="max-w-max-width mx-auto">
 <h2 class="sr-only" id="productsHeading">Daftar produk</h2>
 <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-<div class="col-12 text-center py-12"><span class="material-symbols-outlined text-primary text-4xl animate-spin">progress_activity</span><p class="text-sm text-on-surface-variant mt-2">Memuat produk terbaik kami...</p></div>
+{SKELL_GRID}
 </div>
 <div id="emptyState" class="text-center py-12 hidden">
 <span class="material-symbols-outlined text-4xl text-outline-variant">inventory_2</span>
