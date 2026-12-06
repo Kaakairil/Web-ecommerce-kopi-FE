@@ -53,6 +53,13 @@ class BuiltPageAccessibilityTests(unittest.TestCase):
         page = (ROOT / "pages" / "products.html").read_text(encoding="utf-8")
         self.assertIn("<title>Produk</title>", page)
 
+    def test_mobile_nav_panel_exists_and_is_closed_at_desktop(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="mobile-nav"', page)
+        self.assertIn('class="hidden lg:hidden', page)
+        # hamburger toggle still wired
+        self.assertIn("mobile-nav').classList.toggle", page)
+
 
 if __name__ == "__main__":
     unittest.main()

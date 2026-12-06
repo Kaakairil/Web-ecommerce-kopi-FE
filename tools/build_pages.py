@@ -122,7 +122,13 @@ NAVBAR = '''<nav class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl 
 </button>
 </div>
 </div>
-</nav>'''
+</nav>
+<div class="hidden lg:hidden border-t border-outline-variant/30 bg-surface shadow-sm" id="mobile-nav">
+<div class="max-w-max-width mx-auto px-4 md:px-8 py-3 flex flex-col">
+<a class="min-h-11 px-4 py-2.5 rounded-lg font-semibold text-sm text-espresso-dark hover:bg-surface-container transition-colors" href="__P__index.html">Beranda</a>
+<a class="min-h-11 px-4 py-2.5 rounded-lg font-semibold text-sm text-espresso-dark hover:bg-surface-container transition-colors" href="__P__products.html">Produk</a>
+</div>
+</div>'''
 
 FOOTER = '''<footer class="w-full bg-espresso-dark text-surface-container-lowest mt-16">
 <div class="max-w-max-width mx-auto px-4 md:px-8 pt-16 pb-8">
