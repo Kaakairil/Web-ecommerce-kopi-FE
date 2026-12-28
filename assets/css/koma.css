@@ -169,8 +169,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .cart-row__remove { grid-column: 1 / -1; justify-self: start; min-height: 44px; font-size: .875rem; font-weight: 600; color: #ba1a1a; }
 @media (min-width: 768px) {
 	.cart-row { grid-template-columns: 4.5rem 1fr auto 7rem auto; }
-	.cart-row__info, .cart-row .koma-stepper, .cart-row__error { display: grid; justify-items: start; gap: 1rem; padding: 1.5rem; background: var(--paper); border-radius: 1rem; }
-.cart-row__remove { grid-column: auto; }
+	.cart-row__info, .cart-row .koma-stepper, .cart-row__remove { grid-column: auto; }
 	.cart-row__subtotal { text-align: right; }
 }
 #shippingBar { width: 100%; transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-out); }
