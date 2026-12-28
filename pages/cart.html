@@ -126,7 +126,7 @@
 <div class="bg-surface-container-low rounded-xl p-4 md:p-6 shadow-sm relative overflow-hidden">
 <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-primary/5 rounded-full blur-2xl pointer-events-none"></div>
 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
-<div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings:'FILL' 1">local_shipping</span><div><h1 class="text-lg font-bold text-on-surface">Keranjang Belanja Kopi Anda <span class="font-normal text-on-surface-variant text-sm" id="cartHeaderCountLabel">(0 Item)</span></h1><p class="text-xs text-on-surface-variant mt-0.5"><span id="shippingHint">Belanja Rp 250.000 untuk gratis ongkir.</span></p></div></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings:'FILL' 1">local_shipping</span><div><h1 class="text-lg font-bold text-on-surface">Keranjang Belanja Kopi Anda <span class="font-normal text-on-surface-variant text-sm" id="cartHeaderCountLabel"></span></h1><p class="text-xs text-on-surface-variant mt-0.5"><span id="shippingHint" role="status">Memuat keranjang...</span></p></div></div>
 <div class="shrink-0 flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-lg"><span aria-hidden="true" class="material-symbols-outlined text-golden-amber text-base">verified</span><span class="text-xs uppercase tracking-wide text-on-surface font-bold">Roast to Order Guarantee</span></div>
 </div>
 <div class="mt-2"><div class="flex justify-between items-center text-xs text-on-surface-variant mb-1"><span>Terkumpul: Rp <span id="shippingProgress">0</span></span><span class="text-primary font-bold">Target: Rp 250.000</span></div><div class="w-full bg-latte-crema h-2 rounded-full overflow-hidden"><div class="bg-primary h-full rounded-full" id="shippingBar"></div></div></div>
@@ -139,10 +139,12 @@
 <!-- Left: Cart Items -->
 <div class="lg:col-span-7 xl:col-span-8 space-y-4">
 <div class="flex items-center justify-between px-1"><span class="text-xs tracking-wider uppercase text-on-surface-variant font-bold">Daftar Biji Kopi & Peralatan</span><button class="text-on-surface-variant hover:text-error transition-colors text-xs flex items-center gap-1" id="clearCartBtn" type="button"><span class="material-symbols-outlined text-sm">delete_sweep</span><span>Kosongkan Keranjang</span></button></div>
-<div id="cartItemsList" class="space-y-4">
-<!-- Cart items rendered by JS -->
+<div id="cartItemsList" class="space-y-4" aria-busy="true">
+<!-- Placeholders until JS renders the cart -->
+<div class="cart-row cart-row--loading" aria-hidden="true"><span class="cart-row__img"></span><span class="cart-row__line"></span></div>
+<div class="cart-row cart-row--loading" aria-hidden="true"><span class="cart-row__img"></span><span class="cart-row__line"></span></div>
 </div>
-<div id="emptyCartState" class="bg-surface-container-lowest rounded-xl p-8 text-center shadow-sm">
+<div id="emptyCartState" class="hidden bg-surface-container-lowest rounded-xl p-8 text-center shadow-sm">
 <span class="material-symbols-outlined text-4xl text-outline-variant">shopping_bag</span>
 <p class="text-sm text-on-surface-variant mt-2 mb-4">Keranjang Anda masih kosong. Mulai jelajahi biji kopi specialty kami!</p>
 <a href="products.html" class="inline-flex items-center gap-2 bg-primary text-on-primary font-bold text-sm px-6 py-3 rounded-lg hover:bg-roast-deep transition-colors"><span class="material-symbols-outlined text-lg">shopping_cart</span>Jelajahi Produk</a>
@@ -153,15 +155,15 @@
 <div class="bg-surface-container-lowest rounded-xl p-6 shadow-md">
 <h2 class="text-lg font-bold text-on-surface mb-4">Ringkasan Pesanan</h2>
 <div class="space-y-2.5 text-sm text-on-surface">
-<div class="flex justify-between"><span class="text-on-surface-variant">Subtotal Produk</span><span class="font-semibold" id="cartSubtotal">Rp 0</span></div>
+<div class="flex justify-between"><span class="text-on-surface-variant">Subtotal Produk</span><span class="font-semibold" id="cartSubtotal">-</span></div>
 <div class="flex justify-between text-primary hidden" id="discountRow"><span class="flex items-center gap-1"><span>Diskon Kupon</span></span><span class="font-bold" id="discountAmount">-Rp 0</span></div>
-<div class="flex justify-between"><span class="text-on-surface-variant">Estimasi Ongkir</span><span class="text-processing-leaf font-bold" id="shippingCost">Rp 15.000</span></div>
+<div class="flex justify-between"><span class="text-on-surface-variant">Estimasi Ongkir</span><span class="text-processing-leaf font-bold" id="shippingCost">-</span></div>
 </div>
 <div class="mt-4 pt-4 bg-surface-container-low -mx-6 px-6 py-3 flex justify-between items-baseline">
 <div><span class="text-xs uppercase tracking-wider text-on-surface-variant block">Total Pembayaran</span></div>
-<span class="text-xl font-extrabold text-primary" id="cartTotal">Rp 0</span>
+<span class="text-xl font-extrabold text-primary" id="cartTotal">-</span>
 </div>
-<form id="checkoutForm" class="mt-4 space-y-3"><label class="block text-xs font-semibold text-espresso-mid" for="shippingAddress">Alamat pengiriman</label><textarea id="shippingAddress" required class="w-full rounded-lg bg-latte-foam text-espresso-dark text-sm p-3 placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" rows="2" placeholder="Jalan, nomor rumah, kota"></textarea><label class="block text-xs font-semibold text-espresso-mid" for="paymentMethod">Metode pembayaran</label><select id="paymentMethod" class="w-full rounded-lg bg-latte-foam text-espresso-dark text-sm p-3 focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all"><option>Bank Transfer</option><option>QRIS</option><option>Cash on Delivery</option></select><p id="cartMessage" role="status" class="text-xs text-error"></p><button type="submit" class="w-full bg-primary hover:bg-roast-deep text-on-primary py-3 rounded-lg font-bold transition-colors">Proses Checkout</button></form>
+<form id="checkoutForm" class="mt-4 space-y-3"><label class="block text-xs font-semibold text-espresso-mid" for="shippingAddress">Alamat pengiriman</label><textarea id="shippingAddress" required class="w-full rounded-lg bg-latte-foam text-espresso-dark text-sm p-3 placeholder-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all" rows="2" placeholder="Jalan, nomor rumah, kota"></textarea><label class="block text-xs font-semibold text-espresso-mid" for="paymentMethod">Metode pembayaran</label><select id="paymentMethod" class="w-full rounded-lg bg-latte-foam text-espresso-dark text-sm p-3 focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-roast-caramel/30 transition-all"><option>Bank Transfer</option><option>QRIS</option><option>Cash on Delivery</option></select><p id="cartMessage" role="status" class="text-xs text-error"></p><button type="submit" disabled class="w-full bg-primary hover:bg-roast-deep text-on-primary py-3 rounded-lg font-bold transition-colors disabled:opacity-60">Proses Checkout</button></form>
 <div class="mt-4 pt-2 text-center"><span class="text-[10px] font-bold uppercase tracking-widest text-outline block mb-2">Metode Pembayaran</span><div class="flex items-center justify-center flex-wrap gap-1.5 text-[10px] text-on-surface font-bold"><span class="px-2 py-1 bg-surface-container rounded">QRIS</span><span class="px-2 py-1 bg-surface-container rounded">GoPay</span><span class="px-2 py-1 bg-surface-container rounded">OVO</span><span class="px-2 py-1 bg-surface-container rounded">BCA VA</span></div></div>
 </div>
 </aside>
