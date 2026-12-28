@@ -34,7 +34,25 @@
 		return { label, tone };
 	}
 
+	const STEP = {
+		paid: { to: "paid", label: "Tandai dibayar", ask: "Pastikan uangnya sudah masuk ke rekening. Langkah ini tidak bisa dibatalkan.", done: "ditandai sudah dibayar" },
+		shipped: { to: "shipped", label: "Kirim", ask: "Tandai setelah paket diserahkan ke kurir. Langkah ini tidak bisa dibatalkan.", done: "ditandai dikirim" },
+		completed: { to: "completed", label: "Selesaikan", ask: "Tandai setelah pembeli menerima paketnya. Langkah ini tidak bisa dibatalkan.", done: "selesai" },
+		cancelled: { to: "cancelled", label: "Batalkan", danger: true, ask: "Stok pesanan ini kembali ke toko. Pesanan yang batal tidak bisa dibuka lagi.", done: "dibatalkan, stoknya sudah kembali" },
+	};
+	/** Next steps an admin may take. Mirrors the rules of POST /payments/advance. */
+	function orderActions(order) {
+		switch (order.status) {
+			case "pending": return [order.payment_method === "Cash on Delivery" ? STEP.shipped : STEP.paid, STEP.cancelled];
+			case "paid": return [STEP.shipped];
+			case "shipped": return [STEP.completed];
+			default: return [];
+		}
+	}
+
 	const API_TEXT = {
+		"Order was changed meanwhile": "Status pesanan ini baru saja berubah. Data terbaru sudah dimuat.",
+		"Stock was changed meanwhile": "Stok baru saja berubah, mungkin karena ada pesanan. Periksa angka terbaru lalu simpan lagi.",
 		"Email already registered": "Email ini sudah terdaftar. Masuk atau pakai email lain.",
 		"Username already taken": "Nama pengguna ini sudah dipakai. Coba nama lain.",
 		"Email already registered or username taken": "Email atau nama pengguna ini sudah dipakai.",
@@ -59,7 +77,7 @@
 	}
 
 	if (typeof module !== "undefined" && module.exports) {
-		module.exports = { orderStatus, errorText, rupiah, priceInfo, roastOf, matchesRoast, apiBaseFor: require("./config.js").apiBaseFor };
+		module.exports = { orderActions, orderStatus, errorText, rupiah, priceInfo, roastOf, matchesRoast, apiBaseFor: require("./config.js").apiBaseFor };
 		return;
 	}
 
@@ -92,12 +110,13 @@
 		return transition.finished.catch(() => {});
 	}
 
-	/** Table row; a cell is text, or { status } for a status pill. */
+	/** Table row; a cell is text, a DOM node, or { status } for a status pill. */
 	function orderRow(cells) {
 		const row = el("tr");
 		cells.forEach((value) => {
 			const cell = el("td", "py-3 px-3 text-xs");
-			if (value && typeof value === "object") {
+			if (value instanceof Node) cell.append(value);
+			else if (value && typeof value === "object") {
 				const { label, tone } = orderStatus(value.status);
 				cell.append(el("span", `inline-block px-2 py-0.5 rounded-full text-xs font-bold ${tone}`, label));
 			} else cell.textContent = value || "-";
@@ -106,9 +125,9 @@
 		return row;
 	}
 
-	function messageRow(text) {
+	function messageRow(text, columns = 5) {
 		const row = el("tr"), cell = el("td", "py-6 px-3 text-on-surface-variant", text);
-		cell.colSpan = 5;
+		cell.colSpan = columns;
 		row.append(cell);
 		return row;
 	}
@@ -371,5 +390,5 @@
 	document.addEventListener("DOMContentLoaded", () => { watchReveals(); wireMenu(); });
 
 	root.formatRupiah = rupiah;
-	root.komaUI = { orderStatus, errorText, orderRow, messageRow, rupiah, priceInfo, roastOf, matchesRoast, ROAST_LABEL, el, icon, morph, toast, addToCart, productCard, stepper, photo, pageUrl, reducedMotion };
+	root.komaUI = { orderActions, orderStatus, errorText, orderRow, messageRow, rupiah, priceInfo, roastOf, matchesRoast, ROAST_LABEL, el, icon, morph, toast, addToCart, productCard, stepper, photo, pageUrl, reducedMotion };
 })(typeof window !== "undefined" ? window : globalThis);
