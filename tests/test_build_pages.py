@@ -42,6 +42,10 @@ class BuiltPageAccessibilityTests(unittest.TestCase):
         self.assertNotIn('id="cartTotal">Rp 0<', page)
         self.assertRegex(page, r'<button type="submit" disabled')
 
+    def test_wide_cart_row_keeps_every_part_on_one_line(self):
+        css = (ROOT / "assets" / "css" / "koma.css").read_text(encoding="utf-8")
+        self.assertIn(".cart-row__info, .cart-row .koma-stepper, .cart-row__remove { grid-column: auto; }", css)
+
     def test_admin_page_labels_match_the_data(self):
         page = (ROOT / "pages" / "dashboard-admin.html").read_text(encoding="utf-8")
         self.assertNotIn("Omset Bulan Ini", page)  # the figure is all-time
