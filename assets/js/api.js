@@ -56,12 +56,22 @@
 		}
 	}
 
+	var renewal = null;
+	/** Requests that expire together share one renewal: the token works only once. */
+	function tryRefresh() {
+		if (!renewal) {
+			renewal = renewSession();
+			renewal.then(function () { renewal = null; });
+		}
+		return renewal;
+	}
+
 	/**
 	 * Try to mint a new access token with the stored refresh token.
 	 * Returns true when the session was refreshed; false otherwise (and
 	 * clears the session when refresh is impossible/expired).
 	 */
-	function tryRefresh() {
+	function renewSession() {
 		var refresh = null;
 		try { refresh = localStorage.getItem("refreshToken"); } catch (e) { /* node */ }
 		if (!refresh) { clearSession(); return Promise.resolve(false); }
