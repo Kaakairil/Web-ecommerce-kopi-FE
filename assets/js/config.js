@@ -1,10 +1,13 @@
-// Production default (Railway BE); local dev sets window.API_BASE before
-// this script loads.
-window.API_BASE = window.API_BASE || "https://komaproduction-be.up.railway.app/api";
-window.APP_THEME = {
-	primary: "#A06235",
-	accent: "#8C4820",
-	cream: "#FDFBF7",
-	surface: "#F5EFEB",
-	dark: "#2B1E16",
-};
+// API origin. The Railway API only answers its own CORS allowlist, so Vercel
+// hosts go through the same-origin /api rewrite in vercel.json instead.
+// Local dev sets window.API_BASE before this script loads.
+(function (root) {
+	"use strict";
+	function apiBaseFor(hostname) {
+		return /\.vercel\.app$/.test(hostname)
+			? "/api"
+			: "https://komaproduction-be.up.railway.app/api";
+	}
+	if (typeof module !== "undefined" && module.exports) { module.exports = { apiBaseFor }; return; }
+	root.API_BASE = root.API_BASE || apiBaseFor(root.location.hostname);
+})(typeof window !== "undefined" ? window : globalThis);
