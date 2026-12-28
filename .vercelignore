@@ -1,0 +1,7 @@
+# Upload only the static site.
+/*
+!/index.html
+!/vercel.json
+!/pages
+!/assets
+/assets/img/petik.jpeg
