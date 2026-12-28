@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta name="description" content="KoMa Coffee menyediakan biji kopi specialty Nusantara yang disangrai segar setiap minggu."/><link rel="icon" href="../assets/img/koma-logo.png" type="image/png"/><title>Masuk - KoMa Specialty Coffee</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=optional" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=optional" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=optional" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}html{scrollbar-width:none;}@supports not (scrollbar-color: auto){::-webkit-scrollbar{display:none;}}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta name="description" content="KoMa Coffee menyediakan biji kopi specialty Nusantara yang disangrai segar setiap minggu."/><link rel="icon" href="../assets/img/koma-logo.png" type="image/png"/><title>Masuk - KoMa Specialty Coffee</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&icon_names=add,add_shopping_cart,arrow_forward,check,check_circle,close,coffee,error,local_cafe,lock,percent,remove,stars,table_bar,tune,verified,visibility&display=block" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}html{scrollbar-width:none;}@supports not (scrollbar-color: auto){::-webkit-scrollbar{display:none;}}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
   darkMode: "class",
   theme: {
     extend: {
@@ -43,6 +43,7 @@
         "error": "#ba1a1a",
         "primary-fixed": "#ffdcc6",
         "golden-honey": "#D99B4B",
+        "golden-amber": "#B5761F",
         "surface-dim": "#edd5c8",
         "surface-container-high": "#fce3d6",
         "on-error-container": "#93000a",
@@ -57,17 +58,17 @@
         "on-surface": "#251911"
       },
       "fontFamily": {
-        "display-lg": ["Epilogue", "sans-serif"],
-        "headline-xl": ["Epilogue", "sans-serif"],
-        "headline-lg": ["Epilogue", "sans-serif"],
-        "headline-md": ["Epilogue", "sans-serif"],
-        "headline-sm": ["Epilogue", "sans-serif"],
-        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
-        "body-md": ["Plus Jakarta Sans", "sans-serif"],
-        "body-sm": ["Plus Jakarta Sans", "sans-serif"],
-        "label-lg": ["Plus Jakarta Sans", "sans-serif"],
-        "label-md": ["Plus Jakarta Sans", "sans-serif"],
-        "label-sm": ["Plus Jakarta Sans", "sans-serif"]
+        "display-lg": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-xl": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-lg": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-md": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-sm": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "body-lg": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "body-md": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "body-sm": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "label-lg": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "label-md": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "label-sm": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"]
       },
       "spacing": {
         "max-width": "1280px",
@@ -86,7 +87,7 @@
       }
     }
   }
-};</script></head>
+};</script><link rel="stylesheet" href="../assets/css/koma.css"/><script>/* A skipped page transition is not an error. */for(const n of ["pageswap","pagereveal"])addEventListener(n,(e)=>{const t=e.viewTransition;if(t)for(const p of [t.ready,t.finished,t.updateCallbackDone])p.catch(()=>{});});</script></head>
 <body class="bg-background font-body-md text-on-surface antialiased">
 <main class="w-full max-w-max-width mx-auto px-4 md:px-8 py-8 md:py-16">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch min-h-[640px]">
@@ -103,8 +104,8 @@
 </div>
 <form class="space-y-4" id="komaLoginForm" onsubmit="event.preventDefault();">
 <div class="space-y-1">
-<label class="block text-sm font-semibold text-espresso-mid" for="identifier">Email atau Nomor WhatsApp</label>
-<div class="relative"><span class="material-symbols-outlined absolute left-3 top-3.5 text-outline pointer-events-none">local_cafe</span><input autocomplete="username" spellcheck="false" class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface text-sm pl-11 pr-4 py-3 rounded-xl outline-none transition-all placeholder:text-outline/60 focus:shadow-md focus:shadow-roast-caramel/10" id="identifier" placeholder="nama@email.com atau 0812xxxx" required type="text"/></div>
+<label class="block text-sm font-semibold text-espresso-mid" for="identifier">Email atau Nama Pengguna</label>
+<div class="relative"><span class="material-symbols-outlined absolute left-3 top-3.5 text-outline pointer-events-none">local_cafe</span><input autocomplete="username" spellcheck="false" class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface text-sm pl-11 pr-4 py-3 rounded-xl outline-none transition-all placeholder:text-outline/60 focus:shadow-md focus:shadow-roast-caramel/10" id="identifier" placeholder="nama@email.com atau rianpratama" required type="text"/></div>
 </div>
 <div class="space-y-1">
 <div class="flex items-center justify-between"><label class="block text-sm font-semibold text-espresso-mid" for="password">Kata Sandi</label></div>
@@ -139,5 +140,5 @@
 </div>
 </div>
 </main>
-<script src="../assets/js/config.js"></script><script src="../assets/js/api.js"></script><script src="../assets/js/auth.js"></script>
+<script src="../assets/js/config.js"></script><script src="../assets/js/api.js"></script><script src="../assets/js/ui.js"></script><script src="../assets/js/auth.js"></script>
 </body></html>
