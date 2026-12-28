@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta name="description" content="KoMa Coffee menyediakan biji kopi specialty Nusantara yang disangrai segar setiap minggu."/><link rel="icon" href="../assets/img/koma-logo.png" type="image/png"/><title>Keranjang Belanja - KoMa Specialty Coffee</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=optional" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=optional" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=optional" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}html{scrollbar-width:none;}@supports not (scrollbar-color: auto){::-webkit-scrollbar{display:none;}}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta name="description" content="KoMa Coffee menyediakan biji kopi specialty Nusantara yang disangrai segar setiap minggu."/><link rel="icon" href="../assets/img/koma-logo.png" type="image/png"/><title>Keranjang Belanja - KoMa Specialty Coffee</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&icon_names=add,add_shopping_cart,check,check_circle,close,coffee,delete_sweep,error,local_shipping,menu,person,remove,shopping_bag,shopping_cart,verified&display=block" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}html{scrollbar-width:none;}@supports not (scrollbar-color: auto){::-webkit-scrollbar{display:none;}}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
   darkMode: "class",
   theme: {
     extend: {
@@ -43,6 +43,7 @@
         "error": "#ba1a1a",
         "primary-fixed": "#ffdcc6",
         "golden-honey": "#D99B4B",
+        "golden-amber": "#B5761F",
         "surface-dim": "#edd5c8",
         "surface-container-high": "#fce3d6",
         "on-error-container": "#93000a",
@@ -57,17 +58,17 @@
         "on-surface": "#251911"
       },
       "fontFamily": {
-        "display-lg": ["Epilogue", "sans-serif"],
-        "headline-xl": ["Epilogue", "sans-serif"],
-        "headline-lg": ["Epilogue", "sans-serif"],
-        "headline-md": ["Epilogue", "sans-serif"],
-        "headline-sm": ["Epilogue", "sans-serif"],
-        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
-        "body-md": ["Plus Jakarta Sans", "sans-serif"],
-        "body-sm": ["Plus Jakarta Sans", "sans-serif"],
-        "label-lg": ["Plus Jakarta Sans", "sans-serif"],
-        "label-md": ["Plus Jakarta Sans", "sans-serif"],
-        "label-sm": ["Plus Jakarta Sans", "sans-serif"]
+        "display-lg": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-xl": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-lg": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-md": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-sm": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "body-lg": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "body-md": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "body-sm": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "label-lg": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "label-md": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "label-sm": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"]
       },
       "spacing": {
         "max-width": "1280px",
@@ -86,7 +87,7 @@
       }
     }
   }
-};</script></head>
+};</script><link rel="stylesheet" href="../assets/css/koma.css"/><script>/* A skipped page transition is not an error. */for(const n of ["pageswap","pagereveal"])addEventListener(n,(e)=>{const t=e.viewTransition;if(t)for(const p of [t.ready,t.finished,t.updateCallbackDone])p.catch(()=>{});});</script></head>
 <body class="bg-background font-body-md text-on-surface antialiased">
 <nav class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
 <div class="max-w-max-width mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
@@ -99,7 +100,7 @@
 <a class="min-h-11 px-3 py-2 rounded-lg inline-flex items-center hover:text-primary hover:bg-surface-container transition-all" href="products.html">Produk</a>
 </div>
 <div class="flex items-center gap-2 sm:gap-3">
-<button class="p-2 rounded-full hover:bg-surface-container text-espresso-dark transition-colors" id="account-btn" onclick="location.href='login.html'">
+<button class="w-11 h-11 inline-flex items-center justify-center rounded-full hover:bg-surface-container text-espresso-dark transition-colors" id="account-btn" aria-label="Akun saya" onclick="location.href='login.html'">
 <span class="material-symbols-outlined text-xl">person</span>
 </button>
 <a class="relative flex items-center gap-2 bg-surface-container-low hover:bg-surface-container px-3 py-2 rounded-full border border-outline-variant/30 text-espresso-dark transition-colors" href="cart.html">
@@ -107,7 +108,7 @@
 <span class="hidden sm:inline font-bold text-xs">Keranjang</span>
 <span class="w-5 h-5 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center" id="cartCount">0</span>
 </a>
-<button class="lg:hidden p-2 rounded-xl hover:bg-surface-container text-espresso-dark" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')">
+<button id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl hover:bg-surface-container text-espresso-dark" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')">
 <span class="material-symbols-outlined text-2xl">menu</span>
 </button>
 </div>
@@ -125,10 +126,10 @@
 <div class="bg-surface-container-low rounded-xl p-4 md:p-6 shadow-sm relative overflow-hidden">
 <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-primary/5 rounded-full blur-2xl pointer-events-none"></div>
 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
-<div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings:'FILL'1">local_shipping</span><div><h1 class="text-lg font-bold text-on-surface">Keranjang Belanja Kopi Anda <span class="font-normal text-on-surface-variant text-sm" id="cartHeaderCountLabel">(0 Item)</span></h1><p class="text-xs text-on-surface-variant mt-0.5">Gratis Ongkir untuk pesanan di atas Rp 250.000</p></div></div>
-<div class="shrink-0 flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-lg"><span aria-hidden="true" class="material-symbols-outlined text-golden-honey text-base">verified</span><span class="text-xs uppercase tracking-wide text-on-surface font-bold">Roast to Order Guarantee</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings:'FILL' 1">local_shipping</span><div><h1 class="text-lg font-bold text-on-surface">Keranjang Belanja Kopi Anda <span class="font-normal text-on-surface-variant text-sm" id="cartHeaderCountLabel">(0 Item)</span></h1><p class="text-xs text-on-surface-variant mt-0.5"><span id="shippingHint">Belanja Rp 250.000 untuk gratis ongkir.</span></p></div></div>
+<div class="shrink-0 flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-lg"><span aria-hidden="true" class="material-symbols-outlined text-golden-amber text-base">verified</span><span class="text-xs uppercase tracking-wide text-on-surface font-bold">Roast to Order Guarantee</span></div>
 </div>
-<div class="mt-2"><div class="flex justify-between items-center text-xs text-on-surface-variant mb-1"><span>Terkumpul: Rp <span id="shippingProgress">0</span></span><span class="text-primary font-bold">Target: Rp 250.000</span></div><div class="w-full bg-latte-crema h-2 rounded-full overflow-hidden"><div class="bg-primary h-full rounded-full transition-all duration-500 ease-out" id="shippingBar" style="width:0%"></div></div></div>
+<div class="mt-2"><div class="flex justify-between items-center text-xs text-on-surface-variant mb-1"><span>Terkumpul: Rp <span id="shippingProgress">0</span></span><span class="text-primary font-bold">Target: Rp 250.000</span></div><div class="w-full bg-latte-crema h-2 rounded-full overflow-hidden"><div class="bg-primary h-full rounded-full" id="shippingBar"></div></div></div>
 </div>
 </section>
 
@@ -151,9 +152,6 @@
 <aside class="lg:col-span-5 xl:col-span-4 space-y-4 sticky top-20">
 <div class="bg-surface-container-lowest rounded-xl p-6 shadow-md">
 <h2 class="text-lg font-bold text-on-surface mb-4">Ringkasan Pesanan</h2>
-<div class="mb-4 pb-4 bg-surface-container-low/60 p-3 rounded-lg">
-<label class="text-xs uppercase tracking-wider text-on-surface-variant font-bold block mb-1.5">Voucher / Diskon Member</label>
-</div>
 <div class="space-y-2.5 text-sm text-on-surface">
 <div class="flex justify-between"><span class="text-on-surface-variant">Subtotal Produk</span><span class="font-semibold" id="cartSubtotal">Rp 0</span></div>
 <div class="flex justify-between text-primary hidden" id="discountRow"><span class="flex items-center gap-1"><span>Diskon Kupon</span></span><span class="font-bold" id="discountAmount">-Rp 0</span></div>
@@ -186,7 +184,7 @@
 </footer>
 <script src="../assets/js/config.js"></script>
 <script src="../assets/js/api.js"></script>
-<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/ui.js"></script><script src="../assets/js/auth.js"></script>
 
 <script src="../assets/js/cart-app.js"></script>
 </body></html>
