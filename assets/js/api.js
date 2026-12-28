@@ -113,7 +113,9 @@
 				signal: controller.signal,
 			}).then(function (resp) {
 				clearTimeout(timer);
-				if (resp.status === 401) {
+				// With auth:false a 401 is the answer itself (wrong password),
+				// not an expired session: fall through and report it.
+				if (resp.status === 401 && opts.auth !== false) {
 					// One refresh attempt before giving up: the 15-min access
 					// token must not log the user out while a 30-day refresh
 					// token is still valid. `refreshed` guards against loops.
