@@ -14,10 +14,13 @@
 		const badge = document.getElementById("cartCount");
 		if (!badge || !api.user()) { if (badge) badge.textContent = "0"; return; }
 		try { const result = await apiFetch("/cart"); badge.textContent = (result.data.items || []).reduce((sum, item) => sum + Number(item.quantity || 0), 0); }
-		catch (_) { badge.textContent = "0"; }
+		catch (_) { badge.textContent = "-"; } // unknown is not zero
 	};
 	document.addEventListener("DOMContentLoaded", () => {
-		window.updateCartCount();
+		const badge = document.getElementById("cartCount");
+		if (badge && api.user()) badge.textContent = "…"; // unknown until the cart arrives
+		// The cart page loads the cart itself and sets the badge from it.
+		if (!document.getElementById("cartItemsList")) window.updateCartCount();
 		const account = document.getElementById("account-btn");
 		if (account && api.user()) account.onclick = () => { location.href = api.isAdmin() ? "../pages/dashboard-admin.html" : "../pages/dashboard-cust.html"; };
 		const login = document.getElementById("komaLoginForm");
