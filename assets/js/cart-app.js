@@ -1,35 +1,44 @@
 (function () {
   const money = value => `Rp ${Number(value || 0).toLocaleString("id-ID")}`;
   let cart = { items: [], subtotal: 0 };
+  const { el, photo, stepper, toast, errorText } = window.komaUI;
+  const debounce = (fn, wait) => { let timer; return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), wait); }; };
   const text = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
-  const message = value => text("cartMessage", value);
+  const message = (value, isError = false) => {
+    const node = document.getElementById("cartMessage"); if (!node) return;
+    node.textContent = value; node.classList.toggle("text-error", isError); node.classList.toggle("text-tertiary", !isError);
+  };
   async function load() {
     if (!window.authApi.user()) { location.href = "../pages/login.html"; return; }
     try { cart = (await apiFetch("/cart")).data; render(); }
-    catch (error) { message(error.message || "Keranjang gagal dimuat"); }
+    catch (error) { message(errorText(error, "Keranjang gagal dimuat"), true); }
   }
   function render() {
     const list = document.getElementById("cartItemsList"); if (!list) return;
     const items = cart.items || []; list.replaceChildren();
     document.getElementById("emptyCartState")?.classList.toggle("hidden", items.length > 0);
     items.forEach(item => {
-      const row = document.createElement("div"); row.className = "flex flex-wrap items-center justify-between gap-3 border-b py-4";
-      const name = document.createElement("strong"); name.textContent = item.name || "Produk";
-      const subtotal = document.createElement("span"); subtotal.textContent = money(item.subtotal);
-      const qty = document.createElement("input"); qty.type = "number"; qty.min = "1"; qty.value = item.quantity; qty.className = "w-20 rounded border p-2"; qty.setAttribute("aria-label", `Jumlah ${item.name}`);
-      qty.addEventListener("change", () => mutate(`/cart/items/${item.cart_item_id}`, "PUT", { quantity: Math.max(1, Number(qty.value) || 1) }));
-      const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "Hapus"; remove.addEventListener("click", () => mutate(`/cart/items/${item.cart_item_id}`, "DELETE"));
-      row.append(name, qty, subtotal, remove); list.append(row);
+      const row = el("div", "cart-row"); row.dataset.itemId = item.cart_item_id;
+      const info = el("div", "cart-row__info");
+      info.append(el("strong", "", item.name || "Produk"), el("span", "", `${money(item.price)} per item`));
+      const qty = stepper(item.quantity, 999, debounce(quantity => mutate(`/cart/items/${item.cart_item_id}`, "PUT", { quantity }), 350), item.name);
+      const remove = el("button", "cart-row__remove", "Hapus"); remove.type = "button"; remove.setAttribute("aria-label", `Hapus ${item.name}`);
+      remove.addEventListener("click", async () => {
+        remove.disabled = true; row.classList.add("is-leaving");
+        if (!await mutate(`/cart/items/${item.cart_item_id}`, "DELETE")) { row.classList.remove("is-leaving"); remove.disabled = false; }
+      });
+      row.append(photo(item, "cart-row__img"), info, qty, el("strong", "cart-row__subtotal", money(item.subtotal)), remove); list.append(row);
     });
     const subtotal = Number(cart.subtotal || 0), shipping = subtotal < 250000 && items.length ? 15000 : 0;
     text("cartSubtotal", money(subtotal)); text("shippingCost", shipping ? money(shipping) : "GRATIS"); text("cartTotal", money(subtotal + shipping));
     text("shippingProgress", subtotal.toLocaleString("id-ID")); text("cartHeaderCountLabel", `(${items.reduce((sum, item) => sum + Number(item.quantity), 0)} Item)`);
-    const bar = document.getElementById("shippingBar"); if (bar) bar.style.width = `${Math.min(100, subtotal / 250000 * 100)}%`;
+    const bar = document.getElementById("shippingBar"); if (bar) bar.style.transform = `scaleX(${Math.min(1, subtotal / 250000)})`;
+    text("shippingHint", !items.length ? "Belanja Rp 250.000 untuk gratis ongkir." : subtotal >= 250000 ? "Pesanan ini gratis ongkir." : `Tambah ${money(250000 - subtotal)} lagi untuk gratis ongkir.`);
     window.dispatchEvent(new Event("cartUpdated"));
   }
   async function mutate(path, method, body) {
-    try { await apiFetch(path, { method, body }); await load(); window.updateCartCount?.(); }
-    catch (error) { message(error.message || "Perubahan gagal"); }
+    try { await apiFetch(path, { method, body }); await load(); window.updateCartCount?.(); return true; }
+    catch (error) { toast(errorText(error, "Perubahan gagal disimpan. Coba lagi."), { kind: "error" }); await load(); return false; }
   }
   // crypto.randomUUID() requires a secure context (https or localhost).
   // Plain-http LAN deploys throw — fall back to Math.random v4.
@@ -79,7 +88,7 @@
           onClose: () => resolve("closed"),
         });
       });
-    } catch (error) { message(error.message || "Pembayaran gagal"); return; }
+    } catch (error) { message(error.message || "Pembayaran gagal", true); return; }
     if (outcome === "paid") {
       // Poll anyway: FE must not claim paid while the BE (webhook) says pending.
       const status = await pollStatus(order.transaction_code);
@@ -96,12 +105,18 @@
     message(status === "paid" ? `Pembayaran berhasil: ${order.transaction_code}` : `Status pesanan ${order.transaction_code}: ${status}.`);
   }
 
+  // Kept until the server answers: if a request times out after the order was
+  // made, the next click replays that order instead of failing on an empty cart.
+  let checkoutKey = null;
+
   document.addEventListener("DOMContentLoaded", () => {
     load(); document.getElementById("clearCartBtn")?.addEventListener("click", () => mutate("/cart", "DELETE"));
     document.getElementById("checkoutForm")?.addEventListener("submit", async event => {
-      event.preventDefault(); const button = event.currentTarget.querySelector('[type="submit"]'); button.disabled = true;
+      event.preventDefault(); const button = event.currentTarget.querySelector('[type="submit"]'); if (button.disabled) return; button.disabled = true;
+      checkoutKey = checkoutKey || idempotencyKey();
       try {
-        const result = await apiFetch("/cart/checkout", { method: "POST", idempotencyKey: idempotencyKey(), body: { shipping_address: document.getElementById("shippingAddress").value.trim(), payment_method: document.getElementById("paymentMethod").value } });
+        const result = await apiFetch("/cart/checkout", { method: "POST", idempotencyKey: checkoutKey, body: { shipping_address: document.getElementById("shippingAddress").value.trim(), payment_method: document.getElementById("paymentMethod").value } });
+        checkoutKey = null; await load(); window.updateCartCount?.();
         if (result.data.payment_required && result.data.snap_token) {
           await payWithSnap(result.data);
         } else if (result.data.snap_error) {
@@ -113,8 +128,7 @@
         } else {
           message(`Pesanan berhasil: ${result.data.transaction_code}`);
         }
-        await load();
-      } catch (error) { message(error.message || "Checkout gagal"); }
+      } catch (error) { if (error.status >= 400 && error.status < 500) checkoutKey = null; message(errorText(error, "Checkout gagal"), true); }
       finally { button.disabled = false; }
     });
   });
