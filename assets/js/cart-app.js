@@ -1,6 +1,6 @@
 (function () {
   const money = value => `Rp ${Number(value || 0).toLocaleString("id-ID")}`;
-  let cart = { items: [], subtotal: 0 };
+  let cart = { items: [], subtotal: 0 }, loaded = false;
   const { el, photo, stepper, toast, errorText } = window.komaUI;
   const debounce = (fn, wait) => { let timer; return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), wait); }; };
   const text = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
@@ -10,12 +10,24 @@
   };
   async function load() {
     if (!window.authApi.user()) { location.href = "../pages/login.html"; return; }
-    try { cart = (await apiFetch("/cart")).data; render(); }
-    catch (error) { message(errorText(error, "Keranjang gagal dimuat"), true); }
+    try { cart = (await apiFetch("/cart")).data; }
+    catch (error) {
+      // Rows already on screen stay; only a first load has nothing to show.
+      if (loaded) message(errorText(error, "Keranjang gagal dimuat"), true); else showLoadError(error);
+      return;
+    }
+    render();
+    if (!loaded) { loaded = true; document.querySelector('#checkoutForm [type="submit"]').disabled = false; }
+  }
+  function showLoadError(error) {
+    const list = document.getElementById("cartItemsList"), box = el("div", "cart-row__error"), retry = el("button", "btn btn--line", "Coba lagi");
+    retry.type = "button"; retry.addEventListener("click", () => { retry.disabled = true; text("shippingHint", "Memuat keranjang..."); load(); });
+    box.append(el("p", "", errorText(error, "Keranjang gagal dimuat")), retry);
+    list.replaceChildren(box); list.setAttribute("aria-busy", "false"); text("shippingHint", "Keranjang belum dapat dimuat."); text("cartCount", "-");
   }
   function render() {
     const list = document.getElementById("cartItemsList"); if (!list) return;
-    const items = cart.items || []; list.replaceChildren();
+    const items = cart.items || []; list.replaceChildren(); list.setAttribute("aria-busy", "false");
     document.getElementById("emptyCartState")?.classList.toggle("hidden", items.length > 0);
     items.forEach(item => {
       const row = el("div", "cart-row"); row.dataset.itemId = item.cart_item_id;
@@ -31,13 +43,14 @@
     });
     const subtotal = Number(cart.subtotal || 0), shipping = subtotal < 250000 && items.length ? 15000 : 0;
     text("cartSubtotal", money(subtotal)); text("shippingCost", shipping ? money(shipping) : "GRATIS"); text("cartTotal", money(subtotal + shipping));
-    text("shippingProgress", subtotal.toLocaleString("id-ID")); text("cartHeaderCountLabel", `(${items.reduce((sum, item) => sum + Number(item.quantity), 0)} Item)`);
+    text("shippingProgress", subtotal.toLocaleString("id-ID")); const count = items.reduce((sum, item) => sum + Number(item.quantity), 0);
+    text("cartHeaderCountLabel", `(${count} Item)`); text("cartCount", count); // same answer feeds the header badge
     const bar = document.getElementById("shippingBar"); if (bar) bar.style.transform = `scaleX(${Math.min(1, subtotal / 250000)})`;
     text("shippingHint", !items.length ? "Belanja Rp 250.000 untuk gratis ongkir." : subtotal >= 250000 ? "Pesanan ini gratis ongkir." : `Tambah ${money(250000 - subtotal)} lagi untuk gratis ongkir.`);
     window.dispatchEvent(new Event("cartUpdated"));
   }
   async function mutate(path, method, body) {
-    try { await apiFetch(path, { method, body }); await load(); window.updateCartCount?.(); return true; }
+    try { await apiFetch(path, { method, body }); await load(); return true; }
     catch (error) { toast(errorText(error, "Perubahan gagal disimpan. Coba lagi."), { kind: "error" }); await load(); return false; }
   }
   // crypto.randomUUID() requires a secure context (https or localhost).
@@ -116,7 +129,7 @@
       checkoutKey = checkoutKey || idempotencyKey();
       try {
         const result = await apiFetch("/cart/checkout", { method: "POST", idempotencyKey: checkoutKey, body: { shipping_address: document.getElementById("shippingAddress").value.trim(), payment_method: document.getElementById("paymentMethod").value } });
-        checkoutKey = null; await load(); window.updateCartCount?.();
+        checkoutKey = null; await load();
         if (result.data.payment_required && result.data.snap_token) {
           await payWithSnap(result.data);
         } else if (result.data.snap_error) {
