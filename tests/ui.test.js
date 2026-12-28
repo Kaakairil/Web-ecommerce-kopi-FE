@@ -1,7 +1,7 @@
 // Run: node --test tests/ui.test.js
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { priceInfo, roastOf, matchesRoast, apiBaseFor, orderStatus, errorText } = require("../assets/js/ui.js");
+const { priceInfo, roastOf, matchesRoast, apiBaseFor, orderStatus, errorText, orderActions } = require("../assets/js/ui.js");
 
 test("shown price is the price the backend charges, never discounted twice", () => {
   const info = priceInfo({ price: 70000, original_price: 80000, discount_percentage: 18.75 });
@@ -34,6 +34,15 @@ test("every order status the backend sets has an Indonesian label", () => {
     assert.equal(orderStatus(status).label, label);
   }
   assert.equal(orderStatus("aneh").label, "aneh");
+});
+
+test("admin only sees order steps the backend accepts", () => {
+  const steps = (status, payment_method) => orderActions({ status, payment_method }).map((step) => step.to);
+  assert.deepEqual(steps("pending", "Bank Transfer"), ["paid", "cancelled"]);
+  assert.deepEqual(steps("pending", "Cash on Delivery"), ["shipped", "cancelled"]);
+  assert.deepEqual(steps("paid", "QRIS"), ["shipped"]); // cancelling needs a refund
+  assert.deepEqual(steps("shipped", "QRIS"), ["completed"]);
+  for (const status of ["completed", "cancelled", "expired"]) assert.deepEqual(steps(status), []);
 });
 
 test("checkout errors tell the buyer what to change, not a raw code", () => {
