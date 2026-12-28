@@ -46,6 +46,13 @@ class BuiltPageAccessibilityTests(unittest.TestCase):
         css = (ROOT / "assets" / "css" / "koma.css").read_text(encoding="utf-8")
         self.assertIn(".cart-row__info, .cart-row .koma-stepper, .cart-row__remove { grid-column: auto; }", css)
 
+    def test_admin_page_has_order_actions_and_stock_section(self):
+        page = (ROOT / "pages" / "dashboard-admin.html").read_text(encoding="utf-8")
+        self.assertIn(">Aksi</th>", page)
+        for element in ("admin-more-orders", "admin-stock-body", "stock-search"):
+            self.assertIn(f'id="{element}"', page)
+        self.assertIn('for="stock-search"', page)
+
     def test_admin_page_labels_match_the_data(self):
         page = (ROOT / "pages" / "dashboard-admin.html").read_text(encoding="utf-8")
         self.assertNotIn("Omset Bulan Ini", page)  # the figure is all-time
