@@ -24,6 +24,18 @@ class BuiltPageAccessibilityTests(unittest.TestCase):
         self.assertIn('rel="icon"', page)
         self.assertNotIn('<h4 class="font-bold text-golden-honey', page)
 
+    def test_login_and_register_ask_for_what_the_backend_accepts(self):
+        login = (ROOT / "pages" / "login.html").read_text(encoding="utf-8")
+        self.assertIn(">Email atau Nama Pengguna</label>", login)
+        self.assertNotIn("0812xxxx", login)
+        register = (ROOT / "pages" / "register.html").read_text(encoding="utf-8")
+        self.assertIn(">Nama Pengguna</label>", register)
+
+    def test_admin_page_labels_match_the_data(self):
+        page = (ROOT / "pages" / "dashboard-admin.html").read_text(encoding="utf-8")
+        self.assertNotIn("Omset Bulan Ini", page)  # the figure is all-time
+        self.assertIn("'Sabtu'", page)
+
     def test_generated_login_password_toggle_has_name_and_tap_target(self):
         page = (ROOT / "pages" / "login.html").read_text(encoding="utf-8")
         self.assertIn('aria-label="Tampilkan kata sandi"', page)
