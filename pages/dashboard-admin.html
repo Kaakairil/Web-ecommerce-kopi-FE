@@ -136,9 +136,21 @@
 <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-3"><div><div class="text-xs uppercase font-bold text-roast-amber tracking-wider">Antrian Pesanan</div><h2 class="text-lg font-bold text-espresso-dark">Manajemen Pesanan Terbaru</h2></div></div>
 <div class="overflow-x-auto">
-<table class="w-full text-sm text-left"><thead><tr class="bg-surface-container-low text-on-surface-variant text-xs uppercase tracking-wider"><th class="py-3 px-3 rounded-l-lg">ID</th><th class="py-3 px-3">Pembeli</th><th class="py-3 px-3">Produk</th><th class="py-3 px-3">Total</th><th class="py-3 px-3 rounded-r-lg">Status</th></tr></thead>
+<table class="admin-orders w-full text-sm text-left"><thead><tr class="bg-surface-container-low text-on-surface-variant text-xs uppercase tracking-wider"><th class="py-3 px-3 rounded-l-lg">ID</th><th class="py-3 px-3">Pembeli</th><th class="py-3 px-3">Produk</th><th class="py-3 px-3">Total</th><th class="py-3 px-3">Status</th><th class="py-3 px-3 rounded-r-lg">Aksi</th></tr></thead>
 <tbody class="divide-y divide-surface-container-low" id="admin-orders-body">
-<tr><td colspan="5" class="py-6 px-3 text-on-surface-variant">Memuat pesanan...</td></tr>
+<tr><td colspan="6" class="py-6 px-3 text-on-surface-variant">Memuat pesanan...</td></tr>
+</tbody></table>
+</div>
+<button type="button" id="admin-more-orders" class="btn btn--line mt-4" hidden>Muat lebih banyak</button>
+</div>
+<!-- Stock Table -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4 pb-3"><div><div class="text-xs uppercase font-bold text-roast-amber tracking-wider">Gudang</div><h2 class="text-lg font-bold text-espresso-dark">Stok Produk</h2><p class="text-xs text-on-surface-variant mt-1">Stok paling sedikit di atas. Toko menampilkan angka baru dalam sekitar satu menit.</p></div>
+<div><label class="block text-xs font-semibold text-espresso-mid mb-1" for="stock-search">Cari produk</label><input id="stock-search" type="search" class="w-full md:w-64 bg-surface-container-low rounded-lg px-3 py-2.5 text-sm text-espresso-dark focus:outline-none focus:ring-2 focus:ring-roast-caramel/30" placeholder="Nama produk"/></div></div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left"><thead><tr class="bg-surface-container-low text-on-surface-variant text-xs uppercase tracking-wider"><th class="py-3 px-3 rounded-l-lg">Produk</th><th class="py-3 px-3">Stok sekarang</th><th class="py-3 px-3 rounded-r-lg">Stok baru</th></tr></thead>
+<tbody class="divide-y divide-surface-container-low" id="admin-stock-body">
+<tr><td colspan="3" class="py-6 px-3 text-on-surface-variant">Memuat stok...</td></tr>
 </tbody></table>
 </div>
 </div>
