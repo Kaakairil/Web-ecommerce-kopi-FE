@@ -31,6 +31,17 @@ class BuiltPageAccessibilityTests(unittest.TestCase):
         register = (ROOT / "pages" / "register.html").read_text(encoding="utf-8")
         self.assertIn(">Nama Pengguna</label>", register)
 
+    def test_cart_page_starts_loading_not_empty(self):
+        """The cart takes a moment to arrive; until then the page must not
+        tell a buyer with items that the cart is empty."""
+        page = (ROOT / "pages" / "cart.html").read_text(encoding="utf-8")
+        self.assertRegex(page, r'id="emptyCartState" class="hidden ')
+        self.assertRegex(page, r'id="cartItemsList"[^>]*aria-busy="true"')
+        self.assertIn("Memuat keranjang", page)
+        self.assertNotIn("(0 Item)", page)
+        self.assertNotIn('id="cartTotal">Rp 0<', page)
+        self.assertRegex(page, r'<button type="submit" disabled')
+
     def test_admin_page_labels_match_the_data(self):
         page = (ROOT / "pages" / "dashboard-admin.html").read_text(encoding="utf-8")
         self.assertNotIn("Omset Bulan Ini", page)  # the figure is all-time
