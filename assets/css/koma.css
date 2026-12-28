@@ -172,6 +172,36 @@ body:has(dialog[open]) { overflow: hidden; }
 	.cart-row__info, .cart-row .koma-stepper, .cart-row__remove { grid-column: auto; }
 	.cart-row__subtotal { text-align: right; }
 }
+/* Admin controls */
+.admin-buyer { display: grid; gap: .15rem; min-width: 10rem; max-width: 16rem; overflow-wrap: anywhere; }
+.admin-buyer span { color: var(--ink-soft); }
+.admin-actions, .admin-stock { display: flex; flex-wrap: wrap; gap: .5rem; }
+.admin-btn { min-height: 44px; padding: .4rem 1rem; border: 1.5px solid var(--roast); border-radius: 999px; font-size: .8125rem; font-weight: 700; white-space: nowrap; color: var(--roast); }
+.admin-btn--danger { border-color: #ba1a1a; color: #ba1a1a; }
+.admin-btn:disabled { opacity: .45; cursor: not-allowed; }
+.admin-stock { flex-wrap: nowrap; }
+.admin-stock input { width: 6.5rem; min-height: 44px; padding: .4rem .75rem; border: 1.5px solid #85746a; border-radius: .6rem; background: var(--paper); font-variant-numeric: tabular-nums; }
+.admin-low { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border-radius: 999px; background: #ffdad6; color: #93000a; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+#stock-search { min-height: 44px; border: 1.5px solid #85746a; background: var(--paper); }
+@media (max-width: 767px) {
+	/* Buttons must be reachable without scrolling the table sideways. */
+	.admin-stock { flex-direction: column; align-items: flex-start; }
+	.admin-stock input { width: 5.25rem; }
+	.admin-low { display: table; margin: .25rem 0 0; }
+	.admin-orders thead { display: none; }
+	.admin-orders tr, .admin-orders td { display: block; }
+	.admin-orders tr { padding: .75rem 0; }
+	.admin-orders td { padding: .3rem 0; }
+	.admin-buyer { max-width: none; }
+}
+.koma-confirm { width: min(28rem, calc(100vw - 2rem)); margin: auto; padding: 1.5rem; border: 0; border-radius: 1.4rem; background: var(--paper); color: var(--espresso); }
+.koma-confirm::backdrop { background: rgb(43 30 22 / .62); }
+.koma-confirm h2 { font-size: 1.25rem; font-weight: 700; overflow-wrap: anywhere; }
+.koma-confirm p { margin: .75rem 0 1.5rem; line-height: 1.6; color: var(--ink-soft); }
+.koma-confirm div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
+.btn--danger { background: #ba1a1a; color: #fff; }
+.btn:disabled { opacity: .6; cursor: progress; }
+
 #shippingBar { width: 100%; transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-out); }
 
 /* One reveal for the story photo; it hides only once JS has armed it. */
