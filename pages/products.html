@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta name="description" content="KoMa Coffee menyediakan biji kopi specialty Nusantara yang disangrai segar setiap minggu."/><link rel="icon" href="../assets/img/koma-logo.png" type="image/png"/><title>Produk</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=optional" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=optional" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=optional" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}html{scrollbar-width:none;}@supports not (scrollbar-color: auto){::-webkit-scrollbar{display:none;}}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta name="description" content="KoMa Coffee menyediakan biji kopi specialty Nusantara yang disangrai segar setiap minggu."/><link rel="icon" href="../assets/img/koma-logo.png" type="image/png"/><title>Produk</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&icon_names=add,add_shopping_cart,check,check_circle,close,coffee,error,inventory_2,menu,person,refresh,remove,search,shopping_bag&display=block" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}html{scrollbar-width:none;}@supports not (scrollbar-color: auto){::-webkit-scrollbar{display:none;}}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
   darkMode: "class",
   theme: {
     extend: {
@@ -43,6 +43,7 @@
         "error": "#ba1a1a",
         "primary-fixed": "#ffdcc6",
         "golden-honey": "#D99B4B",
+        "golden-amber": "#B5761F",
         "surface-dim": "#edd5c8",
         "surface-container-high": "#fce3d6",
         "on-error-container": "#93000a",
@@ -57,17 +58,17 @@
         "on-surface": "#251911"
       },
       "fontFamily": {
-        "display-lg": ["Epilogue", "sans-serif"],
-        "headline-xl": ["Epilogue", "sans-serif"],
-        "headline-lg": ["Epilogue", "sans-serif"],
-        "headline-md": ["Epilogue", "sans-serif"],
-        "headline-sm": ["Epilogue", "sans-serif"],
-        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
-        "body-md": ["Plus Jakarta Sans", "sans-serif"],
-        "body-sm": ["Plus Jakarta Sans", "sans-serif"],
-        "label-lg": ["Plus Jakarta Sans", "sans-serif"],
-        "label-md": ["Plus Jakarta Sans", "sans-serif"],
-        "label-sm": ["Plus Jakarta Sans", "sans-serif"]
+        "display-lg": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-xl": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-lg": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-md": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "headline-sm": ["Epilogue", "Epilogue Fallback", "sans-serif"],
+        "body-lg": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "body-md": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "body-sm": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "label-lg": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "label-md": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"],
+        "label-sm": ["Plus Jakarta Sans", "Jakarta Fallback", "sans-serif"]
       },
       "spacing": {
         "max-width": "1280px",
@@ -86,7 +87,7 @@
       }
     }
   }
-};</script></head>
+};</script><link rel="stylesheet" href="../assets/css/koma.css"/><script>/* A skipped page transition is not an error. */for(const n of ["pageswap","pagereveal"])addEventListener(n,(e)=>{const t=e.viewTransition;if(t)for(const p of [t.ready,t.finished,t.updateCallbackDone])p.catch(()=>{});});</script></head>
 <body class="bg-background font-body-md text-on-surface antialiased">
 <nav class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
 <div class="max-w-max-width mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
@@ -99,7 +100,7 @@
 <a class="min-h-11 px-3 py-2 rounded-lg inline-flex items-center hover:text-primary hover:bg-surface-container transition-all" href="products.html">Produk</a>
 </div>
 <div class="flex items-center gap-2 sm:gap-3">
-<button class="p-2 rounded-full hover:bg-surface-container text-espresso-dark transition-colors" id="account-btn" onclick="location.href='login.html'">
+<button class="w-11 h-11 inline-flex items-center justify-center rounded-full hover:bg-surface-container text-espresso-dark transition-colors" id="account-btn" aria-label="Akun saya" onclick="location.href='login.html'">
 <span class="material-symbols-outlined text-xl">person</span>
 </button>
 <a class="relative flex items-center gap-2 bg-surface-container-low hover:bg-surface-container px-3 py-2 rounded-full border border-outline-variant/30 text-espresso-dark transition-colors" href="cart.html">
@@ -107,7 +108,7 @@
 <span class="hidden sm:inline font-bold text-xs">Keranjang</span>
 <span class="w-5 h-5 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center" id="cartCount">0</span>
 </a>
-<button class="lg:hidden p-2 rounded-xl hover:bg-surface-container text-espresso-dark" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')">
+<button id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl hover:bg-surface-container text-espresso-dark" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')">
 <span class="material-symbols-outlined text-2xl">menu</span>
 </button>
 </div>
@@ -121,17 +122,16 @@
 </div>
 <main>
 <!-- PAGE HEADER -->
-<section class="w-full bg-surface-container-low py-14 md:py-20 px-4 md:px-8 relative overflow-hidden">
-<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-golden-honey/10 blur-3xl pointer-events-none"></div>
-<div class="max-w-max-width mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6 relative z-10">
-<div class="max-w-2xl">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-primary text-xs uppercase tracking-widest mb-3 font-bold"><span aria-hidden="true" class="material-symbols-outlined text-sm text-golden-honey" style="font-variation-settings:.FILL.1">eco</span>Kurasi Batch Sangrai Minggu Ini</div>
-<h1 class="text-3xl md:text-4xl text-espresso-dark font-extrabold tracking-tight leading-tight">Koleksi Biji Kopi Specialty Nusantara</h1>
-<p class="text-sm text-on-surface-variant mt-3 max-w-xl">100% Single Origin dipanggang segar setiap minggu dengan transparansi skor SCA dan catatan rasa otentik.</p>
-</div>
-<div class="flex items-center gap-3 overflow-x-auto pb-1">
-<div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-2 rounded-xl shadow-sm min-w-max"><div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-base">verified</span></div><div><span class="block text-[10px] text-on-surface-variant uppercase">Rata-rata Skor SCA</span><span class="text-sm text-espresso-dark font-bold">86.75 / 100</span></div></div>
-<div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-2 rounded-xl shadow-sm min-w-max"><div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-processing-leaf"><span class="material-symbols-outlined text-base">psychiatry</span></div><div><span class="block text-[10px] text-on-surface-variant uppercase">Jaminan Sangrai</span><span class="text-sm text-espresso-dark font-bold">&lt; 7 Hari</span></div></div>
+<section class="w-full bg-surface-container-low pt-12 md:pt-16 pb-8 px-4 md:px-8">
+<div class="max-w-max-width mx-auto">
+<h1 class="text-4xl md:text-6xl text-espresso-dark font-bold tracking-tight">Koleksi Biji Kopi Nusantara</h1>
+<p class="text-base md:text-lg text-on-surface-variant mt-4 mb-7 max-w-xl">Single origin dan blend, mentah atau sudah disangrai. Pilih produk untuk melihat rasa dan asalnya.</p>
+<div class="koma-chips" role="group" aria-label="Tingkat sangrai">
+<button type="button" class="koma-chip" data-roast-chip="all" aria-pressed="true">Semua</button>
+<button type="button" class="koma-chip" data-roast-chip="light" aria-pressed="false"><i style="background:#C49258"></i>Light</button>
+<button type="button" class="koma-chip" data-roast-chip="medium" aria-pressed="false"><i style="background:#844E28"></i>Medium</button>
+<button type="button" class="koma-chip" data-roast-chip="dark" aria-pressed="false"><i style="background:#301C13"></i>Dark</button>
+<button type="button" class="koma-chip" data-roast-chip="green" aria-pressed="false"><i style="background:#A9A77A"></i>Green beans</button>
 </div>
 </div>
 </section>
@@ -160,7 +160,7 @@
 </div>
 <button id="resetFiltersBtn" class="px-4 py-2.5 rounded-lg bg-primary-container hover:bg-roast-deep text-on-primary font-bold text-sm transition-all flex items-center gap-1"><span class="material-symbols-outlined text-base">refresh</span>Reset Filter</button>
 </div>
-<p class="mt-3 text-sm text-on-surface-variant">Menampilkan <strong id="resultCount" class="text-espresso-dark">0</strong> produk</p>
+<p class="mt-3 text-sm text-on-surface-variant" role="status">Menampilkan <strong id="resultCount" class="text-espresso-dark">0</strong> produk</p>
 </div>
 </section>
 
@@ -168,7 +168,7 @@
 <section class="w-full py-12 px-4 md:px-8">
 <div class="max-w-max-width mx-auto">
 <h2 class="sr-only" id="productsHeading">Daftar produk</h2>
-<div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
 <div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col"><div class="aspect-square bg-surface-container animate-pulse"></div><div class="p-4 flex flex-col gap-2"><div class="h-3.5 bg-surface-container animate-pulse rounded w-3/4"></div><div class="h-3 bg-surface-container animate-pulse rounded w-1/2"></div><div class="h-4 bg-surface-container animate-pulse rounded w-1/3 mt-1"></div></div></div><div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col"><div class="aspect-square bg-surface-container animate-pulse"></div><div class="p-4 flex flex-col gap-2"><div class="h-3.5 bg-surface-container animate-pulse rounded w-3/4"></div><div class="h-3 bg-surface-container animate-pulse rounded w-1/2"></div><div class="h-4 bg-surface-container animate-pulse rounded w-1/3 mt-1"></div></div></div><div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col"><div class="aspect-square bg-surface-container animate-pulse"></div><div class="p-4 flex flex-col gap-2"><div class="h-3.5 bg-surface-container animate-pulse rounded w-3/4"></div><div class="h-3 bg-surface-container animate-pulse rounded w-1/2"></div><div class="h-4 bg-surface-container animate-pulse rounded w-1/3 mt-1"></div></div></div><div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col"><div class="aspect-square bg-surface-container animate-pulse"></div><div class="p-4 flex flex-col gap-2"><div class="h-3.5 bg-surface-container animate-pulse rounded w-3/4"></div><div class="h-3 bg-surface-container animate-pulse rounded w-1/2"></div><div class="h-4 bg-surface-container animate-pulse rounded w-1/3 mt-1"></div></div></div><div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col"><div class="aspect-square bg-surface-container animate-pulse"></div><div class="p-4 flex flex-col gap-2"><div class="h-3.5 bg-surface-container animate-pulse rounded w-3/4"></div><div class="h-3 bg-surface-container animate-pulse rounded w-1/2"></div><div class="h-4 bg-surface-container animate-pulse rounded w-1/3 mt-1"></div></div></div><div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col"><div class="aspect-square bg-surface-container animate-pulse"></div><div class="p-4 flex flex-col gap-2"><div class="h-3.5 bg-surface-container animate-pulse rounded w-3/4"></div><div class="h-3 bg-surface-container animate-pulse rounded w-1/2"></div><div class="h-4 bg-surface-container animate-pulse rounded w-1/3 mt-1"></div></div></div>
 </div>
 <div id="emptyState" class="text-center py-12 hidden">
@@ -195,7 +195,7 @@
 </footer>
 <script src="../assets/js/config.js"></script>
 <script src="../assets/js/api.js"></script>
-<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/ui.js"></script><script src="../assets/js/auth.js"></script>
 
 <script src="../assets/js/products-app.js"></script>
 </body></html>
